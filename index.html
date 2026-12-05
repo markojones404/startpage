@@ -130,6 +130,7 @@
             border-color: color-mix(in srgb, var(--accent) 45%, var(--border-subtle));
         }
 
+        /* Animasi Intuitif Startpage */
         @keyframes fadeSlideUp {
             from {
                 opacity: 0;
@@ -169,6 +170,11 @@
             font-size: var(--bm-font-size);
         }
 
+        .hp-metric-box {
+            background: var(--bg-pill);
+            border: 1px solid var(--border-subtle);
+        }
+
         .accent-text { color: var(--accent); }
         .accent-bg { background-color: var(--accent); }
 
@@ -195,6 +201,7 @@
     <!-- ===================================================================== -->
     <header class="w-full max-w-2xl mx-auto px-3.5 pt-3.5 pb-2 space-y-2.5 z-20">
         
+        <!-- Top Row: Brand Greeting + Live Clock + Theme/Settings Quick Actions -->
         <div class="flex items-center justify-between gap-2 animate-enter">
             <div class="flex items-center gap-2.5 min-w-0">
                 <div id="header-logo" class="w-9 h-9 rounded-xl accent-bg/15 border border-white/15 flex items-center justify-center shrink-0">
@@ -207,22 +214,25 @@
             </div>
 
             <div class="flex items-center gap-1.5 shrink-0">
+                <!-- Live Digital Time Pill -->
                 <div class="hp-card px-2.5 py-1.5 rounded-xl font-mono text-xs font-semibold tracking-tight flex items-center gap-1.5">
                     <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
                     <span id="live-time-text">00:00</span>
                 </div>
 
+                <!-- Light/Dark Toggle -->
                 <button onclick="toggleColorMode()" class="hp-card p-2 rounded-xl cursor-pointer" title="Ubah Mode Gelap/Terang">
                     <i id="theme-mode-icon" data-lucide="sun" class="w-4 h-4 accent-text"></i>
                 </button>
 
+                <!-- Settings Drawer Button -->
                 <button onclick="openSettingsDrawer()" class="hp-card p-2 rounded-xl cursor-pointer" title="Pengaturan Tampilan">
                     <i data-lucide="sliders-horizontal" class="w-4 h-4"></i>
                 </button>
             </div>
         </div>
 
-        <!-- Weather Info Bar -->
+        <!-- Weather Info Bar (Compact Single Card) -->
         <div class="hp-card hp-card-shadow rounded-xl px-3.5 py-2.5 flex items-center justify-between animate-enter stagger-1">
             <div class="flex items-center gap-2.5">
                 <i data-lucide="cloud-sun" class="w-5 h-5 text-amber-400 shrink-0"></i>
@@ -234,8 +244,154 @@
             <div id="weather-temp" class="text-lg font-bold font-mono">29°C</div>
         </div>
 
-        <!-- Integrated Search Bar -->
+        <!-- Integrated Search Bar with Engine Logo Selector -->
         <form onsubmit="handleSearchBar(event)" class="hp-card rounded-xl p-1.5 flex items-center gap-2 relative animate-enter stagger-2">
+            <div class="relative">
+                <button type="button" onclick="toggleEngineMenu()" id="search-engine-btn" class="flex items-center gap-1.5 pl-2 pr-1.5 py-1.5 rounded-lg hover:bg-white/10 transition-colors cursor-pointer" title="Ganti Mesin Pencari">
+                    <span id="current-engine-logo" class="w-5 h-5 flex items-center justify-center shrink-0"></span>
+                    <i data-lucide="chevron-down" class="w-3.5 h-3.5 opacity-65"></i>
+                </button>
+
+                <!-- Search Engine Logo Dropdown -->
+                <div id="engine-dropdown" class="hidden absolute left-0 top-11 w-44 bg-[#111827] border border-white/15 rounded-xl p-1.5 shadow-2xl z-40 space-y-1">
+                    <button type="button" onclick="selectSearchEngine('ddg')" class="w-full flex items-center gap-2.5 px-2.5 py-2 rounded-lg hover:bg-white/10 text-xs text-white text-left cursor-pointer">
+                        <span class="w-4 h-4 flex items-center justify-center shrink-0" id="opt-logo-ddg"></span>
+                        <span>DuckDuckGo</span>
+                    </button>
+                    <button type="button" onclick="selectSearchEngine('google')" class="w-full flex items-center gap-2.5 px-2.5 py-2 rounded-lg hover:bg-white/10 text-xs text-white text-left cursor-pointer">
+                        <span class="w-4 h-4 flex items-center justify-center shrink-0" id="opt-logo-google"></span>
+                        <span>Google</span>
+                    </button>
+                    <button type="button" onclick="selectSearchEngine('brave')" class="w-full flex items-center gap-2.5 px-2.5 py-2 rounded-lg hover:bg-white/10 text-xs text-white text-left cursor-pointer">
+                        <span class="w-4 h-4 flex items-center justify-center shrink-0" id="opt-logo-brave"></span>
+                        <span>Brave Search</span>
+                    </button>
+                    <button type="button" onclick="selectSearchEngine('perplexity')" class="w-full flex items-center gap-2.5 px-2.5 py-2 rounded-lg hover:bg-white/10 text-xs text-white text-left cursor-pointer">
+                        <span class="w-4 h-4 flex items-center justify-center shrink-0" id="opt-logo-perplexity"></span>
+                        <span>Perplexity AI</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="h-4 w-[1px] bg-white/10"></div>
+            <input 
+                type="text" 
+                id="main-search-input" 
+                oninput="filterDashboardItems(this.value)"
+                placeholder="Filter bookmark atau cari di web..." 
+                class="flex-1 bg-transparent text-xs sm:text-sm outline-none py-1 placeholder:opacity-50"
+            >
+            <button type="submit" class="accent-bg text-slate-950 p-2 rounded-lg font-semibold cursor-pointer shrink-0 active:scale-95 transition-transform">
+                <i data-lucide="search" class="w-3.5 h-3.5"></i>
+            </button>
+        </form>
+
+    </header>
+
+    <!-- ===================================================================== -->
+    <!-- 2. MAIN CONTENT: BOOKMARKS (CATEGORIZED & HIDEABLE) & RSS FEED        -->
+    <!-- ===================================================================== -->
+    <main class="flex-1 w-full max-w-2xl mx-auto px-3.5 space-y-5 z-10">
+
+        <!-- BOOKMARKS SECTION WITH CATEGORIES & HIDE/SHOW TOGGLE -->
+        <section id="bookmarks-section" class="space-y-2.5 animate-enter stagger-3">
+            <div class="flex items-center justify-between px-0.5">
+                <div class="flex items-center gap-2">
+                    <h2 class="text-xs font-bold uppercase tracking-wider opacity-75 flex items-center gap-1.5">
+                        <i data-lucide="bookmark" class="w-3.5 h-3.5 accent-text"></i>
+                        Bookmarks
+                    </h2>
+                    <span id="bm-count-badge" class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-white/10 opacity-70">8</span>
+                </div>
+
+                <div class="flex items-center gap-2.5">
+                    <button onclick="toggleBookmarksVisibility()" id="btn-toggle-bm" class="text-[11px] opacity-75 hover:opacity-100 flex items-center gap-1 cursor-pointer" title="Sembunyikan / Tampilkan Bookmark">
+                        <i id="icon-toggle-bm" data-lucide="eye-off" class="w-3.5 h-3.5"></i>
+                        <span id="label-toggle-bm">Sembunyikan</span>
+                    </button>
+                    <button onclick="openAddItemModal('bookmark')" class="text-[11px] font-semibold accent-text flex items-center gap-1 cursor-pointer">
+                        <i data-lucide="plus" class="w-3.5 h-3.5"></i> Tambah
+                    </button>
+                </div>
+            </div>
+
+            <div id="bookmarks-collapsible-body" class="space-y-2.5 transition-all duration-300">
+                <!-- Bookmark Category Filter Pills -->
+                <div id="bookmark-category-tabs" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+                    <!-- Rendered dynamically -->
+                </div>
+
+                <div id="bookmarks-grid" class="grid grid-cols-4 sm:grid-cols-6 gap-2.5">
+                    <!-- Rendered dynamically -->
+                </div>
+            </div>
+        </section>
+
+        <!-- RSS FEED READER SECTION -->
+        <section id="rss-section" class="space-y-2.5 animate-enter stagger-4">
+            <div class="flex items-center justify-between px-0.5">
+                <div class="flex items-center gap-2 min-w-0">
+                    <h2 class="text-xs font-bold uppercase tracking-wider opacity-75 flex items-center gap-1.5 shrink-0">
+                        <i data-lucide="rss" class="w-3.5 h-3.5 accent-text"></i>
+                        RSS Feed
+                    </h2>
+                    <span id="rss-source-badge" class="text-[10px] px-2 py-0.5 rounded-full bg-white/10 truncate opacity-80">Hacker News</span>
+                </div>
+                <button onclick="fetchRssFeed()" class="text-[11px] opacity-70 hover:opacity-100 flex items-center gap-1 cursor-pointer shrink-0" title="Segarkan RSS">
+                    <i data-lucide="refresh-cw" class="w-3 h-3"></i> Segarkan
+                </button>
+            </div>
+
+            <div id="rss-feed-list" class="space-y-2">
+                <!-- Rendered dynamically -->
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ===================================================================== -->
+    <!-- 3. ADD BOOKMARK MODAL                                                 -->
+    <!-- ===================================================================== -->
+    <div id="item-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-[#111827] text-slate-100 border border-white/15 rounded-2xl w-full max-w-md p-5 shadow-2xl max-h-[90vh] overflow-y-auto animate-enter">
+            <div class="flex items-center justify-between mb-4">
+                <h3 id="item-modal-title" class="font-bold text-base">Tambah Bookmark</h3>
+                <button onclick="closeItemModal()" class="text-slate-400 hover:text-white cursor-pointer">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <input type="hidden" id="modal-item-type" value="bookmark">
+            <input type="hidden" id="modal-edit-id" value="">
+
+            <div class="space-y-3 text-xs">
+                <div>
+                    <label class="block text-slate-300 mb-1">Nama Situs / Aplikasi</label>
+                    <input type="text" id="field-name" placeholder="Contoh: Gmail / Notion / YouTube" class="w-full bg-black/30 border border-white/15 rounded-xl px-3 py-2.5 text-white outline-none">
+                </div>
+                <div>
+                    <label class="block text-slate-300 mb-1">URL Tujuan (href)</label>
+                    <input type="url" id="field-href" placeholder="https://mail.google.com" class="w-full bg-black/30 border border-white/15 rounded-xl px-3 py-2.5 text-white outline-none">
+                </div>
+
+                <!-- Bookmark Category Field -->
+                <div id="bookmark-only-fields" class="space-y-3">
+                    <div>
+                        <label class="block text-slate-300 mb-1">Kategori Bookmark</label>
+                        <input type="text" id="field-bm-category" list="bm-cat-suggestions" placeholder="Contoh: Kerja, AI & Tools, Sosial & Media" class="w-full bg-black/30 border border-white/15 rounded-xl px-3 py-2.5 text-white outline-none">
+                        <datalist id="bm-cat-suggestions">
+                            <option value="Umum">
+                            <option value="Kerja">
+                            <option value="AI & Tools">
+                            <option value="Sosial & Media">
+                        </datalist>
+                    </div>
+
+                    <div>
+                        <label class="block text-slate-300 mb-1">Custom Ikon (Emoji atau URL Gambar — Opsional)</label>
+                        <div class="flex gap-1.5 mb-2">
+                            <input type="text" id="field-bm-icon" placeholder="Kosongkan untuk favicon otomatis, atau isi 🚀 / https://..." class="flex-1 bg-black/30 border border-white/15 rounded-xl px-3 py-2 text-white outline-none">
+                        </div> animate-enter stagger-2">
             <div class="relative">
                 <button type="button" onclick="toggleEngineMenu()" id="search-engine-btn" class="flex items-center gap-1.5 pl-2 pr-1.5 py-1.5 rounded-lg hover:bg-white/10 transition-colors cursor-pointer" title="Ganti Mesin Pencari">
                     <span id="current-engine-logo" class="w-5 h-5 flex items-center justify-center shrink-0"></span>
