@@ -380,4 +380,1297 @@
                         <span class="text-[10px] text-slate-400 mr-1">Ikon Cepat:</span>
                         <button type="button" onclick="pickQuickIcon('')" class="px-2 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-[10px] cursor-pointer">Auto</button>
                         <button type="button" onclick="pickQuickIcon('🚀')" class="px-2 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-xs cursor-pointer">🚀</button>
-                        <button type="button" onclick="pickQuickIcon('💼')" class="px-2 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-xs cu
+                        <button type="button" onclick="pickQuickIcon('💼')" class="px-2 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-xs cursor-pointer">💼</button>
+                        <button type="button" onclick="pickQuickIcon('🤖')" class="px-2 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-xs cursor-pointer">🤖</button>
+                        <button type="button" onclick="pickQuickIcon('🎬')" class="px-2 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-xs cursor-pointer">🎬</button>
+                        <button type="button" onclick="pickQuickIcon('🎵')" class="px-2 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-xs cursor-pointer">🎵</button>
+                        <button type="button" onclick="pickQuickIcon('📚')" class="px-2 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-xs cursor-pointer">📚</button>
+                        <button type="button" onclick="pickQuickIcon('⚡')" class="px-2 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-xs cursor-pointer">⚡</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex justify-end gap-2 mt-5">
+                <button type="button" onclick="closeBookmarkModal()" class="px-3.5 py-2 rounded-xl text-xs text-slate-400 hover:bg-white/10 cursor-pointer">Batal</button>
+                <button type="submit" class="px-4 py-2 rounded-xl accent-bg text-slate-950 font-bold text-xs cursor-pointer">Simpan Bookmark</button>
+            </div>
+        </form>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MOVE / COPY BOOKMARK TO CATEGORY MODAL                                -->
+    <!-- ===================================================================== -->
+    <div id="move-copy-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-[#111827] text-slate-100 border border-white/15 rounded-2xl w-full max-w-sm p-5 shadow-2xl animate-enter">
+            <div class="flex items-center justify-between mb-3">
+                <h3 class="font-bold text-sm flex items-center gap-2">
+                    <i data-lucide="folder-input" class="w-4 h-4 accent-text"></i>
+                    <span id="mc-modal-title">Pindah / Salin Bookmark</span>
+                </h3>
+                <button type="button" onclick="closeMoveCopyModal()" class="text-slate-400 hover:text-white cursor-pointer">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <p id="mc-bookmark-name" class="text-xs text-slate-300 mb-3 truncate"></p>
+
+            <input type="hidden" id="mc-bookmark-id" value="">
+
+            <div class="space-y-3 text-xs">
+                <div>
+                    <label class="block text-slate-400 mb-1.5">Pilih Kategori Tujuan:</label>
+                    <div id="mc-existing-categories" class="flex flex-wrap gap-1.5 mb-2"></div>
+                    <input type="text" id="mc-target-category" placeholder="Atau ketik nama kategori baru..." class="w-full bg-black/30 border border-white/15 rounded-xl px-3 py-2 text-white outline-none focus:border-sky-400">
+                </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2 mt-5">
+                <button type="button" onclick="executeMoveOrCopy('move')" class="py-2.5 px-3 rounded-xl bg-white/10 hover:bg-white/15 text-white font-semibold text-xs flex items-center justify-center gap-1.5 cursor-pointer">
+                    <i data-lucide="arrow-right-left" class="w-3.5 h-3.5 text-amber-400"></i>
+                    <span>Pindahkan</span>
+                </button>
+                <button type="button" onclick="executeMoveOrCopy('copy')" class="py-2.5 px-3 rounded-xl accent-bg text-slate-950 font-bold text-xs flex items-center justify-center gap-1.5 cursor-pointer">
+                    <i data-lucide="copy-plus" class="w-3.5 h-3.5"></i>
+                    <span>Salin (Duplikat)</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- 4. SETTINGS DRAWER (TEMA, UKURAN LOGO, FONT, LAYOUT & RSS)            -->
+    <!-- ===================================================================== -->
+    <div id="settings-backdrop" onclick="closeSettingsDrawer()" class="hidden fixed inset-0 bg-black/65 backdrop-blur-xs z-40"></div>
+    <aside id="settings-drawer" class="fixed bottom-0 left-0 right-0 max-h-[85vh] bg-[#111827] text-slate-100 border-t border-white/15 rounded-t-3xl z-50 transform translate-y-full transition-transform duration-300 flex flex-col max-w-2xl mx-auto shadow-2xl">
+        
+        <!-- Drawer Header -->
+        <div class="px-5 pt-3.5 pb-3 border-b border-white/10 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+                <i data-lucide="settings-2" class="w-4 h-4 accent-text"></i>
+                <h2 class="font-bold text-sm">Kustomisasi Tampilan, Logo & RSS</h2>
+            </div>
+            <button type="button" onclick="closeSettingsDrawer()" class="p-1.5 rounded-lg bg-white/10 text-slate-300 cursor-pointer">
+                <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+        </div>
+
+        <!-- Tabs -->
+        <div class="grid grid-cols-2 border-b border-white/10 text-xs font-semibold">
+            <button type="button" onclick="switchSettingsTab('visual')" id="stab-visual" class="py-2.5 border-b-2 border-sky-400 text-white cursor-pointer">Tema, Logo & Font</button>
+            <button type="button" onclick="switchSettingsTab('rss')" id="stab-rss" class="py-2.5 border-b-2 border-transparent text-slate-400 cursor-pointer">RSS Custom & Export</button>
+        </div>
+
+        <!-- Drawer Body -->
+        <div class="p-4 overflow-y-auto space-y-4 text-xs">
+            
+            <!-- TAB 1: TEMA, LOGO SIZE, LAYOUT UI & FONT -->
+            <div id="spanel-visual" class="space-y-4">
+                
+                <!-- Visual Theme Style -->
+                <div>
+                    <label class="block text-slate-400 uppercase font-semibold tracking-wider text-[10px] mb-2">Gaya Tema Utama</label>
+                    <div class="grid grid-cols-2 gap-2">
+                        <button type="button" onclick="setVisualThemeStyle('standard')" id="vstyle-standard" class="p-2.5 rounded-xl border border-white/15 bg-white/5 text-left cursor-pointer">
+                            <div class="font-bold text-white">Standard</div>
+                            <div class="text-[10px] text-slate-400">Clean & Modern</div>
+                        </button>
+                        <button type="button" onclick="setVisualThemeStyle('material')" id="vstyle-material" class="p-2.5 rounded-xl border border-emerald-300/40 bg-[#1c231f] text-left cursor-pointer">
+                            <div class="font-bold text-emerald-300">Material You</div>
+                            <div class="text-[10px] text-emerald-200/70">Dynamic Tonal M3</div>
+                        </button>
+                        <button type="button" onclick="setVisualThemeStyle('cyberpunk')" id="vstyle-cyberpunk" class="p-2.5 rounded-xl border border-pink-500/40 bg-[#120c24] text-left cursor-pointer">
+                            <div class="font-bold text-[#00f5d4]">Cyberpunk</div>
+                            <div class="text-[10px] text-pink-400">Neon Glow</div>
+                        </button>
+                        <button type="button" onclick="setVisualThemeStyle('liquid')" id="vstyle-liquid" class="p-2.5 rounded-xl border border-sky-300/40 bg-gradient-to-br from-white/20 to-white/5 text-left cursor-pointer">
+                            <div class="font-bold text-sky-200">Liquid Glass</div>
+                            <div class="text-[10px] text-slate-300">Kaca Transparan</div>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Ukuran Logo Bookmark -->
+                <div>
+                    <label class="block text-slate-400 uppercase font-semibold tracking-wider text-[10px] mb-2">Ukuran Logo Bookmark</label>
+                    <div class="grid grid-cols-4 gap-2">
+                        <button type="button" onclick="setLogoSize('sm')" id="logosize-sm" class="p-2 rounded-xl border border-white/15 bg-white/5 text-center font-semibold cursor-pointer">Kecil</button>
+                        <button type="button" onclick="setLogoSize('md')" id="logosize-md" class="p-2 rounded-xl border border-white/15 bg-white/5 text-center font-semibold cursor-pointer">Sedang</button>
+                        <button type="button" onclick="setLogoSize('lg')" id="logosize-lg" class="p-2 rounded-xl border border-white/15 bg-white/5 text-center font-semibold cursor-pointer">Besar</button>
+                        <button type="button" onclick="setLogoSize('xl')" id="logosize-xl" class="p-2 rounded-xl border border-white/15 bg-white/5 text-center font-semibold cursor-pointer">XL</button>
+                    </div>
+                </div>
+
+                <!-- Jenis Layout Kolom Bookmark -->
+                <div>
+                    <label class="block text-slate-400 uppercase font-semibold tracking-wider text-[10px] mb-2">Layout Kolom Bookmark</label>
+                    <div class="grid grid-cols-3 gap-2">
+                        <button type="button" onclick="setUiLayout('grid')" id="layout-grid" class="p-2 rounded-xl border border-white/15 bg-white/5 text-center font-semibold cursor-pointer">
+                            Grid (4 Kolom)
+                        </button>
+                        <button type="button" onclick="setUiLayout('compact')" id="layout-compact" class="p-2 rounded-xl border border-white/15 bg-white/5 text-center font-semibold cursor-pointer">
+                            Padat (5 Kolom)
+                        </button>
+                        <button type="button" onclick="setUiLayout('list')" id="layout-list" class="p-2 rounded-xl border border-white/15 bg-white/5 text-center font-semibold cursor-pointer">
+                            List (2 Kolom)
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Pengaturan Font & Ukuran Teks -->
+                <div class="grid grid-cols-2 gap-2.5">
+                    <div>
+                        <label class="block text-slate-400 uppercase font-semibold tracking-wider text-[10px] mb-1.5">Jenis Huruf (Font)</label>
+                        <select id="cfg-font" onchange="updateSettingField('fontFamily', this.value)" class="w-full bg-black/30 border border-white/15 rounded-xl px-3 py-2 text-white outline-none">
+                            <option value="'Inter', sans-serif">Inter (Modern)</option>
+                            <option value="'Space Grotesk', sans-serif">Space Grotesk</option>
+                            <option value="'Plus Jakarta Sans', sans-serif">Plus Jakarta Sans</option>
+                            <option value="'JetBrains Mono', monospace">JetBrains Mono</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-slate-400 uppercase font-semibold tracking-wider text-[10px] mb-1.5">Ukuran Teks Label</label>
+                        <select id="cfg-font-size" onchange="updateSettingField('fontSize', this.value)" class="w-full bg-black/30 border border-white/15 rounded-xl px-3 py-2 text-white outline-none">
+                            <option value="11px">Kecil (11px)</option>
+                            <option value="12px">Normal (12px)</option>
+                            <option value="13px">Sedang (13px)</option>
+                            <option value="14px">Besar (14px)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Color Accent Palette -->
+                <div>
+                    <label class="block text-slate-400 uppercase font-semibold tracking-wider text-[10px] mb-2">Warna Aksen</label>
+                    <div class="grid grid-cols-6 gap-2" id="palette-swatches">
+                        <!-- Rendered via JS -->
+                    </div>
+                </div>
+
+                <!-- Title & Weather City -->
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-slate-300 mb-1">Judul Dashboard</label>
+                        <input type="text" id="cfg-title" oninput="updateSettingField('title', this.value)" class="w-full bg-black/30 border border-white/15 rounded-xl px-3 py-2 text-white outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-slate-300 mb-1">Kota Cuaca</label>
+                        <input type="text" id="cfg-city" oninput="updateSettingField('city', this.value)" class="w-full bg-black/30 border border-white/15 rounded-xl px-3 py-2 text-white outline-none">
+                    </div>
+                </div>
+
+                <!-- Style Toggles -->
+                <div class="grid grid-cols-2 gap-2.5">
+                    <button type="button" onclick="toggleSettingsCategoryFilter()" class="flex items-center justify-between bg-white/5 hover:bg-white/10 p-2.5 rounded-xl cursor-pointer text-left">
+                        <span id="settings-hidden-cat-label">Filter Kategori</span>
+                        <i data-lucide="eye-off" class="w-3.5 h-3.5 accent-text shrink-0"></i>
+                    </button>
+                    <label class="flex items-center justify-between bg-white/5 p-2.5 rounded-xl cursor-pointer">
+                        <span>Bookmark Icons-Only</span>
+                        <input type="checkbox" id="cfg-icons-only" onchange="updateSettingField('iconsOnly', this.checked)" class="accent-sky-400">
+                    </label>
+                </div>
+
+                <!-- Per-Category Visibility Manager (Inside Settings Only) -->
+                <div id="settings-category-visibility-panel" class="hidden bg-black/30 border border-white/10 rounded-xl p-3 space-y-2">
+                    <div class="flex items-center justify-between text-[11px] text-slate-300">
+                        <span>Tap kategori untuk sembunyikan / tampilkan:</span>
+                        <button type="button" onclick="unhideAllCategories()" class="accent-text font-semibold hover:underline cursor-pointer">Tampilkan Semua</button>
+                    </div>
+                    <div id="category-visibility-chips" class="flex items-center gap-1.5 flex-wrap">
+                        <!-- Rendered dynamically -->
+                    </div>
+                </div>
+
+                <!-- Background Wallpaper URL -->
+                <div>
+                    <label class="block text-slate-300 mb-1">Background Wallpaper URL</label>
+                    <div class="flex gap-2">
+                        <input type="url" id="cfg-wallpaper" placeholder="https://images.unsplash.com/..." class="flex-1 bg-black/30 border border-white/15 rounded-xl px-3 py-2 text-white outline-none">
+                        <button type="button" onclick="applyWallpaperSetting()" class="px-3 py-2 rounded-xl bg-white/10 font-semibold cursor-pointer">Pasang</button>
+                    </div>
+                </div>
+
+                <div class="pt-2 flex justify-between items-center border-t border-white/10">
+                    <button type="button" onclick="resetDemoData()" class="text-rose-400 hover:underline cursor-pointer">Reset Default</button>
+                    <label class="flex items-center gap-2 cursor-pointer text-slate-300">
+                        <input type="checkbox" id="cfg-hairline" onchange="updateSettingField('hairline', this.checked)" class="accent-sky-400">
+                        <span>Border Tipis (Hairline)</span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- TAB 2: RSS CUSTOM & EXPORT HTML -->
+            <div id="spanel-rss" class="hidden space-y-4">
+                <div class="space-y-3">
+                    <label class="block text-slate-400 uppercase font-semibold tracking-wider text-[10px]">Konfigurasi RSS Feed Bahasa Indonesia & Global</label>
+                    <div>
+                        <label class="block text-slate-300 mb-1">Preset Sumber RSS</label>
+                        <select id="cfg-rss-preset" onchange="applyRssPreset(this.value)" class="w-full bg-black/30 border border-white/15 rounded-xl px-3 py-2 text-white outline-none">
+                            <option value="https://www.antaranews.com/rss/tekno.xml">🇮🇩 Antara News — Tekno</option>
+                            <option value="https://www.antaranews.com/rss/top-news.xml">🇮🇩 Antara News — Berita Utama</option>
+                            <option value="https://rss.tempo.co/tekno">🇮🇩 Tempo.co — Tekno</option>
+                            <option value="https://www.cnnindonesia.com/teknologi/rss">🇮🇩 CNN Indonesia — Teknologi</option>
+                            <option value="https://www.republika.co.id/rss">🇮🇩 Republika — Berita Terkini</option>
+                            <option value="https://hnrss.org/frontpage">🌐 Hacker News (English)</option>
+                            <option value="https://www.theverge.com/rss/index.xml">🌐 The Verge (English)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-slate-300 mb-1">URL Feed RSS Custom</label>
+                        <input type="url" id="cfg-rss-url" placeholder="https://..." class="w-full bg-black/30 border border-white/15 rounded-xl px-3 py-2 font-mono text-white outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-slate-300 mb-1">Nama Label RSS</label>
+                        <input type="text" id="cfg-rss-label" placeholder="Berita Pilihan" class="w-full bg-black/30 border border-white/15 rounded-xl px-3 py-2 text-white outline-none">
+                    </div>
+                    <button type="button" onclick="saveCustomRss()" class="w-full py-2.5 rounded-xl accent-bg text-slate-950 font-bold cursor-pointer">
+                        Simpan & Muat Feed RSS
+                    </button>
+                </div>
+
+                <div class="pt-3 border-t border-white/10">
+                    <button type="button" onclick="exportMobileHtml()" class="w-full py-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-white font-semibold cursor-pointer flex items-center justify-center gap-2">
+                        <i data-lucide="download" class="w-4 h-4 accent-text"></i>
+                        <span>Unduh Homepage HTML Mandiri</span>
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </aside>
+
+    <script>
+        // ==========================================
+        // 1. CONSTANTS & DEFAULT STATE
+        // ==========================================
+        const SEARCH_ENGINES = {
+            ddg: {
+                name: 'DuckDuckGo',
+                url: 'https://duckduckgo.com/?q=',
+                svg: '<svg viewBox="0 0 24 24" class="w-4 h-4"><circle cx="12" cy="12" r="11" fill="#DE5833"/><path d="M12.5 5.5c-2.2 0-3.8 1.5-3.8 3.6 0 1.4.7 2.4 1.6 3.1-.8.7-1.4 1.8-1.4 3.2 0 1.8 1.3 3.1 3.4 3.1 2.2 0 3.7-1.3 3.7-3.2 0-1.3-.6-2.3-1.4-3 .8-.7 1.4-1.7 1.4-3.1 0-2.1-1.5-3.7-3.5-3.7z" fill="#FFF"/><circle cx="11.2" cy="8.8" r="0.8" fill="#1E293B"/><path d="M13 10.2c1.2 0 2.5.3 2.5.9s-1.3.9-2.5.9-1.8-.4-1.8-.9.6-.9 1.8-.9z" fill="#FACC15"/></svg>'
+            },
+            google: {
+                name: 'Google',
+                url: 'https://www.google.com/search?q=',
+                svg: '<svg viewBox="0 0 24 24" class="w-4 h-4"><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5c-.3 1.5-1.1 2.8-2.4 3.6v3h3.9c2.3-2.1 3.5-5.2 3.5-8.8z"/><path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-2.9l-3.9-3c-1.1.7-2.5 1.2-4.1 1.2-3.2 0-5.9-2.1-6.8-5H1.2v3.1C3.2 21.3 7.3 24 12 24z"/><path fill="#FBBC05" d="M5.2 14.3c-.2-.7-.4-1.5-.4-2.3s.2-1.6.4-2.3V6.6H1.2C.4 8.2 0 10.1 0 12s.4 3.8 1.2 5.4l4-3.1z"/><path fill="#EA4335" d="M12 4.8c1.8 0 3.3.6 4.6 1.8l3.4-3.4C18 1.2 15.2 0 12 0 7.3 0 3.2 2.7 1.2 6.6l4 3.1c.9-2.9 3.6-4.9 6.8-4.9z"/></svg>'
+            },
+            brave: {
+                name: 'Brave Search',
+                url: 'https://search.brave.com/search?q=',
+                svg: '<svg viewBox="0 0 24 24" class="w-4 h-4"><path fill="#FB542B" d="M12 2L4 5.5v6.2c0 5.1 3.4 9.7 8 10.8 4.6-1.1 8-5.7 8-10.8V5.5L12 2z"/><path fill="#FFF" d="M12 6.5l3.5 2.5-1.2 4.5L12 16l-2.3-2.5L8.5 9 12 6.5z"/></svg>'
+            },
+            perplexity: {
+                name: 'Perplexity AI',
+                url: 'https://www.perplexity.ai/search?q=',
+                svg: '<svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="#22D3EE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M4.93 4.93l14.14 14.14M2 12h20M4.93 19.07L19.07 4.93"/></svg>'
+            }
+        };
+
+        const LOGO_SIZE_MAP = {
+            sm: { box: '36px', img: '20px' },
+            md: { box: '44px', img: '26px' },
+            lg: { box: '52px', img: '30px' },
+            xl: { box: '60px', img: '36px' }
+        };
+
+        const COLOR_PALETTES = [
+            { name: 'Sky', hex: '#38bdf8' },
+            { name: 'Cyber', hex: '#00f5d4' },
+            { name: 'Pink', hex: '#f72585' },
+            { name: 'Mint', hex: '#34d399' },
+            { name: 'Amber', hex: '#fbbf24' },
+            { name: 'Violet', hex: '#a78bfa' }
+        ];
+
+        const FALLBACK_RSS_NEWS = [
+            {
+                title: 'Perkembangan Kecerdasan Buatan Lokal & Otomasi Alur Kerja Modern di Indonesia',
+                source: 'Antara News — Tekno',
+                date: 'Hari ini',
+                link: 'https://www.antaranews.com/tekno',
+                thumbnail: 'https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=400&q=75'
+            },
+            {
+                title: 'Tips Mengamankan Privasi Peramban Mobile dari Pelacak Iklan Lintas Situs',
+                source: 'Teknologi & Keamanan',
+                date: '2 jam lalu',
+                link: 'https://search.brave.com',
+                thumbnail: 'https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?auto=format&fit=crop&w=400&q=75'
+            },
+            {
+                title: 'Desain Antarmuka Material You & Glassmorphism Kembali Populer di Aplikasi Web',
+                source: 'UI/UX Digest',
+                date: '5 jam lalu',
+                link: 'https://github.com',
+                thumbnail: 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=400&q=75'
+            }
+        ];
+
+        const DEFAULT_STATE = {
+            title: 'My Homepage',
+            city: 'Jakarta',
+            darkMode: true,
+            themeStyle: 'standard',
+            uiLayout: 'grid',
+            logoSize: 'lg',
+            fontSize: '12px',
+            fontFamily: "'Inter', sans-serif",
+            accent: '#38bdf8',
+            hairline: false,
+            iconsOnly: false,
+            hiddenCategories: [],
+            wallpaper: '',
+            searchEngine: 'ddg',
+            activeBookmarkCategory: 'Semua',
+            rss: {
+                url: 'https://www.antaranews.com/rss/tekno.xml',
+                label: 'Antara News — Tekno'
+            },
+            bookmarks: [
+                { id: 'bm-1', name: 'GitHub', href: 'https://github.com', category: 'Kerja', icon: '' },
+                { id: 'bm-2', name: 'ChatGPT', href: 'https://chatgpt.com', category: 'AI & Tools', icon: '' },
+                { id: 'bm-3', name: 'Gemini', href: 'https://gemini.google.com', category: 'AI & Tools', icon: '' },
+                { id: 'bm-4', name: 'YouTube', href: 'https://youtube.com', category: 'Sosial & Media', icon: '' },
+                { id: 'bm-5', name: 'Gmail', href: 'https://mail.google.com', category: 'Kerja', icon: '' },
+                { id: 'bm-6', name: 'Reddit', href: 'https://reddit.com', category: 'Sosial & Media', icon: '' },
+                { id: 'bm-7', name: 'Cloudflare', href: 'https://dash.cloudflare.com', category: 'Kerja', icon: '' },
+                { id: 'bm-8', name: 'Perplexity', href: 'https://perplexity.ai', category: 'AI & Tools', icon: '' }
+            ]
+        };
+
+        let state = loadInitialState();
+        let searchFilterQuery = '';
+        let activeActionBookmarkId = null;
+        let longPressTimer = null;
+        let longPressTriggered = false;
+        let draggedBookmarkId = null;
+
+        function loadInitialState() {
+            try {
+                const raw = localStorage.getItem('gethomepage_mobile_v5');
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (parsed && Array.isArray(parsed.bookmarks)) {
+                        const merged = Object.assign({}, DEFAULT_STATE, parsed);
+                        if (!Array.isArray(merged.hiddenCategories)) merged.hiddenCategories = [];
+                        return merged;
+                    }
+                }
+            } catch (e) {}
+            return JSON.parse(JSON.stringify(DEFAULT_STATE));
+        }
+
+        function saveConfig() {
+            try {
+                localStorage.setItem('gethomepage_mobile_v5', JSON.stringify(state));
+            } catch (e) {}
+        }
+
+        function escapeHtml(str) {
+            return String(str || '').replace(/[&<>"']/g, function(ch) {
+                return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[ch];
+            });
+        }
+
+        // ==========================================
+        // 2. SEARCH BAR & ENGINE LOGO SWITCHER
+        // ==========================================
+        function renderSearchEngineLogos() {
+            const engKey = (state.searchEngine && SEARCH_ENGINES[state.searchEngine]) ? state.searchEngine : 'ddg';
+            const currentBox = document.getElementById('current-engine-logo');
+            if (currentBox) currentBox.innerHTML = SEARCH_ENGINES[engKey].svg;
+
+            Object.keys(SEARCH_ENGINES).forEach(function(k) {
+                const optEl = document.getElementById('opt-logo-' + k);
+                if (optEl) optEl.innerHTML = SEARCH_ENGINES[k].svg;
+            });
+        }
+
+        function toggleEngineMenu() {
+            const menu = document.getElementById('engine-dropdown');
+            if (menu) menu.classList.toggle('hidden');
+        }
+
+        function selectSearchEngine(key) {
+            state.searchEngine = key;
+            saveConfig();
+            renderSearchEngineLogos();
+            const menu = document.getElementById('engine-dropdown');
+            if (menu) menu.classList.add('hidden');
+            showToast('Mesin pencari: ' + SEARCH_ENGINES[key].name);
+        }
+
+        function filterDashboardItems(val) {
+            searchFilterQuery = val || '';
+            renderBookmarks();
+        }
+
+        function handleSearchBar(e) {
+            e.preventDefault();
+            const input = document.getElementById('main-search-input');
+            const q = input ? input.value.trim() : '';
+            if (!q) return;
+
+            if (/^(https?:\/\/)?([a-zA-Z0-9-]+\.)+[a-zA-Z]{2,}(\/.*)?$/.test(q) && q.indexOf(' ') === -1) {
+                const targetUrl = /^https?:\/\//i.test(q) ? q : 'https://' + q;
+                window.open(targetUrl, '_blank');
+                return;
+            }
+
+            const eng = SEARCH_ENGINES[state.searchEngine] || SEARCH_ENGINES.ddg;
+            window.open(eng.url + encodeURIComponent(q), '_blank');
+        }
+
+        document.addEventListener('click', function(e) {
+            const btn = document.getElementById('search-engine-btn');
+            const menu = document.getElementById('engine-dropdown');
+            if (btn && menu && !btn.contains(e.target) && !menu.contains(e.target)) {
+                menu.classList.add('hidden');
+            }
+        });
+
+        // ==========================================
+        // 3. CLOCK & REAL-TIME WEATHER
+        // ==========================================
+        function updateDateTime() {
+            const now = new Date();
+            const timeEl = document.getElementById('live-time-text');
+            const dateEl = document.getElementById('live-date-text');
+            if (timeEl) {
+                timeEl.textContent = now.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
+            }
+            if (dateEl) {
+                dateEl.textContent = now.toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'short', year: 'numeric' });
+            }
+        }
+        setInterval(updateDateTime, 1000);
+        updateDateTime();
+
+        async function loadOpenMeteoWeather() {
+            const cityEl = document.getElementById('weather-city');
+            const tempEl = document.getElementById('weather-temp');
+            const descEl = document.getElementById('weather-desc');
+            if (cityEl) cityEl.textContent = state.city || 'Cuaca';
+
+            try {
+                const res = await fetch('https://api.open-meteo.com/v1/forecast?latitude=-6.2088&longitude=106.8456&current_weather=true');
+                const data = await res.json();
+                if (data && data.current_weather) {
+                    const temp = Math.round(data.current_weather.temperature);
+                    const code = data.current_weather.weathercode;
+                    if (tempEl) tempEl.textContent = temp + '°C';
+                    if (descEl) descEl.textContent = code <= 3 ? 'Cerah Berawan' : (code >= 51 ? 'Hujan Ringan' : 'Berawan');
+                }
+            } catch (e) {
+                if (tempEl) tempEl.textContent = '29°C';
+            }
+        }
+
+        // ==========================================
+        // 4. VISUAL THEME, LOGO SIZE, LAYOUT & FONT
+        // ==========================================
+        function applyVisualTheme() {
+            const root = document.documentElement;
+            root.classList.remove('dark', 'light-theme', 'theme-cyberpunk', 'theme-liquid', 'theme-material');
+
+            if (state.themeStyle === 'cyberpunk') {
+                root.classList.add('dark', 'theme-cyberpunk');
+            } else if (state.themeStyle === 'liquid') {
+                root.classList.add('dark', 'theme-liquid');
+            } else if (state.themeStyle === 'material') {
+                root.classList.add('dark', 'theme-material');
+            } else if (state.darkMode) {
+                root.classList.add('dark');
+            } else {
+                root.classList.add('light-theme');
+            }
+
+            root.style.setProperty('--accent', state.accent);
+            root.style.setProperty('--font-main', state.fontFamily || "'Inter', sans-serif");
+            root.style.setProperty('--bm-font-size', state.fontSize || '12px');
+
+            const lSize = LOGO_SIZE_MAP[state.logoSize || 'lg'] || LOGO_SIZE_MAP.lg;
+            root.style.setProperty('--bm-logo-box', lSize.box);
+            root.style.setProperty('--bm-logo-img', lSize.img);
+
+            const orbs = document.getElementById('liquid-orbs');
+            if (orbs) orbs.classList.toggle('hidden', state.themeStyle !== 'liquid');
+
+            const modeIcon = document.getElementById('theme-mode-icon');
+            if (modeIcon) modeIcon.setAttribute('data-lucide', state.darkMode ? 'sun' : 'moon');
+
+            const wp = document.getElementById('wallpaper-bg');
+            if (wp) {
+                if (state.wallpaper) {
+                    wp.style.backgroundImage = "url('" + state.wallpaper + "')";
+                    wp.style.opacity = '0.35';
+                } else {
+                    wp.style.backgroundImage = 'none';
+                }
+            }
+
+            const titleEl = document.getElementById('dashboard-title');
+            if (titleEl) titleEl.textContent = state.title;
+
+            document.getElementById('cfg-title').value = state.title;
+            document.getElementById('cfg-city').value = state.city;
+            document.getElementById('cfg-font').value = state.fontFamily || "'Inter', sans-serif";
+            document.getElementById('cfg-font-size').value = state.fontSize || '12px';
+            document.getElementById('cfg-hairline').checked = !!state.hairline;
+            document.getElementById('cfg-icons-only').checked = !!state.iconsOnly;
+            document.getElementById('cfg-wallpaper').value = state.wallpaper || '';
+            document.getElementById('cfg-rss-url').value = (state.rss && state.rss.url) || '';
+            document.getElementById('cfg-rss-label').value = (state.rss && state.rss.label) || '';
+
+            ['standard', 'material', 'cyberpunk', 'liquid'].forEach(function(st) {
+                const btn = document.getElementById('vstyle-' + st);
+                if (btn) {
+                    btn.classList.toggle('ring-2', state.themeStyle === st);
+                    btn.classList.toggle('ring-sky-400', state.themeStyle === st);
+                }
+            });
+
+            ['sm', 'md', 'lg', 'xl'].forEach(function(sz) {
+                const btn = document.getElementById('logosize-' + sz);
+                if (btn) {
+                    btn.classList.toggle('ring-2', (state.logoSize || 'lg') === sz);
+                    btn.classList.toggle('ring-sky-400', (state.logoSize || 'lg') === sz);
+                }
+            });
+
+            ['grid', 'compact', 'list'].forEach(function(ly) {
+                const btn = document.getElementById('layout-' + ly);
+                if (btn) {
+                    btn.classList.toggle('ring-2', state.uiLayout === ly);
+                    btn.classList.toggle('ring-sky-400', state.uiLayout === ly);
+                }
+            });
+
+            renderSearchEngineLogos();
+            renderPaletteSwatches();
+            if (window.lucide) lucide.createIcons();
+        }
+
+        function setLogoSize(size) {
+            state.logoSize = size;
+            saveConfig();
+            applyVisualTheme();
+            showToast('Ukuran logo diubah ke ' + size.toUpperCase());
+        }
+
+        function setVisualThemeStyle(style) {
+            state.themeStyle = style;
+            if (style === 'cyberpunk') state.accent = '#00f5d4';
+            if (style === 'liquid') state.accent = '#7dd3fc';
+            if (style === 'material') state.accent = '#a8dab5';
+            saveConfig();
+            applyVisualTheme();
+            renderBookmarks();
+            showToast('Tema ' + (style === 'material' ? 'MATERIAL YOU' : style.toUpperCase()) + ' diaktifkan!');
+        }
+
+        function setUiLayout(layout) {
+            state.uiLayout = layout;
+            saveConfig();
+            applyVisualTheme();
+            renderBookmarks();
+            showToast('Layout diubah ke ' + layout.toUpperCase());
+        }
+
+        function renderPaletteSwatches() {
+            const container = document.getElementById('palette-swatches');
+            if (!container) return;
+            container.innerHTML = COLOR_PALETTES.map(function(p) {
+                const active = state.accent.toLowerCase() === p.hex.toLowerCase();
+                return '<button type="button" onclick="selectAccentColor(\'' + p.hex + '\')" class="p-2 rounded-xl border ' + (active ? 'border-white scale-105' : 'border-white/10') + ' bg-white/5 flex flex-col items-center gap-1 cursor-pointer">' +
+                    '<span class="w-5 h-5 rounded-full" style="background:' + p.hex + '"></span>' +
+                    '<span class="text-[10px] truncate w-full text-center">' + p.name + '</span>' +
+                '</button>';
+            }).join('');
+        }
+
+        // ==========================================
+        // 5. BOOKMARKS RENDERER, CATEGORY & CRUD
+        // ==========================================
+        function setBookmarkCategory(cat) {
+            state.activeBookmarkCategory = cat;
+            activeActionBookmarkId = null;
+            saveConfig();
+            renderBookmarks();
+        }
+
+        function toggleSettingsCategoryFilter() {
+            const panel = document.getElementById('settings-category-visibility-panel');
+            if (panel) {
+                panel.classList.toggle('hidden');
+            }
+            renderBookmarks();
+        }
+
+        function toggleHideSingleCategory(cat) {
+            if (!Array.isArray(state.hiddenCategories)) state.hiddenCategories = [];
+            const idx = state.hiddenCategories.indexOf(cat);
+            if (idx === -1) {
+                state.hiddenCategories.push(cat);
+                if (state.activeBookmarkCategory === cat) {
+                    state.activeBookmarkCategory = 'Semua';
+                }
+                showToast('Kategori "' + cat + '" disembunyikan');
+            } else {
+                state.hiddenCategories.splice(idx, 1);
+                showToast('Kategori "' + cat + '" ditampilkan');
+            }
+            saveConfig();
+            renderBookmarks();
+        }
+
+        function unhideAllCategories() {
+            state.hiddenCategories = [];
+            saveConfig();
+            renderBookmarks();
+            showToast('Semua kategori ditampilkan');
+        }
+
+        function handleBookmarkDragStart(e, id) {
+            cancelBookmarkPress();
+            draggedBookmarkId = id;
+            if (e.dataTransfer) {
+                e.dataTransfer.effectAllowed = 'move';
+                e.dataTransfer.setData('text/plain', id);
+            }
+            const card = e.currentTarget;
+            if (card) card.classList.add('opacity-50', 'scale-95');
+        }
+
+        function handleBookmarkDragEnd(e) {
+            draggedBookmarkId = null;
+            if (e.currentTarget) e.currentTarget.classList.remove('opacity-50', 'scale-95');
+            document.querySelectorAll('.drop-target-active').forEach(function(el) {
+                el.classList.remove('drop-target-active', 'ring-2', 'ring-sky-400');
+            });
+        }
+
+        function handleBookmarkDragOver(e) {
+            e.preventDefault();
+            if (e.dataTransfer) e.dataTransfer.dropEffect = 'move';
+            e.currentTarget.classList.add('drop-target-active', 'ring-2', 'ring-sky-400');
+        }
+
+        function handleBookmarkDragLeave(e) {
+            e.currentTarget.classList.remove('drop-target-active', 'ring-2', 'ring-sky-400');
+        }
+
+        function handleDropOnBookmark(e, targetId) {
+            e.preventDefault();
+            e.currentTarget.classList.remove('drop-target-active', 'ring-2', 'ring-sky-400');
+            const sourceId = draggedBookmarkId || (e.dataTransfer && e.dataTransfer.getData('text/plain'));
+            if (!sourceId || sourceId === targetId) return;
+
+            const fromIdx = state.bookmarks.findIndex(function(b) { return b.id === sourceId; });
+            const toIdx = state.bookmarks.findIndex(function(b) { return b.id === targetId; });
+            if (fromIdx === -1 || toIdx === -1) return;
+
+            const movedItem = state.bookmarks.splice(fromIdx, 1)[0];
+            const targetItem = state.bookmarks[toIdx];
+            if (targetItem && targetItem.category) {
+                movedItem.category = targetItem.category;
+            }
+            state.bookmarks.splice(toIdx, 0, movedItem);
+            saveConfig();
+            renderBookmarks();
+            showToast('Urutan bookmark diperbarui');
+        }
+
+        function handleDropOnCategoryTab(e, targetCat) {
+            e.preventDefault();
+            e.currentTarget.classList.remove('drop-target-active', 'ring-2', 'ring-sky-400');
+            const sourceId = draggedBookmarkId || (e.dataTransfer && e.dataTransfer.getData('text/plain'));
+            if (!sourceId || !targetCat || targetCat === 'Semua') return;
+
+            const bm = state.bookmarks.find(function(b) { return b.id === sourceId; });
+            if (!bm) return;
+            bm.category = targetCat;
+            saveConfig();
+            renderBookmarks();
+            showToast('Dipindahkan ke "' + targetCat + '"');
+        }
+
+        function startBookmarkPress(e, id) {
+            if (e.target.closest('button')) return;
+            longPressTriggered = false;
+            clearTimeout(longPressTimer);
+            longPressTimer = setTimeout(function() {
+                longPressTriggered = true;
+                activeActionBookmarkId = id;
+                if (navigator.vibrate) navigator.vibrate(25);
+                renderBookmarks();
+            }, 480);
+        }
+
+        function cancelBookmarkPress() {
+            clearTimeout(longPressTimer);
+        }
+
+        function handleBookmarkLinkClick(e) {
+            if (longPressTriggered || activeActionBookmarkId) {
+                e.preventDefault();
+                longPressTriggered = false;
+            }
+        }
+
+        document.addEventListener('click', function(e) {
+            if (activeActionBookmarkId && !e.target.closest('[data-bm-card="' + activeActionBookmarkId + '"]')) {
+                activeActionBookmarkId = null;
+                renderBookmarks();
+            }
+        });
+
+        function handleFaviconFallback(imgEl, initialLetter) {
+            const step = parseInt(imgEl.dataset.step || '0', 10);
+            if (step === 0 && imgEl.dataset.google) {
+                imgEl.dataset.step = '1';
+                imgEl.src = imgEl.dataset.google;
+            } else if (step === 1 && imgEl.dataset.ddg) {
+                imgEl.dataset.step = '2';
+                imgEl.src = imgEl.dataset.ddg;
+            } else {
+                const span = document.createElement('span');
+                span.className = 'font-extrabold accent-text select-none';
+                span.style.fontSize = 'calc(var(--bm-logo-img) * 0.85)';
+                span.textContent = initialLetter;
+                imgEl.replaceWith(span);
+            }
+        }
+
+        function verifyFaviconLoaded(imgEl, initialLetter) {
+            if (!imgEl || imgEl.naturalWidth === 0) {
+                handleFaviconFallback(imgEl, initialLetter);
+            }
+        }
+
+        function moveBookmarkOrder(id, direction) {
+            const idx = state.bookmarks.findIndex(function(b) { return b.id === id; });
+            if (idx === -1) return;
+            const targetIdx = idx + direction;
+            if (targetIdx < 0 || targetIdx >= state.bookmarks.length) return;
+            const temp = state.bookmarks[idx];
+            state.bookmarks[idx] = state.bookmarks[targetIdx];
+            state.bookmarks[targetIdx] = temp;
+            saveConfig();
+            renderBookmarks();
+        }
+
+        function renderBookmarks() {
+            const cardBorderStyle = state.hairline ? 'hp-card-hairline' : 'hp-card-shadow';
+            const q = searchFilterQuery.toLowerCase();
+            const hiddenCats = Array.isArray(state.hiddenCategories) ? state.hiddenCategories : [];
+
+            const countBadge = document.getElementById('bm-count-badge');
+            const settingsCatLabel = document.getElementById('settings-hidden-cat-label');
+
+            if (countBadge) countBadge.textContent = state.bookmarks.length;
+            if (settingsCatLabel) {
+                settingsCatLabel.textContent = hiddenCats.length > 0
+                    ? 'Filter Kategori (' + hiddenCats.length + ')'
+                    : 'Filter Kategori';
+            }
+
+            const allCategories = Array.from(new Set(state.bookmarks.map(function(b) { return b.category || 'Umum'; })));
+
+            const chipsContainer = document.getElementById('category-visibility-chips');
+            if (chipsContainer) {
+                chipsContainer.innerHTML = allCategories.map(function(cat) {
+                    const isHidden = hiddenCats.indexOf(cat) !== -1;
+                    const safeCat = escapeHtml(cat);
+                    const chipCls = isHidden
+                        ? 'bg-rose-500/15 border border-rose-400/40 text-rose-300 line-through'
+                        : 'bg-white/10 border border-white/15 text-white';
+                    return '<button type="button" data-cat="' + safeCat + '" onclick="toggleHideSingleCategory(this.dataset.cat)" class="px-2.5 py-1 rounded-lg text-[11px] flex items-center gap-1.5 cursor-pointer transition-all ' + chipCls + '">' +
+                        '<i data-lucide="' + (isHidden ? 'eye-off' : 'eye') + '" class="w-3 h-3"></i>' +
+                        '<span>' + safeCat + '</span>' +
+                    '</button>';
+                }).join('');
+            }
+
+            const visibleCategories = ['Semua'].concat(allCategories.filter(function(cat) {
+                return hiddenCats.indexOf(cat) === -1;
+            }));
+
+            if (visibleCategories.indexOf(state.activeBookmarkCategory) === -1) {
+                state.activeBookmarkCategory = 'Semua';
+            }
+
+            const tabsContainer = document.getElementById('bookmark-category-tabs');
+            if (tabsContainer) {
+                tabsContainer.innerHTML = visibleCategories.map(function(cat) {
+                    const active = cat === state.activeBookmarkCategory;
+                    const cls = active ? 'accent-bg text-slate-950 font-bold shadow-sm' : 'hp-card opacity-75 hover:opacity-100';
+                    const safeCat = escapeHtml(cat);
+                    const dropAttrs = cat !== 'Semua'
+                        ? ' ondragover="handleBookmarkDragOver(event)" ondragleave="handleBookmarkDragLeave(event)" ondrop="handleDropOnCategoryTab(event, this.dataset.cat)"'
+                        : '';
+                    return '<button type="button" data-cat="' + safeCat + '"' + dropAttrs + ' onclick="setBookmarkCategory(this.dataset.cat)" class="px-2.5 py-1 rounded-lg text-[11px] whitespace-nowrap transition-all cursor-pointer ' + cls + '">' + safeCat + '</button>';
+                }).join('');
+            }
+
+            const filteredBm = state.bookmarks.filter(function(b) {
+                const catName = b.category || 'Umum';
+                if (hiddenCats.indexOf(catName) !== -1) return false;
+                const matchCat = state.activeBookmarkCategory === 'Semua' || catName === state.activeBookmarkCategory;
+                const matchQ = !q || b.name.toLowerCase().indexOf(q) !== -1 || catName.toLowerCase().indexOf(q) !== -1;
+                return matchCat && matchQ;
+            });
+
+            const bmGrid = document.getElementById('bookmarks-grid');
+            if (!bmGrid) return;
+
+            if (state.uiLayout === 'list') {
+                bmGrid.className = 'grid grid-cols-2 gap-2.5';
+            } else if (state.uiLayout === 'compact') {
+                bmGrid.className = 'grid grid-cols-5 sm:grid-cols-8 gap-2';
+            } else {
+                bmGrid.className = state.iconsOnly
+                    ? 'grid grid-cols-5 sm:grid-cols-8 gap-2'
+                    : 'grid grid-cols-4 sm:grid-cols-6 gap-2.5';
+            }
+
+            if (filteredBm.length === 0) {
+                bmGrid.innerHTML = '<div class="col-span-full hp-card rounded-xl p-4 text-center text-xs opacity-65">Tidak ada bookmark yang ditampilkan pada kategori aktif.</div>';
+            } else {
+                bmGrid.innerHTML = filteredBm.map(function(bm) {
+                    let domain = '';
+                    let origin = '';
+                    try {
+                        const u = new URL(bm.href);
+                        domain = u.hostname;
+                        origin = u.origin;
+                    } catch (e) {}
+
+                    const siteFavicon = origin ? origin + '/favicon.ico' : '';
+                    const ddgFavicon = domain ? 'https://icons.duckduckgo.com/ip3/' + domain + '.ico' : '';
+                    const googleFavicon = domain ? 'https://www.google.com/s2/favicons?domain=' + domain + '&sz=128' : '';
+                    const initialLetter = escapeHtml((bm.name || '?').charAt(0).toUpperCase());
+                    const safeName = escapeHtml(bm.name);
+                    const safeCategory = escapeHtml(bm.category || 'Umum');
+                    const safeHref = escapeHtml(bm.href);
+                    const safeId = escapeHtml(bm.id);
+                    const isList = state.uiLayout === 'list';
+                    const isActionOpen = activeActionBookmarkId === bm.id;
+
+                    let iconMarkup = '';
+                    if (bm.icon && /^https?:\/\//i.test(bm.icon)) {
+                        iconMarkup = '<img src="' + escapeHtml(bm.icon) + '" onload="verifyFaviconLoaded(this, \'' + initialLetter + '\')" onerror="handleFaviconFallback(this, \'' + initialLetter + '\')" class="bm-icon-img rounded-md object-contain">';
+                    } else if (bm.icon) {
+                        iconMarkup = '<span style="font-size: var(--bm-logo-img); line-height: 1;">' + escapeHtml(bm.icon) + '</span>';
+                    } else if (origin) {
+                        iconMarkup = '<img src="' + siteFavicon + '" data-step="0" data-google="' + googleFavicon + '" data-ddg="' + ddgFavicon + '" onload="verifyFaviconLoaded(this, \'' + initialLetter + '\')" onerror="handleFaviconFallback(this, \'' + initialLetter + '\')" class="bm-icon-img rounded-md object-contain">';
+                    } else {
+                        iconMarkup = '<span class="font-extrabold accent-text" style="font-size: calc(var(--bm-logo-img) * 0.85);">' + initialLetter + '</span>';
+                    }
+
+                    const dragAttrs = 'draggable="true" ondragstart="handleBookmarkDragStart(event, \'' + safeId + '\')" ondragend="handleBookmarkDragEnd(event)" ondragover="handleBookmarkDragOver(event)" ondragleave="handleBookmarkDragLeave(event)" ondrop="handleDropOnBookmark(event, \'' + safeId + '\')"';
+                    const pressAttrs = dragAttrs + ' data-bm-card="' + safeId + '" onpointerdown="startBookmarkPress(event, \'' + safeId + '\')" onpointerup="cancelBookmarkPress()" onpointerleave="cancelBookmarkPress()" onpointercancel="cancelBookmarkPress()" oncontextmenu="event.preventDefault(); activeActionBookmarkId=\'' + safeId + '\'; renderBookmarks();"';
+
+                    if (isList) {
+                        return '<div ' + pressAttrs + ' class="hp-card ' + cardBorderStyle + ' rounded-xl p-2.5 flex items-center justify-between gap-2 relative select-none ' + (isActionOpen ? 'ring-2 ring-sky-400' : '') + '">' +
+                            '<a href="' + safeHref + '" target="_blank" rel="noopener" draggable="false" onclick="handleBookmarkLinkClick(event)" class="flex items-center gap-2.5 min-w-0 flex-1">' +
+                                '<div class="bm-icon-box rounded-xl bg-white/10 flex items-center justify-center shrink-0">' + iconMarkup + '</div>' +
+                                '<div class="min-w-0">' +
+                                    '<span class="bm-label-text font-semibold truncate block">' + safeName + '</span>' +
+                                    '<span class="text-[10px] opacity-55 truncate block">' + safeCategory + '</span>' +
+                                '</div>' +
+                            '</a>' +
+                            (isActionOpen ? (
+                                '<div class="flex items-center gap-1 shrink-0">' +
+                                    '<button type="button" onclick="moveBookmarkOrder(\'' + safeId + '\', -1)" class="w-6 h-7 rounded-lg bg-white/10 text-white flex items-center justify-center cursor-pointer text-xs" title="Geser Kiri">◀</button>' +
+                                    '<button type="button" onclick="moveBookmarkOrder(\'' + safeId + '\', 1)" class="w-6 h-7 rounded-lg bg-white/10 text-white flex items-center justify-center cursor-pointer text-xs" title="Geser Kanan">▶</button>' +
+                                    '<button type="button" onclick="openMoveCopyModal(\'' + safeId + '\')" class="w-7 h-7 rounded-lg bg-sky-500 text-slate-950 flex items-center justify-center cursor-pointer shadow" title="Pindah / Salin Kategori">' +
+                                        '<i data-lucide="folder-input" class="w-3.5 h-3.5"></i>' +
+                                    '</button>' +
+                                    '<button type="button" onclick="openEditBookmarkModal(\'' + safeId + '\')" class="w-7 h-7 rounded-lg bg-slate-800 border border-white/20 text-white flex items-center justify-center cursor-pointer shadow" title="Edit Bookmark">' +
+                                        '<i data-lucide="pencil" class="w-3.5 h-3.5"></i>' +
+                                    '</button>' +
+                                    '<button type="button" onclick="deleteBookmark(\'' + safeId + '\')" class="w-7 h-7 rounded-lg bg-rose-500 text-white flex items-center justify-center text-sm font-bold cursor-pointer shadow" title="Hapus">×</button>' +
+                                '</div>'
+                            ) : '') +
+                        '</div>';
+                    }
+
+                    return '<div ' + pressAttrs + ' class="hp-card ' + cardBorderStyle + ' rounded-xl p-2.5 flex flex-col items-center justify-center gap-1.5 text-center relative select-none ' + (isActionOpen ? 'ring-2 ring-sky-400 scale-[1.03]' : '') + '">' +
+                        '<a href="' + safeHref + '" target="_blank" rel="noopener" draggable="false" onclick="handleBookmarkLinkClick(event)" class="flex flex-col items-center gap-1.5 w-full">' +
+                            '<div class="bm-icon-box rounded-xl bg-white/10 flex items-center justify-center">' + iconMarkup + '</div>' +
+                            (state.iconsOnly ? '' : '<span class="bm-label-text font-medium truncate w-full">' + safeName + '</span>') +
+                        '</a>' +
+                        (isActionOpen ? (
+                            '<div class="absolute -top-2.5 inset-x-0 flex items-center justify-center gap-1 z-20">' +
+                                '<button type="button" onclick="moveBookmarkOrder(\'' + safeId + '\', -1)" class="w-5 h-5 rounded-full bg-slate-800 border border-white/25 text-white flex items-center justify-center cursor-pointer shadow-lg text-[9px]" title="Geser Kiri">◀</button>' +
+                                '<button type="button" onclick="openMoveCopyModal(\'' + safeId + '\')" class="w-6 h-6 rounded-full bg-sky-500 text-slate-950 flex items-center justify-center cursor-pointer shadow-lg" title="Pindah / Salin Kategori">' +
+                                    '<i data-lucide="folder-input" class="w-3 h-3"></i>' +
+                                '</button>' +
+                                '<button type="button" onclick="openEditBookmarkModal(\'' + safeId + '\')" class="w-6 h-6 rounded-full bg-slate-800 border border-white/25 text-white flex items-center justify-center cursor-pointer shadow-lg" title="Edit Bookmark">' +
+                                    '<i data-lucide="pencil" class="w-3 h-3"></i>' +
+                                '</button>' +
+                                '<button type="button" onclick="deleteBookmark(\'' + safeId + '\')" class="w-6 h-6 rounded-full bg-rose-500 text-white flex items-center justify-center text-xs font-bold cursor-pointer shadow-lg" title="Hapus">×</button>' +
+                                '<button type="button" onclick="moveBookmarkOrder(\'' + safeId + '\', 1)" class="w-5 h-5 rounded-full bg-slate-800 border border-white/25 text-white flex items-center justify-center cursor-pointer shadow-lg text-[9px]" title="Geser Kanan">▶</button>' +
+                            '</div>'
+                        ) : '') +
+                    '</div>';
+                }).join('');
+            }
+
+            if (window.lucide) lucide.createIcons();
+        }
+
+        function pickQuickIcon(val) {
+            const el = document.getElementById('bm-field-icon');
+            if (el) el.value = val;
+        }
+
+        function openAddBookmarkModal() {
+            document.getElementById('bm-edit-id').value = '';
+            document.getElementById('bm-modal-title').textContent = 'Tambah Bookmark';
+            document.getElementById('bm-field-name').value = '';
+            document.getElementById('bm-field-href').value = '';
+            document.getElementById('bm-field-category').value = state.activeBookmarkCategory !== 'Semua' ? state.activeBookmarkCategory : 'Umum';
+            document.getElementById('bm-field-icon').value = '';
+            document.getElementById('bookmark-modal').classList.remove('hidden');
+            setTimeout(function() {
+                document.getElementById('bm-field-name').focus();
+            }, 50);
+        }
+
+        function openEditBookmarkModal(id) {
+            const bm = state.bookmarks.find(function(b) { return b.id === id; });
+            if (!bm) return;
+            activeActionBookmarkId = null;
+            renderBookmarks();
+            document.getElementById('bm-edit-id').value = bm.id;
+            document.getElementById('bm-modal-title').textContent = 'Edit Bookmark';
+            document.getElementById('bm-field-name').value = bm.name || '';
+            document.getElementById('bm-field-href').value = bm.href || '';
+            document.getElementById('bm-field-category').value = bm.category || 'Umum';
+            document.getElementById('bm-field-icon').value = bm.icon || '';
+            document.getElementById('bookmark-modal').classList.remove('hidden');
+        }
+
+        function closeBookmarkModal() {
+            document.getElementById('bookmark-modal').classList.add('hidden');
+        }
+
+        function saveBookmarkForm(e) {
+            if (e) e.preventDefault();
+            const editId = document.getElementById('bm-edit-id').value.trim();
+            const name = document.getElementById('bm-field-name').value.trim();
+            let href = document.getElementById('bm-field-href').value.trim();
+
+            if (!name || !href) {
+                showToast('Nama dan URL wajib diisi.');
+                return;
+            }
+            if (!/^https?:\/\//i.test(href)) {
+                href = 'https://' + href;
+            }
+
+            const category = document.getElementById('bm-field-category').value.trim() || 'Umum';
+            const icon = document.getElementById('bm-field-icon').value.trim();
+
+            if (editId) {
+                const idx = state.bookmarks.findIndex(function(b) { return b.id === editId; });
+                if (idx !== -1) {
+                    state.bookmarks[idx] = { id: editId, name: name, href: href, category: category, icon: icon };
+                }
+                showToast('Bookmark diperbarui!');
+            } else {
+                state.bookmarks.push({
+                    id: 'bm-' + Date.now(),
+                    name: name,
+                    href: href,
+                    category: category,
+                    icon: icon
+                });
+                if (Array.isArray(state.hiddenCategories)) {
+                    state.hiddenCategories = state.hiddenCategories.filter(function(c) { return c !== category; });
+                }
+                showToast('Bookmark ditambahkan!');
+            }
+
+            activeActionBookmarkId = null;
+            saveConfig();
+            renderBookmarks();
+            closeBookmarkModal();
+        }
+
+        function deleteBookmark(id) {
+            state.bookmarks = state.bookmarks.filter(function(b) { return b.id !== id; });
+            activeActionBookmarkId = null;
+            saveConfig();
+            renderBookmarks();
+            showToast('Bookmark dihapus.');
+        }
+
+        function openMoveCopyModal(id) {
+            const bm = state.bookmarks.find(function(b) { return b.id === id; });
+            if (!bm) return;
+            activeActionBookmarkId = null;
+            renderBookmarks();
+
+            document.getElementById('mc-bookmark-id').value = bm.id;
+            document.getElementById('mc-bookmark-name').textContent = 'Item: "' + bm.name + '" (Saat ini: ' + (bm.category || 'Umum') + ')';
+            document.getElementById('mc-target-category').value = '';
+
+            const allCats = Array.from(new Set(state.bookmarks.map(function(b) { return b.category || 'Umum'; })));
+            const chipsBox = document.getElementById('mc-existing-categories');
+            if (chipsBox) {
+                chipsBox.innerHTML = allCats.map(function(cat) {
+                    const safeCat = escapeHtml(cat);
+                    return '<button type="button" data-cat="' + safeCat + '" onclick="document.getElementById(\'mc-target-category\').value = this.dataset.cat" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-[11px] text-white cursor-pointer">' + safeCat + '</button>';
+                }).join('');
+            }
+
+            document.getElementById('move-copy-modal').classList.remove('hidden');
+            if (window.lucide) lucide.createIcons();
+        }
+
+        function closeMoveCopyModal() {
+            document.getElementById('move-copy-modal').classList.add('hidden');
+        }
+
+        function executeMoveOrCopy(mode) {
+            const id = document.getElementById('mc-bookmark-id').value;
+            const targetCat = document.getElementById('mc-target-category').value.trim();
+            if (!targetCat) {
+                showToast('Pilih atau ketik kategori tujuan.');
+                return;
+            }
+            const bm = state.bookmarks.find(function(b) { return b.id === id; });
+            if (!bm) return;
+
+            if (mode === 'move') {
+                bm.category = targetCat;
+                showToast('Dipindahkan ke "' + targetCat + '"');
+            } else {
+                state.bookmarks.push({
+                    id: 'bm-' + Date.now(),
+                    name: bm.name,
+                    href: bm.href,
+                    category: targetCat,
+                    icon: bm.icon || ''
+                });
+                showToast('Disalin ke "' + targetCat + '"');
+            }
+
+            if (Array.isArray(state.hiddenCategories)) {
+                state.hiddenCategories = state.hiddenCategories.filter(function(c) { return c !== targetCat; });
+            }
+
+            saveConfig();
+            renderBookmarks();
+            closeMoveCopyModal();
+        }
+
+        // ==========================================
+        // 6. RSS FEED READER (BAHASA INDONESIA & CUSTOM)
+        // ==========================================
+        function extractRssThumbnail(item) {
+            if (item.thumbnail && /^https?:\/\//i.test(item.thumbnail)) {
+                return item.thumbnail;
+            }
+            if (item.enclosure && item.enclosure.link && /^https?:\/\//i.test(item.enclosure.link)) {
+                return item.enclosure.link;
+            }
+            const htmlContent = (item.description || '') + ' ' + (item.content || '');
+            const imgMatch = htmlContent.match(/<img[^>]+src=["']([^"']+)["']/i);
+            if (imgMatch && imgMatch[1] && /^https?:\/\//i.test(imgMatch[1])) {
+                return imgMatch[1];
+            }
+            return '';
+        }
+
+        async function fetchRssFeed() {
+            const listEl = document.getElementById('rss-feed-list');
+            const badgeEl = document.getElementById('rss-source-badge');
+            const rssUrl = (state.rss && state.rss.url) || 'https://www.antaranews.com/rss/tekno.xml';
+            const rssLabel = (state.rss && state.rss.label) || 'Antara News — Tekno';
+
+            if (badgeEl) badgeEl.textContent = rssLabel;
+            if (listEl) {
+                listEl.innerHTML = '<div class="hp-card rounded-xl p-3 text-xs opacity-60 animate-pulse">Memuat berita & cover dari ' + escapeHtml(rssLabel) + '...</div>';
+            }
+
+            try {
+                const endpoint = 'https://api.rss2json.com/v1/api.json?rss_url=' + encodeURIComponent(rssUrl);
+                const res = await fetch(endpoint);
+                const data = await res.json();
+
+                if (data && data.status === 'ok' && Array.isArray(data.items) && data.items.length > 0) {
+                    const items = data.items.slice(0, 6).map(function(item) {
+                        return {
+                            title: item.title,
+                            link: item.link,
+                            source: (data.feed && data.feed.title) || rssLabel,
+                            date: item.pubDate ? item.pubDate.split(' ')[0] : 'Terkini',
+                            thumbnail: extractRssThumbnail(item)
+                        };
+                    });
+                    renderRssItems(items);
+                } else {
+                    renderRssItems(FALLBACK_RSS_NEWS);
+                }
+            } catch (err) {
+                renderRssItems(FALLBACK_RSS_NEWS);
+            }
+        }
+
+        function renderRssItems(items) {
+            const listEl = document.getElementById('rss-feed-list');
+            if (!listEl) return;
+            const cardBorderStyle = state.hairline ? 'hp-card-hairline' : 'hp-card-shadow';
+            listEl.innerHTML = items.map(function(item) {
+                const thumbUrl = item.thumbnail ? escapeHtml(item.thumbnail) : '';
+                const coverBlock = thumbUrl
+                    ? '<div class="w-20 h-16 sm:w-24 sm:h-20 rounded-lg overflow-hidden bg-white/10 shrink-0 relative">' +
+                          '<img src="' + thumbUrl + '" alt="" loading="lazy" onerror="this.parentElement.innerHTML=\'<div class=\\\'w-full h-full flex items-center justify-center bg-white/5\\\'><i data-lucide=\\\'newspaper\\\' class=\\\'w-5 h-5 opacity-40\\\'></i></div>\'; if(window.lucide) lucide.createIcons();" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">' +
+                      '</div>'
+                    : '<div class="w-16 h-16 sm:w-20 sm:h-20 rounded-lg bg-gradient-to-br from-white/10 to-white/5 border border-white/10 flex items-center justify-center shrink-0">' +
+                          '<i data-lucide="newspaper" class="w-5 h-5 accent-text opacity-75"></i>' +
+                      '</div>';
+
+                return '<a href="' + escapeHtml(item.link) + '" target="_blank" rel="noopener" class="hp-card ' + cardBorderStyle + ' rounded-xl p-2.5 flex items-center gap-3 group overflow-hidden">' +
+                    coverBlock +
+                    '<div class="min-w-0 flex-1">' +
+                        '<div class="flex items-center gap-1.5 text-[10px] opacity-65 mb-1">' +
+                            '<span class="font-semibold accent-text truncate">' + escapeHtml(item.source) + '</span>' +
+                            '<span>•</span>' +
+                            '<span class="shrink-0">' + escapeHtml(item.date) + '</span>' +
+                        '</div>' +
+                        '<h3 class="text-xs font-semibold leading-snug line-clamp-2 group-hover:underline">' + escapeHtml(item.title) + '</h3>' +
+                    '</div>' +
+                    '<i data-lucide="external-link" class="w-3.5 h-3.5 opacity-40 group-hover:opacity-90 shrink-0"></i>' +
+                '</a>';
+            }).join('');
+            if (window.lucide) lucide.createIcons();
+        }
+
+        function applyRssPreset(url) {
+            const sel = document.getElementById('cfg-rss-preset');
+            const label = sel.options[sel.selectedIndex].text;
+            document.getElementById('cfg-rss-url').value = url;
+            document.getElementById('cfg-rss-label').value = label;
+        }
+
+        function saveCustomRss() {
+            const url = document.getElementById('cfg-rss-url').value.trim();
+            const label = document.getElementById('cfg-rss-label').value.trim() || 'RSS Custom';
+            if (!url) {
+                showToast('Masukkan URL RSS terlebih dahulu.');
+                return;
+            }
+            state.rss = { url: url, label: label };
+            saveConfig();
+            fetchRssFeed();
+            showToast('RSS Feed diperbarui!');
+        }
+
+        // ==========================================
+        // 7. SETTINGS DRAWER & EXPORT HTML
+        // ==========================================
+        function openSettingsDrawer() {
+            document.getElementById('settings-backdrop').classList.remove('hidden');
+            document.getElementById('settings-drawer').classList.remove('translate-y-full');
+        }
+
+        function closeSettingsDrawer() {
+            document.getElementById('settings-drawer').classList.add('translate-y-full');
+            document.getElementById('settings-backdrop').classList.add('hidden');
+        }
+
+        function switchSettingsTab(tab) {
+            document.getElementById('spanel-visual').classList.toggle('hidden', tab !== 'visual');
+            document.getElementById('spanel-rss').classList.toggle('hidden', tab !== 'rss');
+            document.getElementById('stab-visual').className = tab === 'visual'
+                ? 'py-2.5 border-b-2 border-sky-400 text-white cursor-pointer'
+                : 'py-2.5 border-b-2 border-transparent text-slate-400 cursor-pointer';
+            document.getElementById('stab-rss').className = tab === 'rss'
+                ? 'py-2.5 border-b-2 border-sky-400 text-white cursor-pointer'
+                : 'py-2.5 border-b-2 border-transparent text-slate-400 cursor-pointer';
+        }
+
+        function toggleColorMode() {
+            state.darkMode = !state.darkMode;
+            state.themeStyle = 'standard';
+            saveConfig();
+            applyVisualTheme();
+        }
+
+        function selectAccentColor(hex) {
+            state.accent = hex;
+            saveConfig();
+            applyVisualTheme();
+            renderBookmarks();
+        }
+
+        function updateSettingField(key, val) {
+            state[key] = val;
+            saveConfig();
+            applyVisualTheme();
+            renderBookmarks();
+            if (key === 'city') loadOpenMeteoWeather();
+        }
+
+        function applyWallpaperSetting() {
+            state.wallpaper = document.getElementById('cfg-wallpaper').value.trim();
+            saveConfig();
+            applyVisualTheme();
+            showToast('Wallpaper diperbarui.');
+        }
+
+        function exportMobileHtml() {
+            const serialized = JSON.stringify(state);
+            let html = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+            html = html.replace(
+                'let state = loadInitialState();',
+                'let state = ' + serialized + ';'
+            );
+            const blob = new Blob([html], { type: 'text/html' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'homepage-mobile.html';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            showToast('File homepage-mobile.html diunduh!');
+        }
+
+        function resetDemoData() {
+            state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+            saveConfig();
+            applyVisualTheme();
+            renderBookmarks();
+            fetchRssFeed();
+            showToast('Data dikembalikan ke bawaan.');
+        }
+
+        function showToast(msg) {
+            const box = document.getElementById('toast-box');
+            if (!box) return;
+            const el = document.createElement('div');
+            el.className = 'bg-[#111827] border border-white/15 text-white px-4 py-2.5 rounded-xl shadow-2xl text-xs font-medium text-center';
+            el.textContent = msg;
+            box.appendChild(el);
+            setTimeout(function() { el.remove(); }, 2800);
+        }
+
+        // ==========================================
+        // 8. INITIALIZATION
+        // ==========================================
+        window.addEventListener('DOMContentLoaded', function() {
+            if (window.lucide) lucide.createIcons();
+            applyVisualTheme();
+            renderBookmarks();
+            loadOpenMeteoWeather();
+            fetchRssFeed();
+        });
+    </script>
+</body>
+</html>
