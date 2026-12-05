@@ -299,13 +299,24 @@
                 </div>
 
                 <div class="flex items-center gap-2.5">
-                    <button type="button" onclick="toggleBookmarksVisibility()" id="btn-toggle-bm" class="text-[11px] opacity-75 hover:opacity-100 flex items-center gap-1 cursor-pointer" title="Sembunyikan / Tampilkan Bookmark">
-                        <i id="icon-toggle-bm" data-lucide="eye-off" class="w-3.5 h-3.5"></i>
-                        <span id="label-toggle-bm">Sembunyikan</span>
+                    <button type="button" onclick="toggleCategoryVisibilityManager()" id="btn-manage-hidden-cats" class="text-[11px] opacity-75 hover:opacity-100 flex items-center gap-1 cursor-pointer" title="Atur Kategori Tersembunyi">
+                        <i data-lucide="eye-off" class="w-3.5 h-3.5"></i>
+                        <span id="label-hidden-cats">Filter Kategori</span>
                     </button>
                     <button type="button" onclick="openAddBookmarkModal()" class="text-[11px] font-semibold accent-text flex items-center gap-1 cursor-pointer">
                         <i data-lucide="plus" class="w-3.5 h-3.5"></i> Tambah
                     </button>
+                </div>
+            </div>
+
+            <!-- Per-Category Visibility Toggle Strip (Collapsible) -->
+            <div id="category-visibility-panel" class="hidden hp-card rounded-xl p-2.5 space-y-1.5">
+                <div class="flex items-center justify-between text-[10px] opacity-70">
+                    <span>Tap kategori untuk menyembunyikan / menampilkan:</span>
+                    <button type="button" onclick="unhideAllCategories()" class="accent-text font-semibold hover:underline cursor-pointer">Tampilkan Semua</button>
+                </div>
+                <div id="category-visibility-chips" class="flex items-center gap-1.5 flex-wrap">
+                    <!-- Rendered dynamically -->
                 </div>
             </div>
 
@@ -524,10 +535,10 @@
 
                 <!-- Style Toggles -->
                 <div class="grid grid-cols-2 gap-2.5">
-                    <label class="flex items-center justify-between bg-white/5 p-2.5 rounded-xl cursor-pointer">
-                        <span>Sembunyikan Bookmark</span>
-                        <input type="checkbox" id="cfg-hide-bm" onchange="updateSettingField('hideBookmarks', this.checked)" class="accent-sky-400">
-                    </label>
+                    <button type="button" onclick="closeSettingsDrawer(); toggleCategoryVisibilityManager(true);" class="flex items-center justify-between bg-white/5 hover:bg-white/10 p-2.5 rounded-xl cursor-pointer text-left">
+                        <span>Sembunyikan per Kategori</span>
+                        <i data-lucide="eye-off" class="w-3.5 h-3.5 accent-text shrink-0"></i>
+                    </button>
                     <label class="flex items-center justify-between bg-white/5 p-2.5 rounded-xl cursor-pointer">
                         <span>Bookmark Icons-Only</span>
                         <input type="checkbox" id="cfg-icons-only" onchange="updateSettingField('iconsOnly', this.checked)" class="accent-sky-400">
@@ -640,19 +651,22 @@
                 title: 'Perkembangan Kecerdasan Buatan Lokal & Otomasi Alur Kerja Modern di Indonesia',
                 source: 'Antara News — Tekno',
                 date: 'Hari ini',
-                link: 'https://www.antaranews.com/tekno'
+                link: 'https://www.antaranews.com/tekno',
+                thumbnail: 'https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=400&q=75'
             },
             {
                 title: 'Tips Mengamankan Privasi Peramban Mobile dari Pelacak Iklan Lintas Situs',
                 source: 'Teknologi & Keamanan',
                 date: '2 jam lalu',
-                link: 'https://search.brave.com'
+                link: 'https://search.brave.com',
+                thumbnail: 'https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?auto=format&fit=crop&w=400&q=75'
             },
             {
                 title: 'Desain Antarmuka Material You & Glassmorphism Kembali Populer di Aplikasi Web',
                 source: 'UI/UX Digest',
                 date: '5 jam lalu',
-                link: 'https://github.com'
+                link: 'https://github.com',
+                thumbnail: 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=400&q=75'
             }
         ];
 
@@ -668,7 +682,7 @@
             accent: '#38bdf8',
             hairline: false,
             iconsOnly: false,
-            hideBookmarks: false,
+            hiddenCategories: [],
             wallpaper: '',
             searchEngine: 'ddg',
             activeBookmarkCategory: 'Semua',
@@ -690,6 +704,9 @@
 
         let state = loadInitialState();
         let searchFilterQuery = '';
+        let activeActionBookmarkId = null;
+        let longPressTimer = null;
+        let longPressTriggered = false;
 
         function loadInitialState() {
             try {
@@ -697,7 +714,9 @@
                 if (raw) {
                     const parsed = JSON.parse(raw);
                     if (parsed && Array.isArray(parsed.bookmarks)) {
-                        return Object.assign({}, DEFAULT_STATE, parsed);
+                        const merged = Object.assign({}, DEFAULT_STATE, parsed);
+                        if (!Array.isArray(merged.hiddenCategories)) merged.hiddenCategories = [];
+                        return merged;
                     }
                 }
             } catch (e) {}
@@ -863,7 +882,6 @@
             document.getElementById('cfg-font-size').value = state.fontSize || '12px';
             document.getElementById('cfg-hairline').checked = !!state.hairline;
             document.getElementById('cfg-icons-only').checked = !!state.iconsOnly;
-            document.getElementById('cfg-hide-bm').checked = !!state.hideBookmarks;
             document.getElementById('cfg-wallpaper').value = state.wallpaper || '';
             document.getElementById('cfg-rss-url').value = (state.rss && state.rss.url) || '';
             document.getElementById('cfg-rss-label').value = (state.rss && state.rss.label) || '';
@@ -940,16 +958,75 @@
         // ==========================================
         function setBookmarkCategory(cat) {
             state.activeBookmarkCategory = cat;
+            activeActionBookmarkId = null;
             saveConfig();
             renderBookmarks();
         }
 
-        function toggleBookmarksVisibility() {
-            state.hideBookmarks = !state.hideBookmarks;
-            saveConfig();
-            applyVisualTheme();
+        function toggleCategoryVisibilityManager(forceOpen) {
+            const panel = document.getElementById('category-visibility-panel');
+            if (!panel) return;
+            if (typeof forceOpen === 'boolean') {
+                panel.classList.toggle('hidden', !forceOpen);
+            } else {
+                panel.classList.toggle('hidden');
+            }
             renderBookmarks();
         }
+
+        function toggleHideSingleCategory(cat) {
+            if (!Array.isArray(state.hiddenCategories)) state.hiddenCategories = [];
+            const idx = state.hiddenCategories.indexOf(cat);
+            if (idx === -1) {
+                state.hiddenCategories.push(cat);
+                if (state.activeBookmarkCategory === cat) {
+                    state.activeBookmarkCategory = 'Semua';
+                }
+                showToast('Kategori "' + cat + '" disembunyikan');
+            } else {
+                state.hiddenCategories.splice(idx, 1);
+                showToast('Kategori "' + cat + '" ditampilkan');
+            }
+            saveConfig();
+            renderBookmarks();
+        }
+
+        function unhideAllCategories() {
+            state.hiddenCategories = [];
+            saveConfig();
+            renderBookmarks();
+            showToast('Semua kategori ditampilkan');
+        }
+
+        function startBookmarkPress(e, id) {
+            if (e.target.closest('button')) return;
+            longPressTriggered = false;
+            clearTimeout(longPressTimer);
+            longPressTimer = setTimeout(function() {
+                longPressTriggered = true;
+                activeActionBookmarkId = id;
+                if (navigator.vibrate) navigator.vibrate(25);
+                renderBookmarks();
+            }, 480);
+        }
+
+        function cancelBookmarkPress() {
+            clearTimeout(longPressTimer);
+        }
+
+        function handleBookmarkLinkClick(e) {
+            if (longPressTriggered || activeActionBookmarkId) {
+                e.preventDefault();
+                longPressTriggered = false;
+            }
+        }
+
+        document.addEventListener('click', function(e) {
+            if (activeActionBookmarkId && !e.target.closest('[data-bm-card="' + activeActionBookmarkId + '"]')) {
+                activeActionBookmarkId = null;
+                renderBookmarks();
+            }
+        });
 
         function handleFaviconFallback(imgEl, initialLetter) {
             const step = parseInt(imgEl.dataset.step || '0', 10);
@@ -971,35 +1048,49 @@
         function renderBookmarks() {
             const cardBorderStyle = state.hairline ? 'hp-card-hairline' : 'hp-card-shadow';
             const q = searchFilterQuery.toLowerCase();
+            const hiddenCats = Array.isArray(state.hiddenCategories) ? state.hiddenCategories : [];
 
-            const bodyEl = document.getElementById('bookmarks-collapsible-body');
-            const iconToggle = document.getElementById('icon-toggle-bm');
-            const labelToggle = document.getElementById('label-toggle-bm');
             const countBadge = document.getElementById('bm-count-badge');
+            const labelHiddenCats = document.getElementById('label-hidden-cats');
 
             if (countBadge) countBadge.textContent = state.bookmarks.length;
-
-            if (state.hideBookmarks) {
-                if (bodyEl) bodyEl.classList.add('hidden');
-                if (iconToggle) iconToggle.setAttribute('data-lucide', 'eye');
-                if (labelToggle) labelToggle.textContent = 'Tampilkan';
-                if (window.lucide) lucide.createIcons();
-                return;
-            } else {
-                if (bodyEl) bodyEl.classList.remove('hidden');
-                if (iconToggle) iconToggle.setAttribute('data-lucide', 'eye-off');
-                if (labelToggle) labelToggle.textContent = 'Sembunyikan';
+            if (labelHiddenCats) {
+                labelHiddenCats.textContent = hiddenCats.length > 0
+                    ? 'Tersembunyi (' + hiddenCats.length + ')'
+                    : 'Filter Kategori';
             }
 
-            // Category filter tabs
-            const bmCategories = ['Semua'].concat(Array.from(new Set(state.bookmarks.map(function(b) { return b.category || 'Umum'; }))));
-            if (bmCategories.indexOf(state.activeBookmarkCategory) === -1) {
+            // All distinct categories from bookmarks
+            const allCategories = Array.from(new Set(state.bookmarks.map(function(b) { return b.category || 'Umum'; })));
+
+            // Render Per-Category Hide/Show Chips inside collapsible manager
+            const chipsContainer = document.getElementById('category-visibility-chips');
+            if (chipsContainer) {
+                chipsContainer.innerHTML = allCategories.map(function(cat) {
+                    const isHidden = hiddenCats.indexOf(cat) !== -1;
+                    const safeCat = escapeHtml(cat);
+                    const chipCls = isHidden
+                        ? 'bg-rose-500/15 border border-rose-400/40 text-rose-300 line-through'
+                        : 'bg-white/10 border border-white/15 text-white';
+                    return '<button type="button" data-cat="' + safeCat + '" onclick="toggleHideSingleCategory(this.dataset.cat)" class="px-2.5 py-1 rounded-lg text-[11px] flex items-center gap-1.5 cursor-pointer transition-all ' + chipCls + '">' +
+                        '<i data-lucide="' + (isHidden ? 'eye-off' : 'eye') + '" class="w-3 h-3"></i>' +
+                        '<span>' + safeCat + '</span>' +
+                    '</button>';
+                }).join('');
+            }
+
+            // Visible category filter tabs (exclude hidden categories)
+            const visibleCategories = ['Semua'].concat(allCategories.filter(function(cat) {
+                return hiddenCats.indexOf(cat) === -1;
+            }));
+
+            if (visibleCategories.indexOf(state.activeBookmarkCategory) === -1) {
                 state.activeBookmarkCategory = 'Semua';
             }
 
             const tabsContainer = document.getElementById('bookmark-category-tabs');
             if (tabsContainer) {
-                tabsContainer.innerHTML = bmCategories.map(function(cat) {
+                tabsContainer.innerHTML = visibleCategories.map(function(cat) {
                     const active = cat === state.activeBookmarkCategory;
                     const cls = active ? 'accent-bg text-slate-950 font-bold shadow-sm' : 'hp-card opacity-75 hover:opacity-100';
                     const safeCat = escapeHtml(cat);
@@ -1008,8 +1099,10 @@
             }
 
             const filteredBm = state.bookmarks.filter(function(b) {
-                const matchCat = state.activeBookmarkCategory === 'Semua' || (b.category || 'Umum') === state.activeBookmarkCategory;
-                const matchQ = !q || b.name.toLowerCase().indexOf(q) !== -1 || (b.category && b.category.toLowerCase().indexOf(q) !== -1);
+                const catName = b.category || 'Umum';
+                if (hiddenCats.indexOf(catName) !== -1) return false;
+                const matchCat = state.activeBookmarkCategory === 'Semua' || catName === state.activeBookmarkCategory;
+                const matchQ = !q || b.name.toLowerCase().indexOf(q) !== -1 || catName.toLowerCase().indexOf(q) !== -1;
                 return matchCat && matchQ;
             });
 
@@ -1027,7 +1120,7 @@
             }
 
             if (filteredBm.length === 0) {
-                bmGrid.innerHTML = '<div class="col-span-full hp-card rounded-xl p-4 text-center text-xs opacity-65">Tidak ada bookmark. Tekan <strong>+ Tambah</strong> untuk membuat baru.</div>';
+                bmGrid.innerHTML = '<div class="col-span-full hp-card rounded-xl p-4 text-center text-xs opacity-65">Tidak ada bookmark yang ditampilkan pada kategori aktif.</div>';
             } else {
                 bmGrid.innerHTML = filteredBm.map(function(bm) {
                     let domain = '';
@@ -1047,6 +1140,7 @@
                     const safeHref = escapeHtml(bm.href);
                     const safeId = escapeHtml(bm.id);
                     const isList = state.uiLayout === 'list';
+                    const isActionOpen = activeActionBookmarkId === bm.id;
 
                     let iconMarkup = '';
                     if (bm.icon && /^https?:\/\//i.test(bm.icon)) {
@@ -1059,35 +1153,41 @@
                         iconMarkup = '<span class="font-bold accent-text" style="font-size: calc(var(--bm-logo-img) * 0.75);">' + initialLetter + '</span>';
                     }
 
+                    const pressAttrs = 'data-bm-card="' + safeId + '" onpointerdown="startBookmarkPress(event, \'' + safeId + '\')" onpointerup="cancelBookmarkPress()" onpointerleave="cancelBookmarkPress()" onpointercancel="cancelBookmarkPress()" oncontextmenu="event.preventDefault(); activeActionBookmarkId=\'' + safeId + '\'; renderBookmarks();"';
+
                     if (isList) {
-                        return '<div class="hp-card ' + cardBorderStyle + ' rounded-xl p-2.5 flex items-center justify-between gap-2 relative group">' +
-                            '<a href="' + safeHref + '" target="_blank" rel="noopener" class="flex items-center gap-2.5 min-w-0 flex-1">' +
+                        return '<div ' + pressAttrs + ' class="hp-card ' + cardBorderStyle + ' rounded-xl p-2.5 flex items-center justify-between gap-2 relative select-none ' + (isActionOpen ? 'ring-2 ring-sky-400' : '') + '">' +
+                            '<a href="' + safeHref + '" target="_blank" rel="noopener" onclick="handleBookmarkLinkClick(event)" class="flex items-center gap-2.5 min-w-0 flex-1">' +
                                 '<div class="bm-icon-box rounded-xl bg-white/10 flex items-center justify-center shrink-0">' + iconMarkup + '</div>' +
                                 '<div class="min-w-0">' +
                                     '<span class="bm-label-text font-semibold truncate block">' + safeName + '</span>' +
                                     '<span class="text-[10px] opacity-55 truncate block">' + safeCategory + '</span>' +
                                 '</div>' +
                             '</a>' +
-                            '<div class="flex items-center gap-1 shrink-0">' +
-                                '<button type="button" onclick="openEditBookmarkModal(\'' + safeId + '\')" class="w-6 h-6 rounded-lg bg-white/10 hover:bg-white/20 text-white flex items-center justify-center cursor-pointer" title="Edit Bookmark">' +
-                                    '<i data-lucide="pencil" class="w-3 h-3"></i>' +
-                                '</button>' +
-                                '<button type="button" onclick="deleteBookmark(\'' + safeId + '\')" class="w-6 h-6 rounded-lg bg-rose-500/80 hover:bg-rose-500 text-white flex items-center justify-center text-xs cursor-pointer" title="Hapus">×</button>' +
-                            '</div>' +
+                            (isActionOpen ? (
+                                '<div class="flex items-center gap-1 shrink-0">' +
+                                    '<button type="button" onclick="openEditBookmarkModal(\'' + safeId + '\')" class="w-7 h-7 rounded-lg bg-slate-800 border border-white/20 text-white flex items-center justify-center cursor-pointer shadow" title="Edit Bookmark">' +
+                                        '<i data-lucide="pencil" class="w-3.5 h-3.5"></i>' +
+                                    '</button>' +
+                                    '<button type="button" onclick="deleteBookmark(\'' + safeId + '\')" class="w-7 h-7 rounded-lg bg-rose-500 text-white flex items-center justify-center text-sm font-bold cursor-pointer shadow" title="Hapus">×</button>' +
+                                '</div>'
+                            ) : '') +
                         '</div>';
                     }
 
-                    return '<div class="hp-card ' + cardBorderStyle + ' rounded-xl p-2.5 flex flex-col items-center justify-center gap-1.5 text-center relative group">' +
-                        '<a href="' + safeHref + '" target="_blank" rel="noopener" class="flex flex-col items-center gap-1.5 w-full">' +
+                    return '<div ' + pressAttrs + ' class="hp-card ' + cardBorderStyle + ' rounded-xl p-2.5 flex flex-col items-center justify-center gap-1.5 text-center relative select-none ' + (isActionOpen ? 'ring-2 ring-sky-400 scale-[1.03]' : '') + '">' +
+                        '<a href="' + safeHref + '" target="_blank" rel="noopener" onclick="handleBookmarkLinkClick(event)" class="flex flex-col items-center gap-1.5 w-full">' +
                             '<div class="bm-icon-box rounded-xl bg-white/10 flex items-center justify-center">' + iconMarkup + '</div>' +
                             (state.iconsOnly ? '' : '<span class="bm-label-text font-medium truncate w-full">' + safeName + '</span>') +
                         '</a>' +
-                        '<div class="opacity-90 sm:opacity-0 sm:group-hover:opacity-100 focus-within:opacity-100 absolute -top-1.5 -right-1.5 flex items-center gap-1 transition-opacity">' +
-                            '<button type="button" onclick="openEditBookmarkModal(\'' + safeId + '\')" class="w-5 h-5 rounded-full bg-slate-800 border border-white/20 text-white flex items-center justify-center cursor-pointer shadow" title="Edit Bookmark">' +
-                                '<i data-lucide="pencil" class="w-2.5 h-2.5"></i>' +
-                            '</button>' +
-                            '<button type="button" onclick="deleteBookmark(\'' + safeId + '\')" class="w-5 h-5 rounded-full bg-rose-500 text-white flex items-center justify-center text-[10px] cursor-pointer shadow" title="Hapus">×</button>' +
-                        '</div>' +
+                        (isActionOpen ? (
+                            '<div class="absolute -top-2 -right-2 flex items-center gap-1 z-20">' +
+                                '<button type="button" onclick="openEditBookmarkModal(\'' + safeId + '\')" class="w-6 h-6 rounded-full bg-slate-800 border border-white/25 text-white flex items-center justify-center cursor-pointer shadow-lg" title="Edit Bookmark">' +
+                                    '<i data-lucide="pencil" class="w-3 h-3"></i>' +
+                                '</button>' +
+                                '<button type="button" onclick="deleteBookmark(\'' + safeId + '\')" class="w-6 h-6 rounded-full bg-rose-500 text-white flex items-center justify-center text-xs font-bold cursor-pointer shadow-lg" title="Hapus">×</button>' +
+                            '</div>'
+                        ) : '') +
                     '</div>';
                 }).join('');
             }
@@ -1116,6 +1216,8 @@
         function openEditBookmarkModal(id) {
             const bm = state.bookmarks.find(function(b) { return b.id === id; });
             if (!bm) return;
+            activeActionBookmarkId = null;
+            renderBookmarks();
             document.getElementById('bm-edit-id').value = bm.id;
             document.getElementById('bm-modal-title').textContent = 'Edit Bookmark';
             document.getElementById('bm-field-name').value = bm.name || '';
@@ -1160,13 +1262,13 @@
                     category: category,
                     icon: icon
                 });
-                if (state.hideBookmarks) {
-                    state.hideBookmarks = false;
-                    applyVisualTheme();
+                if (Array.isArray(state.hiddenCategories)) {
+                    state.hiddenCategories = state.hiddenCategories.filter(function(c) { return c !== category; });
                 }
                 showToast('Bookmark ditambahkan!');
             }
 
+            activeActionBookmarkId = null;
             saveConfig();
             renderBookmarks();
             closeBookmarkModal();
@@ -1174,6 +1276,7 @@
 
         function deleteBookmark(id) {
             state.bookmarks = state.bookmarks.filter(function(b) { return b.id !== id; });
+            activeActionBookmarkId = null;
             saveConfig();
             renderBookmarks();
             showToast('Bookmark dihapus.');
@@ -1182,6 +1285,21 @@
         // ==========================================
         // 6. RSS FEED READER (BAHASA INDONESIA & CUSTOM)
         // ==========================================
+        function extractRssThumbnail(item) {
+            if (item.thumbnail && /^https?:\/\//i.test(item.thumbnail)) {
+                return item.thumbnail;
+            }
+            if (item.enclosure && item.enclosure.link && /^https?:\/\//i.test(item.enclosure.link)) {
+                return item.enclosure.link;
+            }
+            const htmlContent = (item.description || '') + ' ' + (item.content || '');
+            const imgMatch = htmlContent.match(/<img[^>]+src=["']([^"']+)["']/i);
+            if (imgMatch && imgMatch[1] && /^https?:\/\//i.test(imgMatch[1])) {
+                return imgMatch[1];
+            }
+            return '';
+        }
+
         async function fetchRssFeed() {
             const listEl = document.getElementById('rss-feed-list');
             const badgeEl = document.getElementById('rss-source-badge');
@@ -1190,7 +1308,7 @@
 
             if (badgeEl) badgeEl.textContent = rssLabel;
             if (listEl) {
-                listEl.innerHTML = '<div class="hp-card rounded-xl p-3 text-xs opacity-60 animate-pulse">Memuat berita dari ' + escapeHtml(rssLabel) + '...</div>';
+                listEl.innerHTML = '<div class="hp-card rounded-xl p-3 text-xs opacity-60 animate-pulse">Memuat berita & cover dari ' + escapeHtml(rssLabel) + '...</div>';
             }
 
             try {
@@ -1204,7 +1322,8 @@
                             title: item.title,
                             link: item.link,
                             source: (data.feed && data.feed.title) || rssLabel,
-                            date: item.pubDate ? item.pubDate.split(' ')[0] : 'Terkini'
+                            date: item.pubDate ? item.pubDate.split(' ')[0] : 'Terkini',
+                            thumbnail: extractRssThumbnail(item)
                         };
                     });
                     renderRssItems(items);
@@ -1221,9 +1340,19 @@
             if (!listEl) return;
             const cardBorderStyle = state.hairline ? 'hp-card-hairline' : 'hp-card-shadow';
             listEl.innerHTML = items.map(function(item) {
-                return '<a href="' + escapeHtml(item.link) + '" target="_blank" rel="noopener" class="hp-card ' + cardBorderStyle + ' rounded-xl p-3 flex items-center justify-between gap-3 group">' +
-                    '<div class="min-w-0">' +
-                        '<div class="flex items-center gap-2 text-[10px] opacity-65 mb-0.5">' +
+                const thumbUrl = item.thumbnail ? escapeHtml(item.thumbnail) : '';
+                const coverBlock = thumbUrl
+                    ? '<div class="w-20 h-16 sm:w-24 sm:h-20 rounded-lg overflow-hidden bg-white/10 shrink-0 relative">' +
+                          '<img src="' + thumbUrl + '" alt="" loading="lazy" onerror="this.parentElement.innerHTML=\'<div class=\\\'w-full h-full flex items-center justify-center bg-white/5\\\'><i data-lucide=\\\'newspaper\\\' class=\\\'w-5 h-5 opacity-40\\\'></i></div>\'; if(window.lucide) lucide.createIcons();" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">' +
+                      '</div>'
+                    : '<div class="w-16 h-16 sm:w-20 sm:h-20 rounded-lg bg-gradient-to-br from-white/10 to-white/5 border border-white/10 flex items-center justify-center shrink-0">' +
+                          '<i data-lucide="newspaper" class="w-5 h-5 accent-text opacity-75"></i>' +
+                      '</div>';
+
+                return '<a href="' + escapeHtml(item.link) + '" target="_blank" rel="noopener" class="hp-card ' + cardBorderStyle + ' rounded-xl p-2.5 flex items-center gap-3 group overflow-hidden">' +
+                    coverBlock +
+                    '<div class="min-w-0 flex-1">' +
+                        '<div class="flex items-center gap-1.5 text-[10px] opacity-65 mb-1">' +
                             '<span class="font-semibold accent-text truncate">' + escapeHtml(item.source) + '</span>' +
                             '<span>•</span>' +
                             '<span class="shrink-0">' + escapeHtml(item.date) + '</span>' +
@@ -1360,4 +1489,3 @@
     </script>
 </body>
 </html>
-```
