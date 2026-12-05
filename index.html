@@ -130,7 +130,6 @@
             border-color: color-mix(in srgb, var(--accent) 45%, var(--border-subtle));
         }
 
-        /* Animasi Intuitif Startpage */
         @keyframes fadeSlideUp {
             from {
                 opacity: 0;
@@ -170,11 +169,6 @@
             font-size: var(--bm-font-size);
         }
 
-        .hp-metric-box {
-            background: var(--bg-pill);
-            border: 1px solid var(--border-subtle);
-        }
-
         .accent-text { color: var(--accent); }
         .accent-bg { background-color: var(--accent); }
 
@@ -201,7 +195,6 @@
     <!-- ===================================================================== -->
     <header class="w-full max-w-2xl mx-auto px-3.5 pt-3.5 pb-2 space-y-2.5 z-20">
         
-        <!-- Top Row: Brand Greeting + Live Clock + Theme/Settings Quick Actions -->
         <div class="flex items-center justify-between gap-2 animate-enter">
             <div class="flex items-center gap-2.5 min-w-0">
                 <div id="header-logo" class="w-9 h-9 rounded-xl accent-bg/15 border border-white/15 flex items-center justify-center shrink-0">
@@ -214,25 +207,22 @@
             </div>
 
             <div class="flex items-center gap-1.5 shrink-0">
-                <!-- Live Digital Time Pill -->
                 <div class="hp-card px-2.5 py-1.5 rounded-xl font-mono text-xs font-semibold tracking-tight flex items-center gap-1.5">
                     <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
                     <span id="live-time-text">00:00</span>
                 </div>
 
-                <!-- Light/Dark Toggle -->
                 <button onclick="toggleColorMode()" class="hp-card p-2 rounded-xl cursor-pointer" title="Ubah Mode Gelap/Terang">
                     <i id="theme-mode-icon" data-lucide="sun" class="w-4 h-4 accent-text"></i>
                 </button>
 
-                <!-- Settings Drawer Button -->
                 <button onclick="openSettingsDrawer()" class="hp-card p-2 rounded-xl cursor-pointer" title="Pengaturan Tampilan">
                     <i data-lucide="sliders-horizontal" class="w-4 h-4"></i>
                 </button>
             </div>
         </div>
 
-        <!-- Weather Info Bar (Compact Single Card) -->
+        <!-- Weather Info Bar -->
         <div class="hp-card hp-card-shadow rounded-xl px-3.5 py-2.5 flex items-center justify-between animate-enter stagger-1">
             <div class="flex items-center gap-2.5">
                 <i data-lucide="cloud-sun" class="w-5 h-5 text-amber-400 shrink-0"></i>
@@ -244,7 +234,7 @@
             <div id="weather-temp" class="text-lg font-bold font-mono">29°C</div>
         </div>
 
-        <!-- Integrated Search Bar with Engine Logo Selector -->
+        <!-- Integrated Search Bar -->
         <form onsubmit="handleSearchBar(event)" class="hp-card rounded-xl p-1.5 flex items-center gap-2 relative animate-enter stagger-2">
             <div class="relative">
                 <button type="button" onclick="toggleEngineMenu()" id="search-engine-btn" class="flex items-center gap-1.5 pl-2 pr-1.5 py-1.5 rounded-lg hover:bg-white/10 transition-colors cursor-pointer" title="Ganti Mesin Pencari">
@@ -252,7 +242,6 @@
                     <i data-lucide="chevron-down" class="w-3.5 h-3.5 opacity-65"></i>
                 </button>
 
-                <!-- Search Engine Logo Dropdown -->
                 <div id="engine-dropdown" class="hidden absolute left-0 top-11 w-44 bg-[#111827] border border-white/15 rounded-xl p-1.5 shadow-2xl z-40 space-y-1">
                     <button type="button" onclick="selectSearchEngine('ddg')" class="w-full flex items-center gap-2.5 px-2.5 py-2 rounded-lg hover:bg-white/10 text-xs text-white text-left cursor-pointer">
                         <span class="w-4 h-4 flex items-center justify-center shrink-0" id="opt-logo-ddg"></span>
@@ -289,14 +278,14 @@
     </header>
 
     <!-- ===================================================================== -->
-    <!-- 2. MAIN CONTENT: BOOKMARKS (CATEGORIZED & HIDEABLE) & RSS FEED        -->
+    <!-- 2. MAIN CONTENT: BOOKMARKS & RSS FEED                                 -->
     <!-- ===================================================================== -->
     <main class="flex-1 w-full max-w-2xl mx-auto px-3.5 space-y-5 z-10">
 
-        <!-- BOOKMARKS SECTION WITH CATEGORIES & HIDE/SHOW TOGGLE -->
+        <!-- BOOKMARKS SECTION -->
         <section id="bookmarks-section" class="space-y-2.5 animate-enter stagger-3">
-            <div class="flex items-center justify-between px-0.5">
-                <div class="flex items-center gap-2">
+            <div class="flex items-center justify-between px-0.5 gap-2">
+                <div class="flex items-center gap-2 shrink-0">
                     <h2 class="text-xs font-bold uppercase tracking-wider opacity-75 flex items-center gap-1.5">
                         <i data-lucide="bookmark" class="w-3.5 h-3.5 accent-text"></i>
                         Bookmarks
@@ -304,19 +293,22 @@
                     <span id="bm-count-badge" class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-white/10 opacity-70">8</span>
                 </div>
 
-                <div class="flex items-center gap-2.5">
+                <div class="flex items-center gap-2 shrink-0">
                     <button onclick="toggleBookmarksVisibility()" id="btn-toggle-bm" class="text-[11px] opacity-75 hover:opacity-100 flex items-center gap-1 cursor-pointer" title="Sembunyikan / Tampilkan Bookmark">
                         <i id="icon-toggle-bm" data-lucide="eye-off" class="w-3.5 h-3.5"></i>
-                        <span id="label-toggle-bm">Sembunyikan</span>
+                        <span id="label-toggle-bm" class="hidden sm:inline">Sembunyikan</span>
                     </button>
-                    <button onclick="openAddItemModal('bookmark')" class="text-[11px] font-semibold accent-text flex items-center gap-1 cursor-pointer">
+                    <button onclick="toggleBookmarkEditMode()" id="btn-edit-mode" class="text-[11px] px-2 py-0.5 rounded-lg bg-white/10 hover:bg-white/15 flex items-center gap-1 cursor-pointer transition-colors" title="Aktifkan Mode Edit / Hapus Bookmark">
+                        <i data-lucide="pencil" class="w-3 h-3 accent-text"></i>
+                        <span id="label-edit-mode">Edit</span>
+                    </button>
+                    <button onclick="openAddItemModal()" class="text-[11px] font-semibold accent-text flex items-center gap-1 cursor-pointer">
                         <i data-lucide="plus" class="w-3.5 h-3.5"></i> Tambah
                     </button>
                 </div>
             </div>
 
             <div id="bookmarks-collapsible-body" class="space-y-2.5 transition-all duration-300">
-                <!-- Bookmark Category Filter Pills -->
                 <div id="bookmark-category-tabs" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
                     <!-- Rendered dynamically -->
                 </div>
@@ -350,7 +342,7 @@
     </main>
 
     <!-- ===================================================================== -->
-    <!-- 3. ADD BOOKMARK MODAL                                                 -->
+    <!-- 3. ADD / EDIT BOOKMARK MODAL                                          -->
     <!-- ===================================================================== -->
     <div id="item-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-xs flex items-center justify-center p-4">
         <div class="bg-[#111827] text-slate-100 border border-white/15 rounded-2xl w-full max-w-md p-5 shadow-2xl max-h-[90vh] overflow-y-auto animate-enter">
@@ -361,20 +353,18 @@
                 </button>
             </div>
 
-            <input type="hidden" id="modal-item-type" value="bookmark">
             <input type="hidden" id="modal-edit-id" value="">
 
             <div class="space-y-3 text-xs">
                 <div>
                     <label class="block text-slate-300 mb-1">Nama Situs / Aplikasi</label>
-                    <input type="text" id="field-name" placeholder="Contoh: Gmail / Notion / YouTube" class="w-full bg-black/30 border border-white/15 rounded-xl px-3 py-2.5 text-white outline-none">
+                    <input type="text" id="field-name" placeholder="Contoh: GitHub / Notion / YouTube" class="w-full bg-black/30 border border-white/15 rounded-xl px-3 py-2.5 text-white outline-none">
                 </div>
                 <div>
                     <label class="block text-slate-300 mb-1">URL Tujuan (href)</label>
-                    <input type="url" id="field-href" placeholder="https://mail.google.com" class="w-full bg-black/30 border border-white/15 rounded-xl px-3 py-2.5 text-white outline-none">
+                    <input type="url" id="field-href" placeholder="https://github.com" class="w-full bg-black/30 border border-white/15 rounded-xl px-3 py-2.5 text-white outline-none">
                 </div>
 
-                <!-- Bookmark Category Field -->
                 <div id="bookmark-only-fields" class="space-y-3">
                     <div>
                         <label class="block text-slate-300 mb-1">Kategori Bookmark</label>
@@ -390,11 +380,11 @@
                     <div>
                         <label class="block text-slate-300 mb-1">Custom Ikon (Emoji atau URL Gambar — Opsional)</label>
                         <div class="flex gap-1.5 mb-2">
-                            <input type="text" id="field-bm-icon" placeholder="Kosongkan untuk favicon otomatis, atau isi 🚀 / https://..." class="flex-1 bg-black/30 border border-white/15 rounded-xl px-3 py-2 text-white outline-none">
+                            <input type="text" id="field-bm-icon" placeholder="Kosongkan untuk logo otomatis dari situs, atau isi 🚀 / https://..." class="flex-1 bg-black/30 border border-white/15 rounded-xl px-3 py-2 text-white outline-none">
                         </div>
                         <div class="flex items-center gap-1.5 flex-wrap">
                             <span class="text-[10px] text-slate-400 mr-1">Ikon Cepat:</span>
-                            <button type="button" onclick="pickQuickIcon('')" class="px-2 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-[10px] cursor-pointer">Auto</button>
+                            <button type="button" onclick="pickQuickIcon('')" class="px-2 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-[10px] cursor-pointer">Auto Situs</button>
                             <button type="button" onclick="pickQuickIcon('🚀')" class="px-2 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-xs cursor-pointer">🚀</button>
                             <button type="button" onclick="pickQuickIcon('💼')" class="px-2 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-xs cursor-pointer">💼</button>
                             <button type="button" onclick="pickQuickIcon('🤖')" class="px-2 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-xs cursor-pointer">🤖</button>
@@ -407,20 +397,24 @@
                 </div>
             </div>
 
-            <div class="flex justify-end gap-2 mt-5">
-                <button onclick="closeItemModal()" class="px-3.5 py-2 rounded-xl text-xs text-slate-400 hover:bg-white/10 cursor-pointer">Batal</button>
-                <button onclick="saveModalItem()" class="px-4 py-2 rounded-xl accent-bg text-slate-950 font-bold text-xs cursor-pointer">Simpan</button>
+            <div class="flex items-center justify-between gap-2 mt-5">
+                <button type="button" id="btn-modal-delete" onclick="deleteFromModal()" class="hidden px-3 py-2 rounded-xl text-xs bg-rose-500/20 text-rose-300 hover:bg-rose-500/30 font-semibold cursor-pointer">
+                    Hapus Bookmark
+                </button>
+                <div class="flex justify-end gap-2 ml-auto">
+                    <button onclick="closeItemModal()" class="px-3.5 py-2 rounded-xl text-xs text-slate-400 hover:bg-white/10 cursor-pointer">Batal</button>
+                    <button onclick="saveModalItem()" class="px-4 py-2 rounded-xl accent-bg text-slate-950 font-bold text-xs cursor-pointer">Simpan</button>
+                </div>
             </div>
         </div>
     </div>
 
     <!-- ===================================================================== -->
-    <!-- 4. SETTINGS DRAWER (TEMA, UKURAN LOGO, FONT, LAYOUT & RSS)            -->
+    <!-- 4. SETTINGS DRAWER                                                    -->
     <!-- ===================================================================== -->
     <div id="settings-backdrop" onclick="closeSettingsDrawer()" class="hidden fixed inset-0 bg-black/65 backdrop-blur-xs z-40"></div>
     <aside id="settings-drawer" class="fixed bottom-0 left-0 right-0 max-h-[85vh] bg-[#111827] text-slate-100 border-t border-white/15 rounded-t-3xl z-50 transform translate-y-full transition-transform duration-300 flex flex-col max-w-2xl mx-auto shadow-2xl">
         
-        <!-- Drawer Header -->
         <div class="px-5 pt-3.5 pb-3 border-b border-white/10 flex items-center justify-between">
             <div class="flex items-center gap-2">
                 <i data-lucide="settings-2" class="w-4 h-4 accent-text"></i>
@@ -431,19 +425,15 @@
             </button>
         </div>
 
-        <!-- Tabs: Tema & Layout vs RSS Custom -->
         <div class="grid grid-cols-2 border-b border-white/10 text-xs font-semibold">
             <button onclick="switchSettingsTab('visual')" id="stab-visual" class="py-2.5 border-b-2 border-sky-400 text-white cursor-pointer">Tema, Logo & Font</button>
             <button onclick="switchSettingsTab('rss')" id="stab-rss" class="py-2.5 border-b-2 border-transparent text-slate-400 cursor-pointer">RSS Custom & Export</button>
         </div>
 
-        <!-- Drawer Body -->
         <div class="p-4 overflow-y-auto space-y-4 text-xs">
             
-            <!-- TAB 1: TEMA, LOGO SIZE, LAYOUT UI & FONT -->
             <div id="spanel-visual" class="space-y-4">
                 
-                <!-- Visual Theme Style (Standard, Material You, Cyberpunk, Liquid Glass) -->
                 <div>
                     <label class="block text-slate-400 uppercase font-semibold tracking-wider text-[10px] mb-2">Gaya Tema Utama</label>
                     <div class="grid grid-cols-2 gap-2">
@@ -466,7 +456,6 @@
                     </div>
                 </div>
 
-                <!-- Ukuran Logo Bookmark -->
                 <div>
                     <label class="block text-slate-400 uppercase font-semibold tracking-wider text-[10px] mb-2">Ukuran Logo Bookmark</label>
                     <div class="grid grid-cols-4 gap-2">
@@ -477,7 +466,6 @@
                     </div>
                 </div>
 
-                <!-- Jenis Layout Kolom Bookmark -->
                 <div>
                     <label class="block text-slate-400 uppercase font-semibold tracking-wider text-[10px] mb-2">Layout Kolom Bookmark</label>
                     <div class="grid grid-cols-3 gap-2">
@@ -493,7 +481,6 @@
                     </div>
                 </div>
 
-                <!-- Pengaturan Font & Ukuran Teks -->
                 <div class="grid grid-cols-2 gap-2.5">
                     <div>
                         <label class="block text-slate-400 uppercase font-semibold tracking-wider text-[10px] mb-1.5">Jenis Huruf (Font)</label>
@@ -515,15 +502,11 @@
                     </div>
                 </div>
 
-                <!-- Color Accent Palette -->
                 <div>
                     <label class="block text-slate-400 uppercase font-semibold tracking-wider text-[10px] mb-2">Warna Aksen</label>
-                    <div class="grid grid-cols-6 gap-2" id="palette-swatches">
-                        <!-- Rendered via JS -->
-                    </div>
+                    <div class="grid grid-cols-6 gap-2" id="palette-swatches"></div>
                 </div>
 
-                <!-- Title & Weather City -->
                 <div class="grid grid-cols-2 gap-3">
                     <div>
                         <label class="block text-slate-300 mb-1">Judul Dashboard</label>
@@ -535,7 +518,6 @@
                     </div>
                 </div>
 
-                <!-- Style Toggles -->
                 <div class="grid grid-cols-2 gap-2.5">
                     <label class="flex items-center justify-between bg-white/5 p-2.5 rounded-xl cursor-pointer">
                         <span>Sembunyikan Bookmark</span>
@@ -547,7 +529,6 @@
                     </label>
                 </div>
 
-                <!-- Background Wallpaper URL -->
                 <div>
                     <label class="block text-slate-300 mb-1">Background Wallpaper URL</label>
                     <div class="flex gap-2">
@@ -565,7 +546,6 @@
                 </div>
             </div>
 
-            <!-- TAB 2: RSS CUSTOM & EXPORT HTML -->
             <div id="spanel-rss" class="hidden space-y-4">
                 <div class="space-y-3">
                     <label class="block text-slate-400 uppercase font-semibold tracking-wider text-[10px]">Konfigurasi RSS Feed Custom</label>
@@ -606,7 +586,7 @@
         lucide.createIcons();
 
         // ==========================================
-        // 1. SEARCH ENGINES WITH SVG LOGOS & DEFAULT STATE
+        // 1. SEARCH ENGINES & DEFAULT STATE
         // ==========================================
         const SEARCH_ENGINES = {
             ddg: {
@@ -651,9 +631,9 @@
             title: 'My Homepage',
             city: 'Jakarta',
             darkMode: true,
-            themeStyle: 'standard', // 'standard' | 'cyberpunk' | 'liquid'
-            uiLayout: 'grid',       // 'grid' | 'compact' | 'list'
-            logoSize: 'lg',         // 'sm' | 'md' | 'lg' | 'xl'
+            themeStyle: 'standard',
+            uiLayout: 'grid',
+            logoSize: 'lg',
             fontSize: '12px',
             fontFamily: "'Inter', sans-serif",
             accent: '#38bdf8',
@@ -681,13 +661,46 @@
 
         let state = JSON.parse(localStorage.getItem('gethomepage_mobile_v3')) || JSON.parse(JSON.stringify(DEFAULT_STATE));
         let searchFilterQuery = '';
+        let editMode = false;
 
         function saveConfig() {
             localStorage.setItem('gethomepage_mobile_v3', JSON.stringify(state));
         }
 
         // ==========================================
-        // 2. SEARCH ENGINE LOGO SWITCHER
+        // 2. DIRECT SITE ICON RESOLVER (MULTI-FALLBACK)
+        // ==========================================
+        function getSiteIconCandidates(href) {
+            try {
+                const u = new URL(href);
+                const origin = u.origin;
+                const host = u.hostname;
+                return [
+                    `${origin}/apple-touch-icon.png`,
+                    `${origin}/favicon.ico`,
+                    `https://icons.duckduckgo.com/ip3/${host}.ico`,
+                    `https://icon.horse/icon/${host}`
+                ];
+            } catch {
+                return [];
+            }
+        }
+
+        function handleIconFallback(imgEl, encodedList) {
+            const list = JSON.parse(decodeURIComponent(encodedList));
+            const nextIdx = parseInt(imgEl.dataset.idx || '0', 10) + 1;
+            if (nextIdx < list.length) {
+                imgEl.dataset.idx = String(nextIdx);
+                imgEl.src = list[nextIdx];
+            } else {
+                imgEl.style.display = 'none';
+                const fallbackLetter = imgEl.nextElementSibling;
+                if (fallbackLetter) fallbackLetter.classList.remove('hidden');
+            }
+        }
+
+        // ==========================================
+        // 3. SEARCH ENGINE LOGO SWITCHER
         // ==========================================
         function renderSearchEngineLogos() {
             const engKey = state.searchEngine && SEARCH_ENGINES[state.searchEngine] ? state.searchEngine : 'ddg';
@@ -719,7 +732,7 @@
         });
 
         // ==========================================
-        // 3. CLOCK & WEATHER WIDGET
+        // 4. CLOCK & WEATHER WIDGET
         // ==========================================
         function updateDateTime() {
             const now = new Date();
@@ -746,7 +759,7 @@
         }
 
         // ==========================================
-        // 4. VISUAL THEME, LOGO SIZE, LAYOUT UI & FONT ENGINE
+        // 5. VISUAL THEME, LOGO SIZE, LAYOUT UI & FONT ENGINE
         // ==========================================
         function applyVisualTheme() {
             const root = document.documentElement;
@@ -772,13 +785,9 @@
             root.style.setProperty('--bm-logo-box', lSize.box);
             root.style.setProperty('--bm-logo-img', lSize.img);
 
-            // Liquid glass floating orbs
             document.getElementById('liquid-orbs').classList.toggle('hidden', state.themeStyle !== 'liquid');
-
-            // Mode icon
             document.getElementById('theme-mode-icon').setAttribute('data-lucide', state.darkMode ? 'sun' : 'moon');
 
-            // Wallpaper
             const wp = document.getElementById('wallpaper-bg');
             if (state.wallpaper) {
                 wp.style.backgroundImage = `url('${state.wallpaper}')`;
@@ -789,7 +798,6 @@
 
             document.getElementById('dashboard-title').textContent = state.title;
 
-            // Sync settings inputs
             document.getElementById('cfg-title').value = state.title;
             document.getElementById('cfg-city').value = state.city;
             document.getElementById('cfg-font').value = state.fontFamily || "'Inter', sans-serif";
@@ -801,7 +809,6 @@
             document.getElementById('cfg-rss-url').value = state.rss?.url || '';
             document.getElementById('cfg-rss-label').value = state.rss?.label || '';
 
-            // Highlight active buttons
             ['standard', 'material', 'cyberpunk', 'liquid'].forEach(st => {
                 const btn = document.getElementById(`vstyle-${st}`);
                 if (btn) {
@@ -869,7 +876,7 @@
         }
 
         // ==========================================
-        // 5. RENDER CATEGORIZED BOOKMARKS (WITH HIDE/SHOW & FILTER)
+        // 6. RENDER BOOKMARKS + EDIT MODE
         // ==========================================
         function toggleBookmarksVisibility() {
             state.hideBookmarks = !state.hideBookmarks;
@@ -878,11 +885,44 @@
             renderDashboard();
         }
 
+        function toggleBookmarkEditMode() {
+            editMode = !editMode;
+            const btn = document.getElementById('btn-edit-mode');
+            const label = document.getElementById('label-edit-mode');
+            if (editMode) {
+                btn.classList.add('ring-2', 'ring-sky-400', 'bg-sky-500/20');
+                label.textContent = 'Selesai';
+            } else {
+                btn.classList.remove('ring-2', 'ring-sky-400', 'bg-sky-500/20');
+                label.textContent = 'Edit';
+            }
+            renderDashboard();
+        }
+
+        function buildBookmarkIconHtml(bm) {
+            const initial = (bm.name || '?').trim().charAt(0).toUpperCase();
+            const fallbackSpan = `<span class="hidden font-bold accent-text uppercase" style="font-size: calc(var(--bm-logo-img) * 0.72); line-height: 1;">${initial}</span>`;
+
+            if (bm.icon && /^https?:\/\//i.test(bm.icon)) {
+                return `<img src="${bm.icon}" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" class="bm-icon-img rounded-md object-contain">${fallbackSpan}`;
+            }
+            if (bm.icon) {
+                return `<span style="font-size: var(--bm-logo-img); line-height: 1;">${bm.icon}</span>`;
+            }
+
+            const candidates = getSiteIconCandidates(bm.href);
+            if (candidates.length === 0) {
+                return `<span class="font-bold accent-text uppercase" style="font-size: calc(var(--bm-logo-img) * 0.72); line-height: 1;">${initial}</span>`;
+            }
+
+            const encoded = encodeURIComponent(JSON.stringify(candidates));
+            return `<img src="${candidates[0]}" data-idx="0" onerror="handleIconFallback(this, '${encoded}')" class="bm-icon-img rounded-md object-contain">${fallbackSpan}`;
+        }
+
         function renderDashboard() {
             const cardBorderStyle = state.hairline ? 'hp-card-hairline' : 'hp-card-shadow';
             const q = searchFilterQuery.toLowerCase();
 
-            // Update Hide/Show Bookmark UI State
             const bodyEl = document.getElementById('bookmarks-collapsible-body');
             const iconToggle = document.getElementById('icon-toggle-bm');
             const labelToggle = document.getElementById('label-toggle-bm');
@@ -902,7 +942,6 @@
                 labelToggle.textContent = 'Sembunyikan';
             }
 
-            // Render Categorized Bookmarks
             const bmCategories = ['Semua', ...new Set(state.bookmarks.map(b => b.category || 'Umum'))];
             if (!bmCategories.includes(state.activeBookmarkCategory)) {
                 state.activeBookmarkCategory = 'Semua';
@@ -935,23 +974,14 @@
                 bmGrid.innerHTML = `<div class="col-span-full hp-card rounded-xl p-4 text-center text-xs opacity-65">Tidak ada bookmark yang cocok.</div>`;
             } else {
                 bmGrid.innerHTML = filteredBm.map(bm => {
-                    const domain = (() => { try { return new URL(bm.href).hostname; } catch { return ''; } })();
-                    const favUrl = domain ? `https://www.google.com/s2/favicons?domain=${domain}&sz=128` : '';
                     const isList = state.uiLayout === 'list';
-
-                    let iconMarkup = '';
-                    if (bm.icon && /^https?:\/\//i.test(bm.icon)) {
-                        iconMarkup = `<img src="${bm.icon}" onerror="this.style.display='none'" class="bm-icon-img rounded-md object-contain">`;
-                    } else if (bm.icon) {
-                        iconMarkup = `<span style="font-size: var(--bm-logo-img); line-height: 1;">${bm.icon}</span>`;
-                    } else {
-                        iconMarkup = `<img src="${favUrl}" onerror="this.style.display='none'" class="bm-icon-img rounded-md object-contain">`;
-                    }
+                    const iconMarkup = buildBookmarkIconHtml(bm);
+                    const actionVis = editMode ? 'opacity-100' : 'opacity-0 group-hover:opacity-100 focus-within:opacity-100';
 
                     if (isList) {
                         return `
-                            <div class="hp-card ${cardBorderStyle} rounded-xl p-2.5 flex items-center justify-between gap-2 relative group">
-                                <a href="${bm.href}" target="_blank" rel="noopener" class="flex items-center gap-2.5 min-w-0 flex-1">
+                            <div class="hp-card ${cardBorderStyle} rounded-xl p-2.5 flex items-center justify-between gap-2 relative group ${editMode ? 'ring-1 ring-sky-400/50' : ''}">
+                                <a href="${bm.href}" ${editMode ? `onclick="event.preventDefault(); openEditItemModal('${bm.id}')"` : 'target="_blank" rel="noopener"'} class="flex items-center gap-2.5 min-w-0 flex-1">
                                     <div class="bm-icon-box rounded-xl bg-white/10 flex items-center justify-center shrink-0">
                                         ${iconMarkup}
                                     </div>
@@ -960,22 +990,32 @@
                                         <span class="text-[10px] opacity-55 truncate block">${bm.category || 'Umum'}</span>
                                     </div>
                                 </a>
-                                <button onclick="deleteBookmark('${bm.id}')" class="opacity-0 group-hover:opacity-100 focus:opacity-100 w-5 h-5 rounded-full bg-rose-500 text-white flex items-center justify-center text-[10px] cursor-pointer shrink-0" title="Hapus">×</button>
+                                <div class="${actionVis} flex items-center gap-1 shrink-0 transition-opacity">
+                                    <button onclick="openEditItemModal('${bm.id}')" class="w-6 h-6 rounded-lg bg-sky-500 text-slate-950 flex items-center justify-center cursor-pointer" title="Edit">
+                                        <i data-lucide="pencil" class="w-3 h-3"></i>
+                                    </button>
+                                    <button onclick="deleteBookmark('${bm.id}')" class="w-6 h-6 rounded-lg bg-rose-500 text-white flex items-center justify-center text-xs font-bold cursor-pointer" title="Hapus">×</button>
+                                </div>
                             </div>
                         `;
                     }
 
                     return `
-                        <div class="hp-card ${cardBorderStyle} rounded-xl p-2.5 flex flex-col items-center justify-center gap-1.5 text-center relative group">
-                            <a href="${bm.href}" target="_blank" rel="noopener" class="flex flex-col items-center gap-1.5 w-full">
+                        <div class="hp-card ${cardBorderStyle} rounded-xl p-2.5 flex flex-col items-center justify-center gap-1.5 text-center relative group ${editMode ? 'ring-1 ring-sky-400/50' : ''}">
+                            <a href="${bm.href}" ${editMode ? `onclick="event.preventDefault(); openEditItemModal('${bm.id}')"` : 'target="_blank" rel="noopener"'} class="flex flex-col items-center gap-1.5 w-full">
                                 <div class="bm-icon-box rounded-xl bg-white/10 flex items-center justify-center">
                                     ${iconMarkup}
                                 </div>
                                 ${state.iconsOnly ? '' : `<span class="bm-label-text font-medium truncate w-full">${bm.name}</span>`}
                             </a>
-                            <button onclick="deleteBookmark('${bm.id}')" class="opacity-0 group-hover:opacity-100 focus:opacity-100 absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-rose-500 text-white flex items-center justify-center text-[10px] cursor-pointer" title="Hapus">
-                                ×
-                            </button>
+                            <div class="${actionVis} transition-opacity">
+                                <button onclick="openEditItemModal('${bm.id}')" class="absolute -top-1.5 -left-1.5 w-5 h-5 rounded-full bg-sky-500 text-slate-950 flex items-center justify-center shadow cursor-pointer" title="Edit Bookmark">
+                                    <i data-lucide="pencil" class="w-2.5 h-2.5"></i>
+                                </button>
+                                <button onclick="deleteBookmark('${bm.id}')" class="absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-rose-500 text-white flex items-center justify-center text-[11px] font-bold shadow cursor-pointer" title="Hapus Bookmark">
+                                    ×
+                                </button>
+                            </div>
                         </div>
                     `;
                 }).join('');
@@ -1004,7 +1044,7 @@
         }
 
         // ==========================================
-        // 6. RSS FEED CUSTOM READER
+        // 7. RSS FEED CUSTOM READER
         // ==========================================
         const FALLBACK_RSS = [
             { title: 'Self-Hosted & Mobile Startpage Trends 2026', date: 'Hari ini', link: 'https://gethomepage.dev/', source: 'Homepage News' },
@@ -1084,7 +1124,7 @@
         }
 
         // ==========================================
-        // 7. ADD BOOKMARK MODAL
+        // 8. ADD & EDIT BOOKMARK MODAL
         // ==========================================
         function pickQuickIcon(val) {
             document.getElementById('field-bm-icon').value = val;
@@ -1092,10 +1132,25 @@
 
         function openAddItemModal() {
             document.getElementById('item-modal-title').textContent = 'Tambah Bookmark';
+            document.getElementById('modal-edit-id').value = '';
             document.getElementById('field-name').value = '';
             document.getElementById('field-href').value = '';
             document.getElementById('field-bm-category').value = state.activeBookmarkCategory !== 'Semua' ? state.activeBookmarkCategory : 'Umum';
             document.getElementById('field-bm-icon').value = '';
+            document.getElementById('btn-modal-delete').classList.add('hidden');
+            document.getElementById('item-modal').classList.remove('hidden');
+        }
+
+        function openEditItemModal(id) {
+            const bm = state.bookmarks.find(b => b.id === id);
+            if (!bm) return;
+            document.getElementById('item-modal-title').textContent = 'Edit Bookmark';
+            document.getElementById('modal-edit-id').value = bm.id;
+            document.getElementById('field-name').value = bm.name || '';
+            document.getElementById('field-href').value = bm.href || '';
+            document.getElementById('field-bm-category').value = bm.category || 'Umum';
+            document.getElementById('field-bm-icon').value = bm.icon || '';
+            document.getElementById('btn-modal-delete').classList.remove('hidden');
             document.getElementById('item-modal').classList.remove('hidden');
         }
 
@@ -1104,6 +1159,7 @@
         }
 
         function saveModalItem() {
+            const editId = document.getElementById('modal-edit-id').value;
             const name = document.getElementById('field-name').value.trim();
             let href = document.getElementById('field-href').value.trim();
 
@@ -1115,12 +1171,28 @@
 
             const category = document.getElementById('field-bm-category').value.trim() || 'Umum';
             const icon = document.getElementById('field-bm-icon').value.trim();
-            state.bookmarks.push({ id: 'bm-' + Date.now(), name, href, category, icon });
+
+            if (editId) {
+                const idx = state.bookmarks.findIndex(b => b.id === editId);
+                if (idx !== -1) {
+                    state.bookmarks[idx] = { ...state.bookmarks[idx], name, href, category, icon };
+                }
+                showToast('Bookmark diperbarui!');
+            } else {
+                state.bookmarks.push({ id: 'bm-' + Date.now(), name, href, category, icon });
+                showToast('Bookmark ditambahkan!');
+            }
 
             saveConfig();
             renderDashboard();
             closeItemModal();
-            showToast('Bookmark ditambahkan!');
+        }
+
+        function deleteFromModal() {
+            const editId = document.getElementById('modal-edit-id').value;
+            if (!editId) return;
+            deleteBookmark(editId);
+            closeItemModal();
         }
 
         function deleteBookmark(id) {
@@ -1131,7 +1203,7 @@
         }
 
         // ==========================================
-        // 8. SETTINGS DRAWER & EXPORT HTML
+        // 9. SETTINGS DRAWER & EXPORT HTML
         // ==========================================
         function openSettingsDrawer() {
             document.getElementById('settings-backdrop').classList.remove('hidden');
@@ -1227,4 +1299,3 @@
     </script>
 </body>
 </html>
-```
