@@ -39,8 +39,8 @@
             --bg-blur: 14px;
             --font-main: 'Inter', sans-serif;
             --card-glow: none;
-            --bm-logo-box: 44px;
-            --bm-logo-img: 24px;
+            --bm-logo-box: 52px;
+            --bm-logo-img: 30px;
             --bm-font-size: 12px;
         }
 
@@ -130,7 +130,6 @@
             border-color: color-mix(in srgb, var(--accent) 45%, var(--border-subtle));
         }
 
-        /* Animasi Intuitif Startpage */
         @keyframes fadeSlideUp {
             from {
                 opacity: 0;
@@ -170,11 +169,6 @@
             font-size: var(--bm-font-size);
         }
 
-        .hp-metric-box {
-            background: var(--bg-pill);
-            border: 1px solid var(--border-subtle);
-        }
-
         .accent-text { color: var(--accent); }
         .accent-bg { background-color: var(--accent); }
 
@@ -197,7 +191,7 @@
     <div id="toast-box" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 flex flex-col gap-2 pointer-events-none w-[90%] max-w-sm"></div>
 
     <!-- ===================================================================== -->
-    <!-- 1. TOP HEADER & WEATHER WIDGET                                        -->
+    <!-- 1. TOP HEADER, WEATHER & SEARCH WIDGET                                -->
     <!-- ===================================================================== -->
     <header class="w-full max-w-2xl mx-auto px-3.5 pt-3.5 pb-2 space-y-2.5 z-20">
         
@@ -221,18 +215,18 @@
                 </div>
 
                 <!-- Light/Dark Toggle -->
-                <button onclick="toggleColorMode()" class="hp-card p-2 rounded-xl cursor-pointer" title="Ubah Mode Gelap/Terang">
+                <button type="button" onclick="toggleColorMode()" class="hp-card p-2 rounded-xl cursor-pointer" title="Ubah Mode Gelap/Terang">
                     <i id="theme-mode-icon" data-lucide="sun" class="w-4 h-4 accent-text"></i>
                 </button>
 
                 <!-- Settings Drawer Button -->
-                <button onclick="openSettingsDrawer()" class="hp-card p-2 rounded-xl cursor-pointer" title="Pengaturan Tampilan">
+                <button type="button" onclick="openSettingsDrawer()" class="hp-card p-2 rounded-xl cursor-pointer" title="Pengaturan Tampilan">
                     <i data-lucide="sliders-horizontal" class="w-4 h-4"></i>
                 </button>
             </div>
         </div>
 
-        <!-- Weather Info Bar (Compact Single Card) -->
+        <!-- Weather Info Bar -->
         <div class="hp-card hp-card-shadow rounded-xl px-3.5 py-2.5 flex items-center justify-between animate-enter stagger-1">
             <div class="flex items-center gap-2.5">
                 <i data-lucide="cloud-sun" class="w-5 h-5 text-amber-400 shrink-0"></i>
@@ -289,11 +283,11 @@
     </header>
 
     <!-- ===================================================================== -->
-    <!-- 2. MAIN CONTENT: BOOKMARKS (CATEGORIZED & HIDEABLE) & RSS FEED        -->
+    <!-- 2. MAIN CONTENT: BOOKMARKS & RSS FEED                                 -->
     <!-- ===================================================================== -->
     <main class="flex-1 w-full max-w-2xl mx-auto px-3.5 space-y-5 z-10">
 
-        <!-- BOOKMARKS SECTION WITH CATEGORIES & HIDE/SHOW TOGGLE -->
+        <!-- BOOKMARKS SECTION -->
         <section id="bookmarks-section" class="space-y-2.5 animate-enter stagger-3">
             <div class="flex items-center justify-between px-0.5">
                 <div class="flex items-center gap-2">
@@ -305,11 +299,11 @@
                 </div>
 
                 <div class="flex items-center gap-2.5">
-                    <button onclick="toggleBookmarksVisibility()" id="btn-toggle-bm" class="text-[11px] opacity-75 hover:opacity-100 flex items-center gap-1 cursor-pointer" title="Sembunyikan / Tampilkan Bookmark">
+                    <button type="button" onclick="toggleBookmarksVisibility()" id="btn-toggle-bm" class="text-[11px] opacity-75 hover:opacity-100 flex items-center gap-1 cursor-pointer" title="Sembunyikan / Tampilkan Bookmark">
                         <i id="icon-toggle-bm" data-lucide="eye-off" class="w-3.5 h-3.5"></i>
                         <span id="label-toggle-bm">Sembunyikan</span>
                     </button>
-                    <button onclick="openAddItemModal('bookmark')" class="text-[11px] font-semibold accent-text flex items-center gap-1 cursor-pointer">
+                    <button type="button" onclick="openAddBookmarkModal()" class="text-[11px] font-semibold accent-text flex items-center gap-1 cursor-pointer">
                         <i data-lucide="plus" class="w-3.5 h-3.5"></i> Tambah
                     </button>
                 </div>
@@ -321,6 +315,7 @@
                     <!-- Rendered dynamically -->
                 </div>
 
+                <!-- Bookmark Cards Grid -->
                 <div id="bookmarks-grid" class="grid grid-cols-4 sm:grid-cols-6 gap-2.5">
                     <!-- Rendered dynamically -->
                 </div>
@@ -335,157 +330,9 @@
                         <i data-lucide="rss" class="w-3.5 h-3.5 accent-text"></i>
                         RSS Feed
                     </h2>
-                    <span id="rss-source-badge" class="text-[10px] px-2 py-0.5 rounded-full bg-white/10 truncate opacity-80">Hacker News</span>
+                    <span id="rss-source-badge" class="text-[10px] px-2 py-0.5 rounded-full bg-white/10 truncate opacity-80">Antara News — Tekno</span>
                 </div>
-                <button onclick="fetchRssFeed()" class="text-[11px] opacity-70 hover:opacity-100 flex items-center gap-1 cursor-pointer shrink-0" title="Segarkan RSS">
-                    <i data-lucide="refresh-cw" class="w-3 h-3"></i> Segarkan
-                </button>
-            </div>
-
-            <div id="rss-feed-list" class="space-y-2">
-                <!-- Rendered dynamically -->
-            </div>
-        </section>
-
-    </main>
-
-    <!-- ===================================================================== -->
-    <!-- 3. ADD BOOKMARK MODAL                                                 -->
-    <!-- ===================================================================== -->
-    <div id="item-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-xs flex items-center justify-center p-4">
-        <div class="bg-[#111827] text-slate-100 border border-white/15 rounded-2xl w-full max-w-md p-5 shadow-2xl max-h-[90vh] overflow-y-auto animate-enter">
-            <div class="flex items-center justify-between mb-4">
-                <h3 id="item-modal-title" class="font-bold text-base">Tambah Bookmark</h3>
-                <button onclick="closeItemModal()" class="text-slate-400 hover:text-white cursor-pointer">
-                    <i data-lucide="x" class="w-5 h-5"></i>
-                </button>
-            </div>
-
-            <input type="hidden" id="modal-item-type" value="bookmark">
-            <input type="hidden" id="modal-edit-id" value="">
-
-            <div class="space-y-3 text-xs">
-                <div>
-                    <label class="block text-slate-300 mb-1">Nama Situs / Aplikasi</label>
-                    <input type="text" id="field-name" placeholder="Contoh: Gmail / Notion / YouTube" class="w-full bg-black/30 border border-white/15 rounded-xl px-3 py-2.5 text-white outline-none">
-                </div>
-                <div>
-                    <label class="block text-slate-300 mb-1">URL Tujuan (href)</label>
-                    <input type="url" id="field-href" placeholder="https://mail.google.com" class="w-full bg-black/30 border border-white/15 rounded-xl px-3 py-2.5 text-white outline-none">
-                </div>
-
-                <!-- Bookmark Category Field -->
-                <div id="bookmark-only-fields" class="space-y-3">
-                    <div>
-                        <label class="block text-slate-300 mb-1">Kategori Bookmark</label>
-                        <input type="text" id="field-bm-category" list="bm-cat-suggestions" placeholder="Contoh: Kerja, AI & Tools, Sosial & Media" class="w-full bg-black/30 border border-white/15 rounded-xl px-3 py-2.5 text-white outline-none">
-                        <datalist id="bm-cat-suggestions">
-                            <option value="Umum">
-                            <option value="Kerja">
-                            <option value="AI & Tools">
-                            <option value="Sosial & Media">
-                        </datalist>
-                    </div>
-
-                    <div>
-                        <label class="block text-slate-300 mb-1">Custom Ikon (Emoji atau URL Gambar — Opsional)</label>
-                        <div class="flex gap-1.5 mb-2">
-                            <input type="text" id="field-bm-icon" placeholder="Kosongkan untuk favicon otomatis, atau isi 🚀 / https://..." class="flex-1 bg-black/30 border border-white/15 rounded-xl px-3 py-2 text-white outline-none">
-                        </div> animate-enter stagger-2">
-            <div class="relative">
-                <button type="button" onclick="toggleEngineMenu()" id="search-engine-btn" class="flex items-center gap-1.5 pl-2 pr-1.5 py-1.5 rounded-lg hover:bg-white/10 transition-colors cursor-pointer" title="Ganti Mesin Pencari">
-                    <span id="current-engine-logo" class="w-5 h-5 flex items-center justify-center shrink-0"></span>
-                    <i data-lucide="chevron-down" class="w-3.5 h-3.5 opacity-65"></i>
-                </button>
-
-                <div id="engine-dropdown" class="hidden absolute left-0 top-11 w-44 bg-[#111827] border border-white/15 rounded-xl p-1.5 shadow-2xl z-40 space-y-1">
-                    <button type="button" onclick="selectSearchEngine('ddg')" class="w-full flex items-center gap-2.5 px-2.5 py-2 rounded-lg hover:bg-white/10 text-xs text-white text-left cursor-pointer">
-                        <span class="w-4 h-4 flex items-center justify-center shrink-0" id="opt-logo-ddg"></span>
-                        <span>DuckDuckGo</span>
-                    </button>
-                    <button type="button" onclick="selectSearchEngine('google')" class="w-full flex items-center gap-2.5 px-2.5 py-2 rounded-lg hover:bg-white/10 text-xs text-white text-left cursor-pointer">
-                        <span class="w-4 h-4 flex items-center justify-center shrink-0" id="opt-logo-google"></span>
-                        <span>Google</span>
-                    </button>
-                    <button type="button" onclick="selectSearchEngine('brave')" class="w-full flex items-center gap-2.5 px-2.5 py-2 rounded-lg hover:bg-white/10 text-xs text-white text-left cursor-pointer">
-                        <span class="w-4 h-4 flex items-center justify-center shrink-0" id="opt-logo-brave"></span>
-                        <span>Brave Search</span>
-                    </button>
-                    <button type="button" onclick="selectSearchEngine('perplexity')" class="w-full flex items-center gap-2.5 px-2.5 py-2 rounded-lg hover:bg-white/10 text-xs text-white text-left cursor-pointer">
-                        <span class="w-4 h-4 flex items-center justify-center shrink-0" id="opt-logo-perplexity"></span>
-                        <span>Perplexity AI</span>
-                    </button>
-                </div>
-            </div>
-
-            <div class="h-4 w-[1px] bg-white/10"></div>
-            <input 
-                type="text" 
-                id="main-search-input" 
-                oninput="filterDashboardItems(this.value)"
-                placeholder="Filter bookmark atau cari di web..." 
-                class="flex-1 bg-transparent text-xs sm:text-sm outline-none py-1 placeholder:opacity-50"
-            >
-            <button type="submit" class="accent-bg text-slate-950 p-2 rounded-lg font-semibold cursor-pointer shrink-0 active:scale-95 transition-transform">
-                <i data-lucide="search" class="w-3.5 h-3.5"></i>
-            </button>
-        </form>
-
-    </header>
-
-    <!-- ===================================================================== -->
-    <!-- 2. MAIN CONTENT: BOOKMARKS & RSS FEED                                 -->
-    <!-- ===================================================================== -->
-    <main class="flex-1 w-full max-w-2xl mx-auto px-3.5 space-y-5 z-10">
-
-        <!-- BOOKMARKS SECTION -->
-        <section id="bookmarks-section" class="space-y-2.5 animate-enter stagger-3">
-            <div class="flex items-center justify-between px-0.5 gap-2">
-                <div class="flex items-center gap-2 shrink-0">
-                    <h2 class="text-xs font-bold uppercase tracking-wider opacity-75 flex items-center gap-1.5">
-                        <i data-lucide="bookmark" class="w-3.5 h-3.5 accent-text"></i>
-                        Bookmarks
-                    </h2>
-                    <span id="bm-count-badge" class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-white/10 opacity-70">8</span>
-                </div>
-
-                <div class="flex items-center gap-2 shrink-0">
-                    <button onclick="toggleBookmarksVisibility()" id="btn-toggle-bm" class="text-[11px] opacity-75 hover:opacity-100 flex items-center gap-1 cursor-pointer" title="Sembunyikan / Tampilkan Bookmark">
-                        <i id="icon-toggle-bm" data-lucide="eye-off" class="w-3.5 h-3.5"></i>
-                        <span id="label-toggle-bm" class="hidden sm:inline">Sembunyikan</span>
-                    </button>
-                    <button onclick="toggleBookmarkEditMode()" id="btn-edit-mode" class="text-[11px] px-2 py-0.5 rounded-lg bg-white/10 hover:bg-white/15 flex items-center gap-1 cursor-pointer transition-colors" title="Aktifkan Mode Edit / Hapus Bookmark">
-                        <i data-lucide="pencil" class="w-3 h-3 accent-text"></i>
-                        <span id="label-edit-mode">Edit</span>
-                    </button>
-                    <button onclick="openAddItemModal()" class="text-[11px] font-semibold accent-text flex items-center gap-1 cursor-pointer">
-                        <i data-lucide="plus" class="w-3.5 h-3.5"></i> Tambah
-                    </button>
-                </div>
-            </div>
-
-            <div id="bookmarks-collapsible-body" class="space-y-2.5 transition-all duration-300">
-                <div id="bookmark-category-tabs" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
-                    <!-- Rendered dynamically -->
-                </div>
-
-                <div id="bookmarks-grid" class="grid grid-cols-4 sm:grid-cols-6 gap-2.5">
-                    <!-- Rendered dynamically -->
-                </div>
-            </div>
-        </section>
-
-        <!-- RSS FEED READER SECTION -->
-        <section id="rss-section" class="space-y-2.5 animate-enter stagger-4">
-            <div class="flex items-center justify-between px-0.5">
-                <div class="flex items-center gap-2 min-w-0">
-                    <h2 class="text-xs font-bold uppercase tracking-wider opacity-75 flex items-center gap-1.5 shrink-0">
-                        <i data-lucide="rss" class="w-3.5 h-3.5 accent-text"></i>
-                        RSS Feed
-                    </h2>
-                    <span id="rss-source-badge" class="text-[10px] px-2 py-0.5 rounded-full bg-white/10 truncate opacity-80">Hacker News</span>
-                </div>
-                <button onclick="fetchRssFeed()" class="text-[11px] opacity-70 hover:opacity-100 flex items-center gap-1 cursor-pointer shrink-0" title="Segarkan RSS">
+                <button type="button" onclick="fetchRssFeed()" class="text-[11px] opacity-70 hover:opacity-100 flex items-center gap-1 cursor-pointer shrink-0" title="Segarkan RSS">
                     <i data-lucide="refresh-cw" class="w-3 h-3"></i> Segarkan
                 </button>
             </div>
@@ -500,143 +347,140 @@
     <!-- ===================================================================== -->
     <!-- 3. ADD / EDIT BOOKMARK MODAL                                          -->
     <!-- ===================================================================== -->
-    <div id="item-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-xs flex items-center justify-center p-4">
-        <div class="bg-[#111827] text-slate-100 border border-white/15 rounded-2xl w-full max-w-md p-5 shadow-2xl max-h-[90vh] overflow-y-auto animate-enter">
+    <div id="bookmark-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-xs flex items-center justify-center p-4">
+        <form onsubmit="saveBookmarkForm(event)" class="bg-[#111827] text-slate-100 border border-white/15 rounded-2xl w-full max-w-md p-5 shadow-2xl max-h-[90vh] overflow-y-auto animate-enter">
             <div class="flex items-center justify-between mb-4">
-                <h3 id="item-modal-title" class="font-bold text-base">Tambah Bookmark</h3>
-                <button onclick="closeItemModal()" class="text-slate-400 hover:text-white cursor-pointer">
+                <h3 id="bm-modal-title" class="font-bold text-base">Tambah Bookmark</h3>
+                <button type="button" onclick="closeBookmarkModal()" class="text-slate-400 hover:text-white cursor-pointer">
                     <i data-lucide="x" class="w-5 h-5"></i>
                 </button>
             </div>
 
-            <input type="hidden" id="modal-edit-id" value="">
+            <input type="hidden" id="bm-edit-id" value="">
 
             <div class="space-y-3 text-xs">
                 <div>
                     <label class="block text-slate-300 mb-1">Nama Situs / Aplikasi</label>
-                    <input type="text" id="field-name" placeholder="Contoh: GitHub / Notion / YouTube" class="w-full bg-black/30 border border-white/15 rounded-xl px-3 py-2.5 text-white outline-none">
+                    <input type="text" id="bm-field-name" required placeholder="Contoh: Gmail / Notion / YouTube" class="w-full bg-black/30 border border-white/15 rounded-xl px-3 py-2.5 text-white outline-none focus:border-sky-400">
                 </div>
                 <div>
-                    <label class="block text-slate-300 mb-1">URL Tujuan (href)</label>
-                    <input type="url" id="field-href" placeholder="https://github.com" class="w-full bg-black/30 border border-white/15 rounded-xl px-3 py-2.5 text-white outline-none">
+                    <label class="block text-slate-300 mb-1">URL Tujuan</label>
+                    <input type="text" id="bm-field-href" required placeholder="https://mail.google.com" class="w-full bg-black/30 border border-white/15 rounded-xl px-3 py-2.5 text-white outline-none focus:border-sky-400">
                 </div>
-
-                <div id="bookmark-only-fields" class="space-y-3">
-                    <div>
-                        <label class="block text-slate-300 mb-1">Kategori Bookmark</label>
-                        <input type="text" id="field-bm-category" list="bm-cat-suggestions" placeholder="Contoh: Kerja, AI & Tools, Sosial & Media" class="w-full bg-black/30 border border-white/15 rounded-xl px-3 py-2.5 text-white outline-none">
-                        <datalist id="bm-cat-suggestions">
-                            <option value="Umum">
-                            <option value="Kerja">
-                            <option value="AI & Tools">
-                            <option value="Sosial & Media">
-                        </datalist>
-                    </div>
-
-                    <div>
-                        <label class="block text-slate-300 mb-1">Custom Ikon (Emoji atau URL Gambar — Opsional)</label>
-                        <div class="flex gap-1.5 mb-2">
-                            <input type="text" id="field-bm-icon" placeholder="Kosongkan untuk logo otomatis dari situs, atau isi 🚀 / https://..." class="flex-1 bg-black/30 border border-white/15 rounded-xl px-3 py-2 text-white outline-none">
-                        </div>
-                        <div class="flex items-center gap-1.5 flex-wrap">
-                            <span class="text-[10px] text-slate-400 mr-1">Ikon Cepat:</span>
-                            <button type="button" onclick="pickQuickIcon('')" class="px-2 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-[10px] cursor-pointer">Auto Situs</button>
-                            <button type="button" onclick="pickQuickIcon('🚀')" class="px-2 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-xs cursor-pointer">🚀</button>
-                            <button type="button" onclick="pickQuickIcon('💼')" class="px-2 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-xs cursor-pointer">💼</button>
-                            <button type="button" onclick="pickQuickIcon('🤖')" class="px-2 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-xs cursor-pointer">🤖</button>
-                            <button type="button" onclick="pickQuickIcon('🎬')" class="px-2 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-xs cursor-pointer">🎬</button>
-                            <button type="button" onclick="pickQuickIcon('🎵')" class="px-2 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-xs cursor-pointer">🎵</button>
-                            <button type="button" onclick="pickQuickIcon('📚')" class="px-2 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-xs cursor-pointer">📚</button>
-                            <button type="button" onclick="pickQuickIcon('⚡')" class="px-2 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-xs cursor-pointer">⚡</button>
-                        </div>
+                <div>
+                    <label class="block text-slate-300 mb-1">Kategori Bookmark</label>
+                    <input type="text" id="bm-field-category" list="bm-cat-suggestions" placeholder="Contoh: Umum, Kerja, AI & Tools, Sosial & Media" class="w-full bg-black/30 border border-white/15 rounded-xl px-3 py-2.5 text-white outline-none focus:border-sky-400">
+                    <datalist id="bm-cat-suggestions">
+                        <option value="Umum">
+                        <option value="Kerja">
+                        <option value="AI & Tools">
+                        <option value="Sosial & Media">
+                    </datalist>
+                </div>
+                <div>
+                    <label class="block text-slate-300 mb-1">Custom Ikon (Emoji atau URL Gambar — Opsional)</label>
+                    <input type="text" id="bm-field-icon" placeholder="Kosongkan untuk ambil logo situs otomatis, atau isi 🚀 / https://..." class="w-full bg-black/30 border border-white/15 rounded-xl px-3 py-2 text-white outline-none focus:border-sky-400 mb-2">
+                    <div class="flex items-center gap-1.5 flex-wrap">
+                        <span class="text-[10px] text-slate-400 mr-1">Ikon Cepat:</span>
+                        <button type="button" onclick="pickQuickIcon('')" class="px-2 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-[10px] cursor-pointer">Auto</button>
+                        <button type="button" onclick="pickQuickIcon('🚀')" class="px-2 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-xs cursor-pointer">🚀</button>
+                        <button type="button" onclick="pickQuickIcon('💼')" class="px-2 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-xs cursor-pointer">💼</button>
+                        <button type="button" onclick="pickQuickIcon('🤖')" class="px-2 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-xs cursor-pointer">🤖</button>
+                        <button type="button" onclick="pickQuickIcon('🎬')" class="px-2 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-xs cursor-pointer">🎬</button>
+                        <button type="button" onclick="pickQuickIcon('🎵')" class="px-2 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-xs cursor-pointer">🎵</button>
+                        <button type="button" onclick="pickQuickIcon('📚')" class="px-2 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-xs cursor-pointer">📚</button>
+                        <button type="button" onclick="pickQuickIcon('⚡')" class="px-2 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-xs cursor-pointer">⚡</button>
                     </div>
                 </div>
             </div>
 
-            <div class="flex items-center justify-between gap-2 mt-5">
-                <button type="button" id="btn-modal-delete" onclick="deleteFromModal()" class="hidden px-3 py-2 rounded-xl text-xs bg-rose-500/20 text-rose-300 hover:bg-rose-500/30 font-semibold cursor-pointer">
-                    Hapus Bookmark
-                </button>
-                <div class="flex justify-end gap-2 ml-auto">
-                    <button onclick="closeItemModal()" class="px-3.5 py-2 rounded-xl text-xs text-slate-400 hover:bg-white/10 cursor-pointer">Batal</button>
-                    <button onclick="saveModalItem()" class="px-4 py-2 rounded-xl accent-bg text-slate-950 font-bold text-xs cursor-pointer">Simpan</button>
-                </div>
+            <div class="flex justify-end gap-2 mt-5">
+                <button type="button" onclick="closeBookmarkModal()" class="px-3.5 py-2 rounded-xl text-xs text-slate-400 hover:bg-white/10 cursor-pointer">Batal</button>
+                <button type="submit" class="px-4 py-2 rounded-xl accent-bg text-slate-950 font-bold text-xs cursor-pointer">Simpan Bookmark</button>
             </div>
-        </div>
+        </form>
     </div>
 
     <!-- ===================================================================== -->
-    <!-- 4. SETTINGS DRAWER                                                    -->
+    <!-- 4. SETTINGS DRAWER (TEMA, UKURAN LOGO, FONT, LAYOUT & RSS)            -->
     <!-- ===================================================================== -->
     <div id="settings-backdrop" onclick="closeSettingsDrawer()" class="hidden fixed inset-0 bg-black/65 backdrop-blur-xs z-40"></div>
     <aside id="settings-drawer" class="fixed bottom-0 left-0 right-0 max-h-[85vh] bg-[#111827] text-slate-100 border-t border-white/15 rounded-t-3xl z-50 transform translate-y-full transition-transform duration-300 flex flex-col max-w-2xl mx-auto shadow-2xl">
         
+        <!-- Drawer Header -->
         <div class="px-5 pt-3.5 pb-3 border-b border-white/10 flex items-center justify-between">
             <div class="flex items-center gap-2">
                 <i data-lucide="settings-2" class="w-4 h-4 accent-text"></i>
                 <h2 class="font-bold text-sm">Kustomisasi Tampilan, Logo & RSS</h2>
             </div>
-            <button onclick="closeSettingsDrawer()" class="p-1.5 rounded-lg bg-white/10 text-slate-300 cursor-pointer">
+            <button type="button" onclick="closeSettingsDrawer()" class="p-1.5 rounded-lg bg-white/10 text-slate-300 cursor-pointer">
                 <i data-lucide="x" class="w-4 h-4"></i>
             </button>
         </div>
 
+        <!-- Tabs -->
         <div class="grid grid-cols-2 border-b border-white/10 text-xs font-semibold">
-            <button onclick="switchSettingsTab('visual')" id="stab-visual" class="py-2.5 border-b-2 border-sky-400 text-white cursor-pointer">Tema, Logo & Font</button>
-            <button onclick="switchSettingsTab('rss')" id="stab-rss" class="py-2.5 border-b-2 border-transparent text-slate-400 cursor-pointer">RSS Custom & Export</button>
+            <button type="button" onclick="switchSettingsTab('visual')" id="stab-visual" class="py-2.5 border-b-2 border-sky-400 text-white cursor-pointer">Tema, Logo & Font</button>
+            <button type="button" onclick="switchSettingsTab('rss')" id="stab-rss" class="py-2.5 border-b-2 border-transparent text-slate-400 cursor-pointer">RSS Custom & Export</button>
         </div>
 
+        <!-- Drawer Body -->
         <div class="p-4 overflow-y-auto space-y-4 text-xs">
             
+            <!-- TAB 1: TEMA, LOGO SIZE, LAYOUT UI & FONT -->
             <div id="spanel-visual" class="space-y-4">
                 
+                <!-- Visual Theme Style -->
                 <div>
                     <label class="block text-slate-400 uppercase font-semibold tracking-wider text-[10px] mb-2">Gaya Tema Utama</label>
                     <div class="grid grid-cols-2 gap-2">
-                        <button onclick="setVisualThemeStyle('standard')" id="vstyle-standard" class="p-2.5 rounded-xl border border-white/15 bg-white/5 text-left cursor-pointer">
+                        <button type="button" onclick="setVisualThemeStyle('standard')" id="vstyle-standard" class="p-2.5 rounded-xl border border-white/15 bg-white/5 text-left cursor-pointer">
                             <div class="font-bold text-white">Standard</div>
                             <div class="text-[10px] text-slate-400">Clean & Modern</div>
                         </button>
-                        <button onclick="setVisualThemeStyle('material')" id="vstyle-material" class="p-2.5 rounded-xl border border-emerald-300/40 bg-[#1c231f] text-left cursor-pointer">
+                        <button type="button" onclick="setVisualThemeStyle('material')" id="vstyle-material" class="p-2.5 rounded-xl border border-emerald-300/40 bg-[#1c231f] text-left cursor-pointer">
                             <div class="font-bold text-emerald-300">Material You</div>
                             <div class="text-[10px] text-emerald-200/70">Dynamic Tonal M3</div>
                         </button>
-                        <button onclick="setVisualThemeStyle('cyberpunk')" id="vstyle-cyberpunk" class="p-2.5 rounded-xl border border-pink-500/40 bg-[#120c24] text-left cursor-pointer">
+                        <button type="button" onclick="setVisualThemeStyle('cyberpunk')" id="vstyle-cyberpunk" class="p-2.5 rounded-xl border border-pink-500/40 bg-[#120c24] text-left cursor-pointer">
                             <div class="font-bold text-[#00f5d4]">Cyberpunk</div>
                             <div class="text-[10px] text-pink-400">Neon Glow</div>
                         </button>
-                        <button onclick="setVisualThemeStyle('liquid')" id="vstyle-liquid" class="p-2.5 rounded-xl border border-sky-300/40 bg-gradient-to-br from-white/20 to-white/5 text-left cursor-pointer">
+                        <button type="button" onclick="setVisualThemeStyle('liquid')" id="vstyle-liquid" class="p-2.5 rounded-xl border border-sky-300/40 bg-gradient-to-br from-white/20 to-white/5 text-left cursor-pointer">
                             <div class="font-bold text-sky-200">Liquid Glass</div>
                             <div class="text-[10px] text-slate-300">Kaca Transparan</div>
                         </button>
                     </div>
                 </div>
 
+                <!-- Ukuran Logo Bookmark -->
                 <div>
                     <label class="block text-slate-400 uppercase font-semibold tracking-wider text-[10px] mb-2">Ukuran Logo Bookmark</label>
                     <div class="grid grid-cols-4 gap-2">
-                        <button onclick="setLogoSize('sm')" id="logosize-sm" class="p-2 rounded-xl border border-white/15 bg-white/5 text-center font-semibold cursor-pointer">Kecil</button>
-                        <button onclick="setLogoSize('md')" id="logosize-md" class="p-2 rounded-xl border border-white/15 bg-white/5 text-center font-semibold cursor-pointer">Sedang</button>
-                        <button onclick="setLogoSize('lg')" id="logosize-lg" class="p-2 rounded-xl border border-white/15 bg-white/5 text-center font-semibold cursor-pointer">Besar</button>
-                        <button onclick="setLogoSize('xl')" id="logosize-xl" class="p-2 rounded-xl border border-white/15 bg-white/5 text-center font-semibold cursor-pointer">XL</button>
+                        <button type="button" onclick="setLogoSize('sm')" id="logosize-sm" class="p-2 rounded-xl border border-white/15 bg-white/5 text-center font-semibold cursor-pointer">Kecil</button>
+                        <button type="button" onclick="setLogoSize('md')" id="logosize-md" class="p-2 rounded-xl border border-white/15 bg-white/5 text-center font-semibold cursor-pointer">Sedang</button>
+                        <button type="button" onclick="setLogoSize('lg')" id="logosize-lg" class="p-2 rounded-xl border border-white/15 bg-white/5 text-center font-semibold cursor-pointer">Besar</button>
+                        <button type="button" onclick="setLogoSize('xl')" id="logosize-xl" class="p-2 rounded-xl border border-white/15 bg-white/5 text-center font-semibold cursor-pointer">XL</button>
                     </div>
                 </div>
 
+                <!-- Jenis Layout Kolom Bookmark -->
                 <div>
                     <label class="block text-slate-400 uppercase font-semibold tracking-wider text-[10px] mb-2">Layout Kolom Bookmark</label>
                     <div class="grid grid-cols-3 gap-2">
-                        <button onclick="setUiLayout('grid')" id="layout-grid" class="p-2 rounded-xl border border-white/15 bg-white/5 text-center font-semibold cursor-pointer">
+                        <button type="button" onclick="setUiLayout('grid')" id="layout-grid" class="p-2 rounded-xl border border-white/15 bg-white/5 text-center font-semibold cursor-pointer">
                             Grid (4 Kolom)
                         </button>
-                        <button onclick="setUiLayout('compact')" id="layout-compact" class="p-2 rounded-xl border border-white/15 bg-white/5 text-center font-semibold cursor-pointer">
+                        <button type="button" onclick="setUiLayout('compact')" id="layout-compact" class="p-2 rounded-xl border border-white/15 bg-white/5 text-center font-semibold cursor-pointer">
                             Padat (5 Kolom)
                         </button>
-                        <button onclick="setUiLayout('list')" id="layout-list" class="p-2 rounded-xl border border-white/15 bg-white/5 text-center font-semibold cursor-pointer">
+                        <button type="button" onclick="setUiLayout('list')" id="layout-list" class="p-2 rounded-xl border border-white/15 bg-white/5 text-center font-semibold cursor-pointer">
                             List (2 Kolom)
                         </button>
                     </div>
                 </div>
 
+                <!-- Pengaturan Font & Ukuran Teks -->
                 <div class="grid grid-cols-2 gap-2.5">
                     <div>
                         <label class="block text-slate-400 uppercase font-semibold tracking-wider text-[10px] mb-1.5">Jenis Huruf (Font)</label>
@@ -658,11 +502,15 @@
                     </div>
                 </div>
 
+                <!-- Color Accent Palette -->
                 <div>
                     <label class="block text-slate-400 uppercase font-semibold tracking-wider text-[10px] mb-2">Warna Aksen</label>
-                    <div class="grid grid-cols-6 gap-2" id="palette-swatches"></div>
+                    <div class="grid grid-cols-6 gap-2" id="palette-swatches">
+                        <!-- Rendered via JS -->
+                    </div>
                 </div>
 
+                <!-- Title & Weather City -->
                 <div class="grid grid-cols-2 gap-3">
                     <div>
                         <label class="block text-slate-300 mb-1">Judul Dashboard</label>
@@ -674,6 +522,7 @@
                     </div>
                 </div>
 
+                <!-- Style Toggles -->
                 <div class="grid grid-cols-2 gap-2.5">
                     <label class="flex items-center justify-between bg-white/5 p-2.5 rounded-xl cursor-pointer">
                         <span>Sembunyikan Bookmark</span>
@@ -685,16 +534,17 @@
                     </label>
                 </div>
 
+                <!-- Background Wallpaper URL -->
                 <div>
                     <label class="block text-slate-300 mb-1">Background Wallpaper URL</label>
                     <div class="flex gap-2">
                         <input type="url" id="cfg-wallpaper" placeholder="https://images.unsplash.com/..." class="flex-1 bg-black/30 border border-white/15 rounded-xl px-3 py-2 text-white outline-none">
-                        <button onclick="applyWallpaperSetting()" class="px-3 py-2 rounded-xl bg-white/10 font-semibold cursor-pointer">Pasang</button>
+                        <button type="button" onclick="applyWallpaperSetting()" class="px-3 py-2 rounded-xl bg-white/10 font-semibold cursor-pointer">Pasang</button>
                     </div>
                 </div>
 
                 <div class="pt-2 flex justify-between items-center border-t border-white/10">
-                    <button onclick="resetDemoData()" class="text-rose-400 hover:underline cursor-pointer">Reset Default</button>
+                    <button type="button" onclick="resetDemoData()" class="text-rose-400 hover:underline cursor-pointer">Reset Default</button>
                     <label class="flex items-center gap-2 cursor-pointer text-slate-300">
                         <input type="checkbox" id="cfg-hairline" onchange="updateSettingField('hairline', this.checked)" class="accent-sky-400">
                         <span>Border Tipis (Hairline)</span>
@@ -702,16 +552,20 @@
                 </div>
             </div>
 
+            <!-- TAB 2: RSS CUSTOM & EXPORT HTML -->
             <div id="spanel-rss" class="hidden space-y-4">
                 <div class="space-y-3">
-                    <label class="block text-slate-400 uppercase font-semibold tracking-wider text-[10px]">Konfigurasi RSS Feed Custom</label>
+                    <label class="block text-slate-400 uppercase font-semibold tracking-wider text-[10px]">Konfigurasi RSS Feed Bahasa Indonesia & Global</label>
                     <div>
                         <label class="block text-slate-300 mb-1">Preset Sumber RSS</label>
                         <select id="cfg-rss-preset" onchange="applyRssPreset(this.value)" class="w-full bg-black/30 border border-white/15 rounded-xl px-3 py-2 text-white outline-none">
-                            <option value="https://hnrss.org/frontpage">Hacker News (Tech)</option>
-                            <option value="https://www.theverge.com/rss/index.xml">The Verge</option>
-                            <option value="https://techcrunch.com/feed/">TechCrunch</option>
-                            <option value="https://www.antaranews.com/rss/tekno.xml">Antara Tekno (Indonesia)</option>
+                            <option value="https://www.antaranews.com/rss/tekno.xml">🇮🇩 Antara News — Tekno</option>
+                            <option value="https://www.antaranews.com/rss/top-news.xml">🇮🇩 Antara News — Berita Utama</option>
+                            <option value="https://rss.tempo.co/tekno">🇮🇩 Tempo.co — Tekno</option>
+                            <option value="https://www.cnnindonesia.com/teknologi/rss">🇮🇩 CNN Indonesia — Teknologi</option>
+                            <option value="https://www.republika.co.id/rss">🇮🇩 Republika — Berita Terkini</option>
+                            <option value="https://hnrss.org/frontpage">🌐 Hacker News (English)</option>
+                            <option value="https://www.theverge.com/rss/index.xml">🌐 The Verge (English)</option>
                         </select>
                     </div>
                     <div>
@@ -722,13 +576,13 @@
                         <label class="block text-slate-300 mb-1">Nama Label RSS</label>
                         <input type="text" id="cfg-rss-label" placeholder="Berita Pilihan" class="w-full bg-black/30 border border-white/15 rounded-xl px-3 py-2 text-white outline-none">
                     </div>
-                    <button onclick="saveCustomRss()" class="w-full py-2.5 rounded-xl accent-bg text-slate-950 font-bold cursor-pointer">
+                    <button type="button" onclick="saveCustomRss()" class="w-full py-2.5 rounded-xl accent-bg text-slate-950 font-bold cursor-pointer">
                         Simpan & Muat Feed RSS
                     </button>
                 </div>
 
                 <div class="pt-3 border-t border-white/10">
-                    <button onclick="exportMobileHtml()" class="w-full py-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-white font-semibold cursor-pointer flex items-center justify-center gap-2">
+                    <button type="button" onclick="exportMobileHtml()" class="w-full py-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-white font-semibold cursor-pointer flex items-center justify-center gap-2">
                         <i data-lucide="download" class="w-4 h-4 accent-text"></i>
                         <span>Unduh Homepage HTML Mandiri</span>
                     </button>
@@ -739,31 +593,29 @@
     </aside>
 
     <script>
-        lucide.createIcons();
-
         // ==========================================
-        // 1. SEARCH ENGINES & DEFAULT STATE
+        // 1. CONSTANTS & DEFAULT STATE
         // ==========================================
         const SEARCH_ENGINES = {
             ddg: {
                 name: 'DuckDuckGo',
                 url: 'https://duckduckgo.com/?q=',
-                svg: `<svg viewBox="0 0 24 24" class="w-4 h-4"><circle cx="12" cy="12" r="11" fill="#DE5833"/><path d="M12.5 5.5c-2.2 0-3.8 1.5-3.8 3.6 0 1.4.7 2.4 1.6 3.1-.8.7-1.4 1.8-1.4 3.2 0 1.8 1.3 3.1 3.4 3.1 2.2 0 3.7-1.3 3.7-3.2 0-1.3-.6-2.3-1.4-3 .8-.7 1.4-1.7 1.4-3.1 0-2.1-1.5-3.7-3.5-3.7z" fill="#FFF"/><circle cx="11.2" cy="8.8" r="0.8" fill="#1E293B"/><path d="M13 10.2c1.2 0 2.5.3 2.5.9s-1.3.9-2.5.9-1.8-.4-1.8-.9.6-.9 1.8-.9z" fill="#FACC15"/></svg>`
+                svg: '<svg viewBox="0 0 24 24" class="w-4 h-4"><circle cx="12" cy="12" r="11" fill="#DE5833"/><path d="M12.5 5.5c-2.2 0-3.8 1.5-3.8 3.6 0 1.4.7 2.4 1.6 3.1-.8.7-1.4 1.8-1.4 3.2 0 1.8 1.3 3.1 3.4 3.1 2.2 0 3.7-1.3 3.7-3.2 0-1.3-.6-2.3-1.4-3 .8-.7 1.4-1.7 1.4-3.1 0-2.1-1.5-3.7-3.5-3.7z" fill="#FFF"/><circle cx="11.2" cy="8.8" r="0.8" fill="#1E293B"/><path d="M13 10.2c1.2 0 2.5.3 2.5.9s-1.3.9-2.5.9-1.8-.4-1.8-.9.6-.9 1.8-.9z" fill="#FACC15"/></svg>'
             },
             google: {
                 name: 'Google',
                 url: 'https://www.google.com/search?q=',
-                svg: `<svg viewBox="0 0 24 24" class="w-4 h-4"><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5c-.3 1.5-1.1 2.8-2.4 3.6v3h3.9c2.3-2.1 3.5-5.2 3.5-8.8z"/><path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-2.9l-3.9-3c-1.1.7-2.5 1.2-4.1 1.2-3.2 0-5.9-2.1-6.8-5H1.2v3.1C3.2 21.3 7.3 24 12 24z"/><path fill="#FBBC05" d="M5.2 14.3c-.2-.7-.4-1.5-.4-2.3s.2-1.6.4-2.3V6.6H1.2C.4 8.2 0 10.1 0 12s.4 3.8 1.2 5.4l4-3.1z"/><path fill="#EA4335" d="M12 4.8c1.8 0 3.3.6 4.6 1.8l3.4-3.4C18 1.2 15.2 0 12 0 7.3 0 3.2 2.7 1.2 6.6l4 3.1c.9-2.9 3.6-4.9 6.8-4.9z"/></svg>`
+                svg: '<svg viewBox="0 0 24 24" class="w-4 h-4"><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5c-.3 1.5-1.1 2.8-2.4 3.6v3h3.9c2.3-2.1 3.5-5.2 3.5-8.8z"/><path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-2.9l-3.9-3c-1.1.7-2.5 1.2-4.1 1.2-3.2 0-5.9-2.1-6.8-5H1.2v3.1C3.2 21.3 7.3 24 12 24z"/><path fill="#FBBC05" d="M5.2 14.3c-.2-.7-.4-1.5-.4-2.3s.2-1.6.4-2.3V6.6H1.2C.4 8.2 0 10.1 0 12s.4 3.8 1.2 5.4l4-3.1z"/><path fill="#EA4335" d="M12 4.8c1.8 0 3.3.6 4.6 1.8l3.4-3.4C18 1.2 15.2 0 12 0 7.3 0 3.2 2.7 1.2 6.6l4 3.1c.9-2.9 3.6-4.9 6.8-4.9z"/></svg>'
             },
             brave: {
                 name: 'Brave Search',
                 url: 'https://search.brave.com/search?q=',
-                svg: `<svg viewBox="0 0 24 24" class="w-4 h-4"><path fill="#FB542B" d="M12 2L4 5.5v6.2c0 5.1 3.4 9.7 8 10.8 4.6-1.1 8-5.7 8-10.8V5.5L12 2z"/><path fill="#FFF" d="M12 6.5l3.5 2.5-1.2 4.5L12 16l-2.3-2.5L8.5 9 12 6.5z"/></svg>`
+                svg: '<svg viewBox="0 0 24 24" class="w-4 h-4"><path fill="#FB542B" d="M12 2L4 5.5v6.2c0 5.1 3.4 9.7 8 10.8 4.6-1.1 8-5.7 8-10.8V5.5L12 2z"/><path fill="#FFF" d="M12 6.5l3.5 2.5-1.2 4.5L12 16l-2.3-2.5L8.5 9 12 6.5z"/></svg>'
             },
             perplexity: {
                 name: 'Perplexity AI',
                 url: 'https://www.perplexity.ai/search?q=',
-                svg: `<svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="#22D3EE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M4.93 4.93l14.14 14.14M2 12h20M4.93 19.07L19.07 4.93"/></svg>`
+                svg: '<svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="#22D3EE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M4.93 4.93l14.14 14.14M2 12h20M4.93 19.07L19.07 4.93"/></svg>'
             }
         };
 
@@ -777,10 +629,31 @@
         const COLOR_PALETTES = [
             { name: 'Sky', hex: '#38bdf8' },
             { name: 'Cyber', hex: '#00f5d4' },
-            { name: 'Neon Pink', hex: '#f72585' },
-            { name: 'Emerald', hex: '#34d399' },
+            { name: 'Pink', hex: '#f72585' },
+            { name: 'Mint', hex: '#34d399' },
             { name: 'Amber', hex: '#fbbf24' },
             { name: 'Violet', hex: '#a78bfa' }
+        ];
+
+        const FALLBACK_RSS_NEWS = [
+            {
+                title: 'Perkembangan Kecerdasan Buatan Lokal & Otomasi Alur Kerja Modern di Indonesia',
+                source: 'Antara News — Tekno',
+                date: 'Hari ini',
+                link: 'https://www.antaranews.com/tekno'
+            },
+            {
+                title: 'Tips Mengamankan Privasi Peramban Mobile dari Pelacak Iklan Lintas Situs',
+                source: 'Teknologi & Keamanan',
+                date: '2 jam lalu',
+                link: 'https://search.brave.com'
+            },
+            {
+                title: 'Desain Antarmuka Material You & Glassmorphism Kembali Populer di Aplikasi Web',
+                source: 'UI/UX Digest',
+                date: '5 jam lalu',
+                link: 'https://github.com'
+            }
         ];
 
         const DEFAULT_STATE = {
@@ -800,86 +673,99 @@
             searchEngine: 'ddg',
             activeBookmarkCategory: 'Semua',
             rss: {
-                url: 'https://hnrss.org/frontpage',
-                label: 'Hacker News (Tech)'
+                url: 'https://www.antaranews.com/rss/tekno.xml',
+                label: 'Antara News — Tekno'
             },
             bookmarks: [
-                { id: 'bm-1', name: 'GitHub', href: 'https://github.com', category: 'Kerja' },
-                { id: 'bm-2', name: 'ChatGPT', href: 'https://chatgpt.com', category: 'AI & Tools' },
-                { id: 'bm-3', name: 'Gemini', href: 'https://gemini.google.com', category: 'AI & Tools' },
-                { id: 'bm-4', name: 'YouTube', href: 'https://youtube.com', category: 'Sosial & Media' },
-                { id: 'bm-5', name: 'Gmail', href: 'https://mail.google.com', category: 'Kerja' },
-                { id: 'bm-6', name: 'Reddit', href: 'https://reddit.com', category: 'Sosial & Media' },
-                { id: 'bm-7', name: 'Cloudflare', href: 'https://dash.cloudflare.com', category: 'Kerja' },
-                { id: 'bm-8', name: 'Perplexity', href: 'https://perplexity.ai', category: 'AI & Tools' }
+                { id: 'bm-1', name: 'GitHub', href: 'https://github.com', category: 'Kerja', icon: '' },
+                { id: 'bm-2', name: 'ChatGPT', href: 'https://chatgpt.com', category: 'AI & Tools', icon: '' },
+                { id: 'bm-3', name: 'Gemini', href: 'https://gemini.google.com', category: 'AI & Tools', icon: '' },
+                { id: 'bm-4', name: 'YouTube', href: 'https://youtube.com', category: 'Sosial & Media', icon: '' },
+                { id: 'bm-5', name: 'Gmail', href: 'https://mail.google.com', category: 'Kerja', icon: '' },
+                { id: 'bm-6', name: 'Reddit', href: 'https://reddit.com', category: 'Sosial & Media', icon: '' },
+                { id: 'bm-7', name: 'Cloudflare', href: 'https://dash.cloudflare.com', category: 'Kerja', icon: '' },
+                { id: 'bm-8', name: 'Perplexity', href: 'https://perplexity.ai', category: 'AI & Tools', icon: '' }
             ]
         };
 
-        let state = JSON.parse(localStorage.getItem('gethomepage_mobile_v3')) || JSON.parse(JSON.stringify(DEFAULT_STATE));
+        let state = loadInitialState();
         let searchFilterQuery = '';
-        let editMode = false;
+
+        function loadInitialState() {
+            try {
+                const raw = localStorage.getItem('gethomepage_mobile_v4');
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (parsed && Array.isArray(parsed.bookmarks)) {
+                        return Object.assign({}, DEFAULT_STATE, parsed);
+                    }
+                }
+            } catch (e) {}
+            return JSON.parse(JSON.stringify(DEFAULT_STATE));
+        }
 
         function saveConfig() {
-            localStorage.setItem('gethomepage_mobile_v3', JSON.stringify(state));
-        }
-
-        // ==========================================
-        // 2. DIRECT SITE ICON RESOLVER (MULTI-FALLBACK)
-        // ==========================================
-        function getSiteIconCandidates(href) {
             try {
-                const u = new URL(href);
-                const origin = u.origin;
-                const host = u.hostname;
-                return [
-                    `${origin}/apple-touch-icon.png`,
-                    `${origin}/favicon.ico`,
-                    `https://icons.duckduckgo.com/ip3/${host}.ico`,
-                    `https://icon.horse/icon/${host}`
-                ];
-            } catch {
-                return [];
-            }
+                localStorage.setItem('gethomepage_mobile_v4', JSON.stringify(state));
+            } catch (e) {}
         }
 
-        function handleIconFallback(imgEl, encodedList) {
-            const list = JSON.parse(decodeURIComponent(encodedList));
-            const nextIdx = parseInt(imgEl.dataset.idx || '0', 10) + 1;
-            if (nextIdx < list.length) {
-                imgEl.dataset.idx = String(nextIdx);
-                imgEl.src = list[nextIdx];
-            } else {
-                imgEl.style.display = 'none';
-                const fallbackLetter = imgEl.nextElementSibling;
-                if (fallbackLetter) fallbackLetter.classList.remove('hidden');
-            }
+        function escapeHtml(str) {
+            return String(str || '').replace(/[&<>"']/g, function(ch) {
+                return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[ch];
+            });
         }
 
         // ==========================================
-        // 3. SEARCH ENGINE LOGO SWITCHER
+        // 2. SEARCH BAR & ENGINE LOGO SWITCHER
         // ==========================================
         function renderSearchEngineLogos() {
-            const engKey = state.searchEngine && SEARCH_ENGINES[state.searchEngine] ? state.searchEngine : 'ddg';
-            document.getElementById('current-engine-logo').innerHTML = SEARCH_ENGINES[engKey].svg;
-            Object.keys(SEARCH_ENGINES).forEach(k => {
-                const el = document.getElementById(`opt-logo-${k}`);
-                if (el) el.innerHTML = SEARCH_ENGINES[k].svg;
+            const engKey = (state.searchEngine && SEARCH_ENGINES[state.searchEngine]) ? state.searchEngine : 'ddg';
+            const currentBox = document.getElementById('current-engine-logo');
+            if (currentBox) currentBox.innerHTML = SEARCH_ENGINES[engKey].svg;
+
+            Object.keys(SEARCH_ENGINES).forEach(function(k) {
+                const optEl = document.getElementById('opt-logo-' + k);
+                if (optEl) optEl.innerHTML = SEARCH_ENGINES[k].svg;
             });
         }
 
         function toggleEngineMenu() {
-            document.getElementById('engine-dropdown').classList.toggle('hidden');
+            const menu = document.getElementById('engine-dropdown');
+            if (menu) menu.classList.toggle('hidden');
         }
 
         function selectSearchEngine(key) {
             state.searchEngine = key;
             saveConfig();
             renderSearchEngineLogos();
-            document.getElementById('engine-dropdown').classList.add('hidden');
-            showToast(`Mesin pencari: ${SEARCH_ENGINES[key].name}`);
+            const menu = document.getElementById('engine-dropdown');
+            if (menu) menu.classList.add('hidden');
+            showToast('Mesin pencari: ' + SEARCH_ENGINES[key].name);
         }
 
-        document.addEventListener('click', (e) => {
+        function filterDashboardItems(val) {
+            searchFilterQuery = val || '';
+            renderBookmarks();
+        }
+
+        function handleSearchBar(e) {
+            e.preventDefault();
+            const input = document.getElementById('main-search-input');
+            const q = input ? input.value.trim() : '';
+            if (!q) return;
+
+            if (/^(https?:\/\/)?([a-zA-Z0-9-]+\.)+[a-zA-Z]{2,}(\/.*)?$/.test(q) && q.indexOf(' ') === -1) {
+                const targetUrl = /^https?:\/\//i.test(q) ? q : 'https://' + q;
+                window.open(targetUrl, '_blank');
+                return;
+            }
+
+            const eng = SEARCH_ENGINES[state.searchEngine] || SEARCH_ENGINES.ddg;
+            window.open(eng.url + encodeURIComponent(q), '_blank');
+        }
+
+        document.addEventListener('click', function(e) {
             const btn = document.getElementById('search-engine-btn');
             const menu = document.getElementById('engine-dropdown');
             if (btn && menu && !btn.contains(e.target) && !menu.contains(e.target)) {
@@ -888,34 +774,44 @@
         });
 
         // ==========================================
-        // 4. CLOCK & WEATHER WIDGET
+        // 3. CLOCK & REAL-TIME WEATHER
         // ==========================================
         function updateDateTime() {
             const now = new Date();
-            document.getElementById('live-time-text').textContent = now.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
-            document.getElementById('live-date-text').textContent = now.toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'short', year: 'numeric' });
+            const timeEl = document.getElementById('live-time-text');
+            const dateEl = document.getElementById('live-date-text');
+            if (timeEl) {
+                timeEl.textContent = now.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
+            }
+            if (dateEl) {
+                dateEl.textContent = now.toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'short', year: 'numeric' });
+            }
         }
         setInterval(updateDateTime, 1000);
         updateDateTime();
 
         async function loadOpenMeteoWeather() {
-            document.getElementById('weather-city').textContent = state.city || 'Cuaca';
+            const cityEl = document.getElementById('weather-city');
+            const tempEl = document.getElementById('weather-temp');
+            const descEl = document.getElementById('weather-desc');
+            if (cityEl) cityEl.textContent = state.city || 'Cuaca';
+
             try {
                 const res = await fetch('https://api.open-meteo.com/v1/forecast?latitude=-6.2088&longitude=106.8456&current_weather=true');
                 const data = await res.json();
                 if (data && data.current_weather) {
                     const temp = Math.round(data.current_weather.temperature);
                     const code = data.current_weather.weathercode;
-                    document.getElementById('weather-temp').textContent = `${temp}°C`;
-                    document.getElementById('weather-desc').textContent = code <= 3 ? 'Cerah Berawan' : (code >= 51 ? 'Hujan Ringan' : 'Berawan');
+                    if (tempEl) tempEl.textContent = temp + '°C';
+                    if (descEl) descEl.textContent = code <= 3 ? 'Cerah Berawan' : (code >= 51 ? 'Hujan Ringan' : 'Berawan');
                 }
-            } catch {
-                document.getElementById('weather-temp').textContent = '29°C';
+            } catch (e) {
+                if (tempEl) tempEl.textContent = '29°C';
             }
         }
 
         // ==========================================
-        // 5. VISUAL THEME, LOGO SIZE, LAYOUT UI & FONT ENGINE
+        // 4. VISUAL THEME, LOGO SIZE, LAYOUT & FONT
         // ==========================================
         function applyVisualTheme() {
             const root = document.documentElement;
@@ -941,46 +837,55 @@
             root.style.setProperty('--bm-logo-box', lSize.box);
             root.style.setProperty('--bm-logo-img', lSize.img);
 
-            document.getElementById('liquid-orbs').classList.toggle('hidden', state.themeStyle !== 'liquid');
-            document.getElementById('theme-mode-icon').setAttribute('data-lucide', state.darkMode ? 'sun' : 'moon');
+            const orbs = document.getElementById('liquid-orbs');
+            if (orbs) orbs.classList.toggle('hidden', state.themeStyle !== 'liquid');
+
+            const modeIcon = document.getElementById('theme-mode-icon');
+            if (modeIcon) modeIcon.setAttribute('data-lucide', state.darkMode ? 'sun' : 'moon');
 
             const wp = document.getElementById('wallpaper-bg');
-            if (state.wallpaper) {
-                wp.style.backgroundImage = `url('${state.wallpaper}')`;
-                wp.style.opacity = '0.35';
-            } else {
-                wp.style.backgroundImage = 'none';
+            if (wp) {
+                if (state.wallpaper) {
+                    wp.style.backgroundImage = "url('" + state.wallpaper + "')";
+                    wp.style.opacity = '0.35';
+                } else {
+                    wp.style.backgroundImage = 'none';
+                }
             }
 
-            document.getElementById('dashboard-title').textContent = state.title;
+            const titleEl = document.getElementById('dashboard-title');
+            if (titleEl) titleEl.textContent = state.title;
 
+            // Sync settings fields
             document.getElementById('cfg-title').value = state.title;
             document.getElementById('cfg-city').value = state.city;
             document.getElementById('cfg-font').value = state.fontFamily || "'Inter', sans-serif";
             document.getElementById('cfg-font-size').value = state.fontSize || '12px';
-            document.getElementById('cfg-hairline').checked = state.hairline;
-            document.getElementById('cfg-icons-only').checked = state.iconsOnly;
+            document.getElementById('cfg-hairline').checked = !!state.hairline;
+            document.getElementById('cfg-icons-only').checked = !!state.iconsOnly;
             document.getElementById('cfg-hide-bm').checked = !!state.hideBookmarks;
             document.getElementById('cfg-wallpaper').value = state.wallpaper || '';
-            document.getElementById('cfg-rss-url').value = state.rss?.url || '';
-            document.getElementById('cfg-rss-label').value = state.rss?.label || '';
+            document.getElementById('cfg-rss-url').value = (state.rss && state.rss.url) || '';
+            document.getElementById('cfg-rss-label').value = (state.rss && state.rss.label) || '';
 
-            ['standard', 'material', 'cyberpunk', 'liquid'].forEach(st => {
-                const btn = document.getElementById(`vstyle-${st}`);
+            ['standard', 'material', 'cyberpunk', 'liquid'].forEach(function(st) {
+                const btn = document.getElementById('vstyle-' + st);
                 if (btn) {
                     btn.classList.toggle('ring-2', state.themeStyle === st);
                     btn.classList.toggle('ring-sky-400', state.themeStyle === st);
                 }
             });
-            ['sm', 'md', 'lg', 'xl'].forEach(sz => {
-                const btn = document.getElementById(`logosize-${sz}`);
+
+            ['sm', 'md', 'lg', 'xl'].forEach(function(sz) {
+                const btn = document.getElementById('logosize-' + sz);
                 if (btn) {
                     btn.classList.toggle('ring-2', (state.logoSize || 'lg') === sz);
                     btn.classList.toggle('ring-sky-400', (state.logoSize || 'lg') === sz);
                 }
             });
-            ['grid', 'compact', 'list'].forEach(ly => {
-                const btn = document.getElementById(`layout-${ly}`);
+
+            ['grid', 'compact', 'list'].forEach(function(ly) {
+                const btn = document.getElementById('layout-' + ly);
                 if (btn) {
                     btn.classList.toggle('ring-2', state.uiLayout === ly);
                     btn.classList.toggle('ring-sky-400', state.uiLayout === ly);
@@ -989,14 +894,14 @@
 
             renderSearchEngineLogos();
             renderPaletteSwatches();
-            lucide.createIcons();
+            if (window.lucide) lucide.createIcons();
         }
 
         function setLogoSize(size) {
             state.logoSize = size;
             saveConfig();
             applyVisualTheme();
-            showToast(`Ukuran logo diubah ke ${size.toUpperCase()}`);
+            showToast('Ukuran logo diubah ke ' + size.toUpperCase());
         }
 
         function setVisualThemeStyle(style) {
@@ -1006,76 +911,64 @@
             if (style === 'material') state.accent = '#a8dab5';
             saveConfig();
             applyVisualTheme();
-            renderDashboard();
-            showToast(`Tema ${style === 'material' ? 'MATERIAL YOU' : style.toUpperCase()} diaktifkan!`);
+            renderBookmarks();
+            showToast('Tema ' + (style === 'material' ? 'MATERIAL YOU' : style.toUpperCase()) + ' diaktifkan!');
         }
 
         function setUiLayout(layout) {
             state.uiLayout = layout;
             saveConfig();
             applyVisualTheme();
-            renderDashboard();
-            showToast(`Layout diubah ke ${layout.toUpperCase()}`);
+            renderBookmarks();
+            showToast('Layout diubah ke ' + layout.toUpperCase());
         }
 
         function renderPaletteSwatches() {
             const container = document.getElementById('palette-swatches');
-            container.innerHTML = COLOR_PALETTES.map(p => {
+            if (!container) return;
+            container.innerHTML = COLOR_PALETTES.map(function(p) {
                 const active = state.accent.toLowerCase() === p.hex.toLowerCase();
-                return `
-                    <button onclick="selectAccentColor('${p.hex}')" class="p-2 rounded-xl border ${active ? 'border-white scale-105' : 'border-white/10'} bg-white/5 flex flex-col items-center gap-1 cursor-pointer">
-                        <span class="w-5 h-5 rounded-full" style="background:${p.hex}"></span>
-                        <span class="text-[10px] truncate w-full text-center">${p.name}</span>
-                    </button>
-                `;
+                return '<button type="button" onclick="selectAccentColor(\'' + p.hex + '\')" class="p-2 rounded-xl border ' + (active ? 'border-white scale-105' : 'border-white/10') + ' bg-white/5 flex flex-col items-center gap-1 cursor-pointer">' +
+                    '<span class="w-5 h-5 rounded-full" style="background:' + p.hex + '"></span>' +
+                    '<span class="text-[10px] truncate w-full text-center">' + p.name + '</span>' +
+                '</button>';
             }).join('');
         }
 
         // ==========================================
-        // 6. RENDER BOOKMARKS + EDIT MODE
+        // 5. BOOKMARKS RENDERER, CATEGORY & CRUD
         // ==========================================
+        function setBookmarkCategory(cat) {
+            state.activeBookmarkCategory = cat;
+            saveConfig();
+            renderBookmarks();
+        }
+
         function toggleBookmarksVisibility() {
             state.hideBookmarks = !state.hideBookmarks;
             saveConfig();
             applyVisualTheme();
-            renderDashboard();
+            renderBookmarks();
         }
 
-        function toggleBookmarkEditMode() {
-            editMode = !editMode;
-            const btn = document.getElementById('btn-edit-mode');
-            const label = document.getElementById('label-edit-mode');
-            if (editMode) {
-                btn.classList.add('ring-2', 'ring-sky-400', 'bg-sky-500/20');
-                label.textContent = 'Selesai';
+        function handleFaviconFallback(imgEl, initialLetter) {
+            const step = parseInt(imgEl.dataset.step || '0', 10);
+            if (step === 0 && imgEl.dataset.ddg) {
+                imgEl.dataset.step = '1';
+                imgEl.src = imgEl.dataset.ddg;
+            } else if (step === 1 && imgEl.dataset.google) {
+                imgEl.dataset.step = '2';
+                imgEl.src = imgEl.dataset.google;
             } else {
-                btn.classList.remove('ring-2', 'ring-sky-400', 'bg-sky-500/20');
-                label.textContent = 'Edit';
+                const span = document.createElement('span');
+                span.className = 'font-bold accent-text';
+                span.style.fontSize = 'calc(var(--bm-logo-img) * 0.75)';
+                span.textContent = initialLetter;
+                imgEl.replaceWith(span);
             }
-            renderDashboard();
         }
 
-        function buildBookmarkIconHtml(bm) {
-            const initial = (bm.name || '?').trim().charAt(0).toUpperCase();
-            const fallbackSpan = `<span class="hidden font-bold accent-text uppercase" style="font-size: calc(var(--bm-logo-img) * 0.72); line-height: 1;">${initial}</span>`;
-
-            if (bm.icon && /^https?:\/\//i.test(bm.icon)) {
-                return `<img src="${bm.icon}" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" class="bm-icon-img rounded-md object-contain">${fallbackSpan}`;
-            }
-            if (bm.icon) {
-                return `<span style="font-size: var(--bm-logo-img); line-height: 1;">${bm.icon}</span>`;
-            }
-
-            const candidates = getSiteIconCandidates(bm.href);
-            if (candidates.length === 0) {
-                return `<span class="font-bold accent-text uppercase" style="font-size: calc(var(--bm-logo-img) * 0.72); line-height: 1;">${initial}</span>`;
-            }
-
-            const encoded = encodeURIComponent(JSON.stringify(candidates));
-            return `<img src="${candidates[0]}" data-idx="0" onerror="handleIconFallback(this, '${encoded}')" class="bm-icon-img rounded-md object-contain">${fallbackSpan}`;
-        }
-
-        function renderDashboard() {
+        function renderBookmarks() {
             const cardBorderStyle = state.hairline ? 'hp-card-hairline' : 'hp-card-shadow';
             const q = searchFilterQuery.toLowerCase();
 
@@ -1084,38 +977,45 @@
             const labelToggle = document.getElementById('label-toggle-bm');
             const countBadge = document.getElementById('bm-count-badge');
 
-            countBadge.textContent = state.bookmarks.length;
+            if (countBadge) countBadge.textContent = state.bookmarks.length;
 
             if (state.hideBookmarks) {
-                bodyEl.classList.add('hidden');
-                iconToggle.setAttribute('data-lucide', 'eye');
-                labelToggle.textContent = 'Tampilkan';
-                lucide.createIcons();
+                if (bodyEl) bodyEl.classList.add('hidden');
+                if (iconToggle) iconToggle.setAttribute('data-lucide', 'eye');
+                if (labelToggle) labelToggle.textContent = 'Tampilkan';
+                if (window.lucide) lucide.createIcons();
                 return;
             } else {
-                bodyEl.classList.remove('hidden');
-                iconToggle.setAttribute('data-lucide', 'eye-off');
-                labelToggle.textContent = 'Sembunyikan';
+                if (bodyEl) bodyEl.classList.remove('hidden');
+                if (iconToggle) iconToggle.setAttribute('data-lucide', 'eye-off');
+                if (labelToggle) labelToggle.textContent = 'Sembunyikan';
             }
 
-            const bmCategories = ['Semua', ...new Set(state.bookmarks.map(b => b.category || 'Umum'))];
-            if (!bmCategories.includes(state.activeBookmarkCategory)) {
+            // Category filter tabs
+            const bmCategories = ['Semua'].concat(Array.from(new Set(state.bookmarks.map(function(b) { return b.category || 'Umum'; }))));
+            if (bmCategories.indexOf(state.activeBookmarkCategory) === -1) {
                 state.activeBookmarkCategory = 'Semua';
             }
 
-            document.getElementById('bookmark-category-tabs').innerHTML = bmCategories.map(cat => {
-                const active = cat === state.activeBookmarkCategory;
-                const cls = active ? 'accent-bg text-slate-950 font-bold shadow-sm' : 'hp-card opacity-75 hover:opacity-100';
-                return `<button onclick="setBookmarkCategory('${cat}')" class="px-2.5 py-1 rounded-lg text-[11px] whitespace-nowrap transition-all cursor-pointer ${cls}">${cat}</button>`;
-            }).join('');
+            const tabsContainer = document.getElementById('bookmark-category-tabs');
+            if (tabsContainer) {
+                tabsContainer.innerHTML = bmCategories.map(function(cat) {
+                    const active = cat === state.activeBookmarkCategory;
+                    const cls = active ? 'accent-bg text-slate-950 font-bold shadow-sm' : 'hp-card opacity-75 hover:opacity-100';
+                    const safeCat = escapeHtml(cat);
+                    return '<button type="button" data-cat="' + safeCat + '" onclick="setBookmarkCategory(this.dataset.cat)" class="px-2.5 py-1 rounded-lg text-[11px] whitespace-nowrap transition-all cursor-pointer ' + cls + '">' + safeCat + '</button>';
+                }).join('');
+            }
 
-            const filteredBm = state.bookmarks.filter(b => {
+            const filteredBm = state.bookmarks.filter(function(b) {
                 const matchCat = state.activeBookmarkCategory === 'Semua' || (b.category || 'Umum') === state.activeBookmarkCategory;
-                const matchQ = !q || b.name.toLowerCase().includes(q) || (b.category && b.category.toLowerCase().includes(q));
+                const matchQ = !q || b.name.toLowerCase().indexOf(q) !== -1 || (b.category && b.category.toLowerCase().indexOf(q) !== -1);
                 return matchCat && matchQ;
             });
 
             const bmGrid = document.getElementById('bookmarks-grid');
+            if (!bmGrid) return;
+
             if (state.uiLayout === 'list') {
                 bmGrid.className = 'grid grid-cols-2 gap-2.5';
             } else if (state.uiLayout === 'compact') {
@@ -1127,136 +1027,213 @@
             }
 
             if (filteredBm.length === 0) {
-                bmGrid.innerHTML = `<div class="col-span-full hp-card rounded-xl p-4 text-center text-xs opacity-65">Tidak ada bookmark yang cocok.</div>`;
+                bmGrid.innerHTML = '<div class="col-span-full hp-card rounded-xl p-4 text-center text-xs opacity-65">Tidak ada bookmark. Tekan <strong>+ Tambah</strong> untuk membuat baru.</div>';
             } else {
-                bmGrid.innerHTML = filteredBm.map(bm => {
-                    const isList = state.uiLayout === 'list';
-                    const iconMarkup = buildBookmarkIconHtml(bm);
-                    const actionVis = editMode ? 'opacity-100' : 'opacity-0 group-hover:opacity-100 focus-within:opacity-100';
+                bmGrid.innerHTML = filteredBm.map(function(bm) {
+                    let domain = '';
+                    let origin = '';
+                    try {
+                        const u = new URL(bm.href);
+                        domain = u.hostname;
+                        origin = u.origin;
+                    } catch (e) {}
 
-                    if (isList) {
-                        return `
-                            <div class="hp-card ${cardBorderStyle} rounded-xl p-2.5 flex items-center justify-between gap-2 relative group ${editMode ? 'ring-1 ring-sky-400/50' : ''}">
-                                <a href="${bm.href}" ${editMode ? `onclick="event.preventDefault(); openEditItemModal('${bm.id}')"` : 'target="_blank" rel="noopener"'} class="flex items-center gap-2.5 min-w-0 flex-1">
-                                    <div class="bm-icon-box rounded-xl bg-white/10 flex items-center justify-center shrink-0">
-                                        ${iconMarkup}
-                                    </div>
-                                    <div class="min-w-0">
-                                        <span class="bm-label-text font-semibold truncate block">${bm.name}</span>
-                                        <span class="text-[10px] opacity-55 truncate block">${bm.category || 'Umum'}</span>
-                                    </div>
-                                </a>
-                                <div class="${actionVis} flex items-center gap-1 shrink-0 transition-opacity">
-                                    <button onclick="openEditItemModal('${bm.id}')" class="w-6 h-6 rounded-lg bg-sky-500 text-slate-950 flex items-center justify-center cursor-pointer" title="Edit">
-                                        <i data-lucide="pencil" class="w-3 h-3"></i>
-                                    </button>
-                                    <button onclick="deleteBookmark('${bm.id}')" class="w-6 h-6 rounded-lg bg-rose-500 text-white flex items-center justify-center text-xs font-bold cursor-pointer" title="Hapus">×</button>
-                                </div>
-                            </div>
-                        `;
+                    const siteFavicon = origin ? origin + '/favicon.ico' : '';
+                    const ddgFavicon = domain ? 'https://icons.duckduckgo.com/ip3/' + domain + '.ico' : '';
+                    const googleFavicon = domain ? 'https://www.google.com/s2/favicons?domain=' + domain + '&sz=128' : '';
+                    const initialLetter = escapeHtml((bm.name || '?').charAt(0).toUpperCase());
+                    const safeName = escapeHtml(bm.name);
+                    const safeCategory = escapeHtml(bm.category || 'Umum');
+                    const safeHref = escapeHtml(bm.href);
+                    const safeId = escapeHtml(bm.id);
+                    const isList = state.uiLayout === 'list';
+
+                    let iconMarkup = '';
+                    if (bm.icon && /^https?:\/\//i.test(bm.icon)) {
+                        iconMarkup = '<img src="' + escapeHtml(bm.icon) + '" onerror="this.onerror=null;this.src=\'' + siteFavicon + '\'" class="bm-icon-img rounded-md object-contain">';
+                    } else if (bm.icon) {
+                        iconMarkup = '<span style="font-size: var(--bm-logo-img); line-height: 1;">' + escapeHtml(bm.icon) + '</span>';
+                    } else if (origin) {
+                        iconMarkup = '<img src="' + siteFavicon + '" data-step="0" data-ddg="' + ddgFavicon + '" data-google="' + googleFavicon + '" onerror="handleFaviconFallback(this, \'' + initialLetter + '\')" class="bm-icon-img rounded-md object-contain">';
+                    } else {
+                        iconMarkup = '<span class="font-bold accent-text" style="font-size: calc(var(--bm-logo-img) * 0.75);">' + initialLetter + '</span>';
                     }
 
-                    return `
-                        <div class="hp-card ${cardBorderStyle} rounded-xl p-2.5 flex flex-col items-center justify-center gap-1.5 text-center relative group ${editMode ? 'ring-1 ring-sky-400/50' : ''}">
-                            <a href="${bm.href}" ${editMode ? `onclick="event.preventDefault(); openEditItemModal('${bm.id}')"` : 'target="_blank" rel="noopener"'} class="flex flex-col items-center gap-1.5 w-full">
-                                <div class="bm-icon-box rounded-xl bg-white/10 flex items-center justify-center">
-                                    ${iconMarkup}
-                                </div>
-                                ${state.iconsOnly ? '' : `<span class="bm-label-text font-medium truncate w-full">${bm.name}</span>`}
-                            </a>
-                            <div class="${actionVis} transition-opacity">
-                                <button onclick="openEditItemModal('${bm.id}')" class="absolute -top-1.5 -left-1.5 w-5 h-5 rounded-full bg-sky-500 text-slate-950 flex items-center justify-center shadow cursor-pointer" title="Edit Bookmark">
-                                    <i data-lucide="pencil" class="w-2.5 h-2.5"></i>
-                                </button>
-                                <button onclick="deleteBookmark('${bm.id}')" class="absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-rose-500 text-white flex items-center justify-center text-[11px] font-bold shadow cursor-pointer" title="Hapus Bookmark">
-                                    ×
-                                </button>
-                            </div>
-                        </div>
-                    `;
+                    if (isList) {
+                        return '<div class="hp-card ' + cardBorderStyle + ' rounded-xl p-2.5 flex items-center justify-between gap-2 relative group">' +
+                            '<a href="' + safeHref + '" target="_blank" rel="noopener" class="flex items-center gap-2.5 min-w-0 flex-1">' +
+                                '<div class="bm-icon-box rounded-xl bg-white/10 flex items-center justify-center shrink-0">' + iconMarkup + '</div>' +
+                                '<div class="min-w-0">' +
+                                    '<span class="bm-label-text font-semibold truncate block">' + safeName + '</span>' +
+                                    '<span class="text-[10px] opacity-55 truncate block">' + safeCategory + '</span>' +
+                                '</div>' +
+                            '</a>' +
+                            '<div class="flex items-center gap-1 shrink-0">' +
+                                '<button type="button" onclick="openEditBookmarkModal(\'' + safeId + '\')" class="w-6 h-6 rounded-lg bg-white/10 hover:bg-white/20 text-white flex items-center justify-center cursor-pointer" title="Edit Bookmark">' +
+                                    '<i data-lucide="pencil" class="w-3 h-3"></i>' +
+                                '</button>' +
+                                '<button type="button" onclick="deleteBookmark(\'' + safeId + '\')" class="w-6 h-6 rounded-lg bg-rose-500/80 hover:bg-rose-500 text-white flex items-center justify-center text-xs cursor-pointer" title="Hapus">×</button>' +
+                            '</div>' +
+                        '</div>';
+                    }
+
+                    return '<div class="hp-card ' + cardBorderStyle + ' rounded-xl p-2.5 flex flex-col items-center justify-center gap-1.5 text-center relative group">' +
+                        '<a href="' + safeHref + '" target="_blank" rel="noopener" class="flex flex-col items-center gap-1.5 w-full">' +
+                            '<div class="bm-icon-box rounded-xl bg-white/10 flex items-center justify-center">' + iconMarkup + '</div>' +
+                            (state.iconsOnly ? '' : '<span class="bm-label-text font-medium truncate w-full">' + safeName + '</span>') +
+                        '</a>' +
+                        '<div class="opacity-90 sm:opacity-0 sm:group-hover:opacity-100 focus-within:opacity-100 absolute -top-1.5 -right-1.5 flex items-center gap-1 transition-opacity">' +
+                            '<button type="button" onclick="openEditBookmarkModal(\'' + safeId + '\')" class="w-5 h-5 rounded-full bg-slate-800 border border-white/20 text-white flex items-center justify-center cursor-pointer shadow" title="Edit Bookmark">' +
+                                '<i data-lucide="pencil" class="w-2.5 h-2.5"></i>' +
+                            '</button>' +
+                            '<button type="button" onclick="deleteBookmark(\'' + safeId + '\')" class="w-5 h-5 rounded-full bg-rose-500 text-white flex items-center justify-center text-[10px] cursor-pointer shadow" title="Hapus">×</button>' +
+                        '</div>' +
+                    '</div>';
                 }).join('');
             }
 
-            lucide.createIcons();
+            if (window.lucide) lucide.createIcons();
         }
 
-        function setBookmarkCategory(cat) {
-            state.activeBookmarkCategory = cat;
+        function pickQuickIcon(val) {
+            const el = document.getElementById('bm-field-icon');
+            if (el) el.value = val;
+        }
+
+        function openAddBookmarkModal() {
+            document.getElementById('bm-edit-id').value = '';
+            document.getElementById('bm-modal-title').textContent = 'Tambah Bookmark';
+            document.getElementById('bm-field-name').value = '';
+            document.getElementById('bm-field-href').value = '';
+            document.getElementById('bm-field-category').value = state.activeBookmarkCategory !== 'Semua' ? state.activeBookmarkCategory : 'Umum';
+            document.getElementById('bm-field-icon').value = '';
+            document.getElementById('bookmark-modal').classList.remove('hidden');
+            setTimeout(function() {
+                document.getElementById('bm-field-name').focus();
+            }, 50);
+        }
+
+        function openEditBookmarkModal(id) {
+            const bm = state.bookmarks.find(function(b) { return b.id === id; });
+            if (!bm) return;
+            document.getElementById('bm-edit-id').value = bm.id;
+            document.getElementById('bm-modal-title').textContent = 'Edit Bookmark';
+            document.getElementById('bm-field-name').value = bm.name || '';
+            document.getElementById('bm-field-href').value = bm.href || '';
+            document.getElementById('bm-field-category').value = bm.category || 'Umum';
+            document.getElementById('bm-field-icon').value = bm.icon || '';
+            document.getElementById('bookmark-modal').classList.remove('hidden');
+        }
+
+        function closeBookmarkModal() {
+            document.getElementById('bookmark-modal').classList.add('hidden');
+        }
+
+        function saveBookmarkForm(e) {
+            if (e) e.preventDefault();
+            const editId = document.getElementById('bm-edit-id').value.trim();
+            const name = document.getElementById('bm-field-name').value.trim();
+            let href = document.getElementById('bm-field-href').value.trim();
+
+            if (!name || !href) {
+                showToast('Nama dan URL wajib diisi.');
+                return;
+            }
+            if (!/^https?:\/\//i.test(href)) {
+                href = 'https://' + href;
+            }
+
+            const category = document.getElementById('bm-field-category').value.trim() || 'Umum';
+            const icon = document.getElementById('bm-field-icon').value.trim();
+
+            if (editId) {
+                const idx = state.bookmarks.findIndex(function(b) { return b.id === editId; });
+                if (idx !== -1) {
+                    state.bookmarks[idx] = { id: editId, name: name, href: href, category: category, icon: icon };
+                }
+                showToast('Bookmark diperbarui!');
+            } else {
+                state.bookmarks.push({
+                    id: 'bm-' + Date.now(),
+                    name: name,
+                    href: href,
+                    category: category,
+                    icon: icon
+                });
+                if (state.hideBookmarks) {
+                    state.hideBookmarks = false;
+                    applyVisualTheme();
+                }
+                showToast('Bookmark ditambahkan!');
+            }
+
             saveConfig();
-            renderDashboard();
+            renderBookmarks();
+            closeBookmarkModal();
         }
 
-        function filterDashboardItems(val) {
-            searchFilterQuery = val.trim();
-            renderDashboard();
-        }
-
-        function handleSearchBar(e) {
-            e.preventDefault();
-            const q = document.getElementById('main-search-input').value.trim();
-            if (!q) return;
-            const engKey = state.searchEngine && SEARCH_ENGINES[state.searchEngine] ? state.searchEngine : 'ddg';
-            window.open(SEARCH_ENGINES[engKey].url + encodeURIComponent(q), '_blank');
+        function deleteBookmark(id) {
+            state.bookmarks = state.bookmarks.filter(function(b) { return b.id !== id; });
+            saveConfig();
+            renderBookmarks();
+            showToast('Bookmark dihapus.');
         }
 
         // ==========================================
-        // 7. RSS FEED CUSTOM READER
+        // 6. RSS FEED READER (BAHASA INDONESIA & CUSTOM)
         // ==========================================
-        const FALLBACK_RSS = [
-            { title: 'Self-Hosted & Mobile Startpage Trends 2026', date: 'Hari ini', link: 'https://gethomepage.dev/', source: 'Homepage News' },
-            { title: 'Desain Antarmuka Liquid Glass & Cyberpunk pada Web Modern', date: '2 jam lalu', link: 'https://hnrss.org/frontpage', source: 'UI Digest' },
-            { title: 'Tips Mengatur Kategori Bookmark agar Akses Lebih Cepat', date: '5 jam lalu', link: 'https://github.com', source: 'Produktivitas' }
-        ];
-
         async function fetchRssFeed() {
             const listEl = document.getElementById('rss-feed-list');
             const badgeEl = document.getElementById('rss-source-badge');
-            const rssUrl = state.rss?.url || 'https://hnrss.org/frontpage';
-            const rssLabel = state.rss?.label || 'RSS Feed';
-            badgeEl.textContent = rssLabel;
+            const rssUrl = (state.rss && state.rss.url) || 'https://www.antaranews.com/rss/tekno.xml';
+            const rssLabel = (state.rss && state.rss.label) || 'Antara News — Tekno';
 
-            listEl.innerHTML = Array(3).fill(0).map(() => `
-                <div class="hp-card rounded-xl p-3 animate-pulse space-y-1.5">
-                    <div class="h-2.5 bg-white/10 rounded w-1/4"></div>
-                    <div class="h-3.5 bg-white/15 rounded w-5/6"></div>
-                </div>
-            `).join('');
+            if (badgeEl) badgeEl.textContent = rssLabel;
+            if (listEl) {
+                listEl.innerHTML = '<div class="hp-card rounded-xl p-3 text-xs opacity-60 animate-pulse">Memuat berita dari ' + escapeHtml(rssLabel) + '...</div>';
+            }
 
             try {
-                const res = await fetch(`https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(rssUrl)}`);
+                const endpoint = 'https://api.rss2json.com/v1/api.json?rss_url=' + encodeURIComponent(rssUrl);
+                const res = await fetch(endpoint);
                 const data = await res.json();
-                if (data.status === 'ok' && Array.isArray(data.items) && data.items.length > 0) {
-                    renderRssItems(data.items.slice(0, 5).map(it => ({
-                        title: it.title,
-                        date: it.pubDate ? it.pubDate.split(' ')[0] : 'Terkini',
-                        link: it.link,
-                        source: data.feed?.title || rssLabel
-                    })));
+
+                if (data && data.status === 'ok' && Array.isArray(data.items) && data.items.length > 0) {
+                    const items = data.items.slice(0, 6).map(function(item) {
+                        return {
+                            title: item.title,
+                            link: item.link,
+                            source: (data.feed && data.feed.title) || rssLabel,
+                            date: item.pubDate ? item.pubDate.split(' ')[0] : 'Terkini'
+                        };
+                    });
+                    renderRssItems(items);
                 } else {
-                    throw new Error('Empty feed');
+                    renderRssItems(FALLBACK_RSS_NEWS);
                 }
-            } catch {
-                renderRssItems(FALLBACK_RSS);
+            } catch (err) {
+                renderRssItems(FALLBACK_RSS_NEWS);
             }
         }
 
         function renderRssItems(items) {
             const listEl = document.getElementById('rss-feed-list');
+            if (!listEl) return;
             const cardBorderStyle = state.hairline ? 'hp-card-hairline' : 'hp-card-shadow';
-            listEl.innerHTML = items.map(item => `
-                <a href="${item.link}" target="_blank" rel="noopener" class="hp-card ${cardBorderStyle} rounded-xl p-3 flex items-center justify-between gap-3 group">
-                    <div class="min-w-0">
-                        <div class="flex items-center gap-2 text-[10px] opacity-65 mb-0.5">
-                            <span class="font-semibold accent-text truncate">${item.source}</span>
-                            <span>•</span>
-                            <span class="shrink-0">${item.date}</span>
-                        </div>
-                        <h3 class="text-xs font-semibold leading-snug line-clamp-2 group-hover:underline">${item.title}</h3>
-                    </div>
-                    <i data-lucide="external-link" class="w-3.5 h-3.5 opacity-40 group-hover:opacity-90 shrink-0"></i>
-                </a>
-            `).join('');
-            lucide.createIcons();
+            listEl.innerHTML = items.map(function(item) {
+                return '<a href="' + escapeHtml(item.link) + '" target="_blank" rel="noopener" class="hp-card ' + cardBorderStyle + ' rounded-xl p-3 flex items-center justify-between gap-3 group">' +
+                    '<div class="min-w-0">' +
+                        '<div class="flex items-center gap-2 text-[10px] opacity-65 mb-0.5">' +
+                            '<span class="font-semibold accent-text truncate">' + escapeHtml(item.source) + '</span>' +
+                            '<span>•</span>' +
+                            '<span class="shrink-0">' + escapeHtml(item.date) + '</span>' +
+                        '</div>' +
+                        '<h3 class="text-xs font-semibold leading-snug line-clamp-2 group-hover:underline">' + escapeHtml(item.title) + '</h3>' +
+                    '</div>' +
+                    '<i data-lucide="external-link" class="w-3.5 h-3.5 opacity-40 group-hover:opacity-90 shrink-0"></i>' +
+                '</a>';
+            }).join('');
+            if (window.lucide) lucide.createIcons();
         }
 
         function applyRssPreset(url) {
@@ -1273,93 +1250,14 @@
                 showToast('Masukkan URL RSS terlebih dahulu.');
                 return;
             }
-            state.rss = { url, label };
+            state.rss = { url: url, label: label };
             saveConfig();
             fetchRssFeed();
-            showToast('RSS Feed Custom diperbarui!');
+            showToast('RSS Feed diperbarui!');
         }
 
         // ==========================================
-        // 8. ADD & EDIT BOOKMARK MODAL
-        // ==========================================
-        function pickQuickIcon(val) {
-            document.getElementById('field-bm-icon').value = val;
-        }
-
-        function openAddItemModal() {
-            document.getElementById('item-modal-title').textContent = 'Tambah Bookmark';
-            document.getElementById('modal-edit-id').value = '';
-            document.getElementById('field-name').value = '';
-            document.getElementById('field-href').value = '';
-            document.getElementById('field-bm-category').value = state.activeBookmarkCategory !== 'Semua' ? state.activeBookmarkCategory : 'Umum';
-            document.getElementById('field-bm-icon').value = '';
-            document.getElementById('btn-modal-delete').classList.add('hidden');
-            document.getElementById('item-modal').classList.remove('hidden');
-        }
-
-        function openEditItemModal(id) {
-            const bm = state.bookmarks.find(b => b.id === id);
-            if (!bm) return;
-            document.getElementById('item-modal-title').textContent = 'Edit Bookmark';
-            document.getElementById('modal-edit-id').value = bm.id;
-            document.getElementById('field-name').value = bm.name || '';
-            document.getElementById('field-href').value = bm.href || '';
-            document.getElementById('field-bm-category').value = bm.category || 'Umum';
-            document.getElementById('field-bm-icon').value = bm.icon || '';
-            document.getElementById('btn-modal-delete').classList.remove('hidden');
-            document.getElementById('item-modal').classList.remove('hidden');
-        }
-
-        function closeItemModal() {
-            document.getElementById('item-modal').classList.add('hidden');
-        }
-
-        function saveModalItem() {
-            const editId = document.getElementById('modal-edit-id').value;
-            const name = document.getElementById('field-name').value.trim();
-            let href = document.getElementById('field-href').value.trim();
-
-            if (!name || !href) {
-                showToast('Nama dan URL wajib diisi.');
-                return;
-            }
-            if (!/^https?:\/\//i.test(href)) href = 'https://' + href;
-
-            const category = document.getElementById('field-bm-category').value.trim() || 'Umum';
-            const icon = document.getElementById('field-bm-icon').value.trim();
-
-            if (editId) {
-                const idx = state.bookmarks.findIndex(b => b.id === editId);
-                if (idx !== -1) {
-                    state.bookmarks[idx] = { ...state.bookmarks[idx], name, href, category, icon };
-                }
-                showToast('Bookmark diperbarui!');
-            } else {
-                state.bookmarks.push({ id: 'bm-' + Date.now(), name, href, category, icon });
-                showToast('Bookmark ditambahkan!');
-            }
-
-            saveConfig();
-            renderDashboard();
-            closeItemModal();
-        }
-
-        function deleteFromModal() {
-            const editId = document.getElementById('modal-edit-id').value;
-            if (!editId) return;
-            deleteBookmark(editId);
-            closeItemModal();
-        }
-
-        function deleteBookmark(id) {
-            state.bookmarks = state.bookmarks.filter(b => b.id !== id);
-            saveConfig();
-            renderDashboard();
-            showToast('Bookmark dihapus.');
-        }
-
-        // ==========================================
-        // 9. SETTINGS DRAWER & EXPORT HTML
+        // 7. SETTINGS DRAWER & EXPORT HTML
         // ==========================================
         function openSettingsDrawer() {
             document.getElementById('settings-backdrop').classList.remove('hidden');
@@ -1393,14 +1291,14 @@
             state.accent = hex;
             saveConfig();
             applyVisualTheme();
-            renderDashboard();
+            renderBookmarks();
         }
 
         function updateSettingField(key, val) {
             state[key] = val;
             saveConfig();
             applyVisualTheme();
-            renderDashboard();
+            renderBookmarks();
             if (key === 'city') loadOpenMeteoWeather();
         }
 
@@ -1415,15 +1313,17 @@
             const serialized = JSON.stringify(state);
             let html = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
             html = html.replace(
-                "let state = JSON.parse(localStorage.getItem('gethomepage_mobile_v3')) || JSON.parse(JSON.stringify(DEFAULT_STATE));",
-                `let state = JSON.parse(localStorage.getItem('gethomepage_mobile_v3')) || ${serialized};`
+                'let state = loadInitialState();',
+                'let state = ' + serialized + ';'
             );
             const blob = new Blob([html], { type: 'text/html' });
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
             a.href = url;
             a.download = 'homepage-mobile.html';
+            document.body.appendChild(a);
             a.click();
+            document.body.removeChild(a);
             URL.revokeObjectURL(url);
             showToast('File homepage-mobile.html diunduh!');
         }
@@ -1432,26 +1332,32 @@
             state = JSON.parse(JSON.stringify(DEFAULT_STATE));
             saveConfig();
             applyVisualTheme();
-            renderDashboard();
+            renderBookmarks();
             fetchRssFeed();
             showToast('Data dikembalikan ke bawaan.');
         }
 
         function showToast(msg) {
             const box = document.getElementById('toast-box');
+            if (!box) return;
             const el = document.createElement('div');
             el.className = 'bg-[#111827] border border-white/15 text-white px-4 py-2.5 rounded-xl shadow-2xl text-xs font-medium text-center';
             el.textContent = msg;
             box.appendChild(el);
-            setTimeout(() => el.remove(), 2800);
+            setTimeout(function() { el.remove(); }, 2800);
         }
 
-        window.addEventListener('DOMContentLoaded', () => {
+        // ==========================================
+        // 8. INITIALIZATION
+        // ==========================================
+        window.addEventListener('DOMContentLoaded', function() {
+            if (window.lucide) lucide.createIcons();
             applyVisualTheme();
-            renderDashboard();
+            renderBookmarks();
             loadOpenMeteoWeather();
             fetchRssFeed();
         });
     </script>
 </body>
 </html>
+```
