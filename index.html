@@ -1,26 +1,27 @@
+```html
 <!DOCTYPE html>
-<html lang="id" class="dark" data-theme="gruvbox" data-wall="preset" data-fx="full" style="--bg-blur: 14px; --bg-dim: 0.45;"><head>
+<html lang="id" class="dark">
+<head>
     <meta charset="UTF-8">
-    <!-- Viewport dioptimalkan untuk mobile browser & mencegah zoom tidak sengaja saat tap input -->
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-    <meta name="theme-color" content="#1d2021">
-    <title>Brave Cyber Startpage</title>
-
-    <!-- Google Fonts: JetBrains Mono untuk nuansa terminal & Plus Jakarta Sans untuk UI modern -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,600;0,700;1,400&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
-
-    <!-- Tailwind CSS CDN -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Homepage Mobile — Personal & Custom Dashboard</title>
+    <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter, Space Grotesk, Plus Jakarta Sans & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
     <script>
         tailwind.config = {
             darkMode: 'class',
             theme: {
                 extend: {
                     fontFamily: {
-                        sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
-                        mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+                        sans: ['var(--font-main)', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
                     }
                 }
             }
@@ -28,1186 +29,1203 @@
     </script>
 
     <style>
-        /* Variabel Tema Dinamis */
         :root {
-            --bg-base: #090d16;
-            --bg-gradient: radial-gradient(circle at 15% 15%, rgba(0, 240, 255, 0.16) 0%, transparent 45%),
-                           radial-gradient(circle at 85% 80%, rgba(189, 0, 255, 0.16) 0%, transparent 45%),
-                           linear-gradient(135deg, #090d16 0%, #101626 100%);
-            --glass-bg: rgba(17, 24, 39, 0.62);
-            --glass-border: rgba(255, 255, 255, 0.1);
-            --accent-primary: #00f0ff;
-            --accent-secondary: #a855f7;
-            --term-prompt: #10b981;
-            --text-main: #f8fafc;
-            --text-muted: #94a3b8;
+            --bg-base: #0b0f19;
+            --bg-surface: rgba(17, 24, 39, 0.78);
+            --bg-pill: rgba(31, 41, 55, 0.75);
+            --text-main: #f3f4f6;
+            --text-sub: #9ca3af;
+            --accent: #38bdf8;
+            --border-subtle: rgba(255, 255, 255, 0.08);
             --bg-blur: 14px;
-            --bg-dim: 0.45;
+            --font-main: 'Inter', sans-serif;
+            --card-glow: none;
+            --bm-logo-box: 44px;
+            --bm-logo-img: 24px;
+            --bm-font-size: 12px;
         }
 
-        /* Tema: Dracula */
-        [data-theme="dracula"] {
-            --bg-base: #1e1f29;
-            --bg-gradient: radial-gradient(circle at 20% 20%, rgba(255, 121, 198, 0.18) 0%, transparent 45%),
-                           radial-gradient(circle at 80% 80%, rgba(189, 147, 249, 0.18) 0%, transparent 45%),
-                           linear-gradient(135deg, #191a21 0%, #282a36 100%);
-            --glass-bg: rgba(40, 42, 54, 0.68);
-            --glass-border: rgba(189, 147, 249, 0.22);
-            --accent-primary: #ff79c6;
-            --accent-secondary: #bd93f9;
-            --term-prompt: #50fa7b;
-            --text-main: #f8f8f2;
-            --text-muted: #6272a4;
+        html.light-theme {
+            --bg-base: #f1f5f9;
+            --bg-surface: rgba(255, 255, 255, 0.85);
+            --bg-pill: rgba(241, 245, 249, 0.9);
+            --text-main: #0f172a;
+            --text-sub: #475569;
+            --border-subtle: rgba(15, 23, 42, 0.1);
         }
 
-        /* Tema: Matrix Green */
-        [data-theme="matrix"] {
-            --bg-base: #020804;
-            --bg-gradient: radial-gradient(circle at 50% 10%, rgba(0, 255, 65, 0.14) 0%, transparent 55%),
-                           linear-gradient(180deg, #020804 0%, #06140b 100%);
-            --glass-bg: rgba(6, 22, 12, 0.72);
-            --glass-border: rgba(0, 255, 65, 0.22);
-            --accent-primary: #00ff41;
-            --accent-secondary: #008f11;
-            --term-prompt: #00ff41;
-            --text-main: #e2fbe8;
-            --text-muted: #5c9e6e;
+        /* Tema Cyberpunk */
+        html.theme-cyberpunk {
+            --bg-base: #070510;
+            --bg-surface: rgba(18, 12, 36, 0.82);
+            --bg-pill: rgba(34, 18, 64, 0.85);
+            --text-main: #f5f3ff;
+            --accent: #00f5d4;
+            --border-subtle: rgba(247, 37, 133, 0.45);
+            --card-glow: 0 0 18px -4px rgba(0, 245, 212, 0.25), inset 0 0 12px rgba(247, 37, 133, 0.12);
         }
 
-        /* Tema: Nord Blue */
-        [data-theme="nord"] {
-            --bg-base: #242933;
-            --bg-gradient: radial-gradient(circle at 15% 15%, rgba(136, 192, 208, 0.18) 0%, transparent 45%),
-                           radial-gradient(circle at 85% 85%, rgba(129, 161, 193, 0.18) 0%, transparent 45%),
-                           linear-gradient(135deg, #242933 0%, #2e3440 100%);
-            --glass-bg: rgba(46, 52, 64, 0.68);
-            --glass-border: rgba(136, 192, 208, 0.2);
-            --accent-primary: #88c0d0;
-            --accent-secondary: #81a1c1;
-            --term-prompt: #a3be8c;
-            --text-main: #eceff4;
-            --text-muted: #d8dee9;
-        }
-
-        /* Tema: Pure AMOLED Black */
-        [data-theme="amoled"] {
-            --bg-base: #000000;
-            --bg-gradient: linear-gradient(180deg, #000000 0%, #050505 100%);
-            --glass-bg: rgba(12, 12, 14, 0.85);
-            --glass-border: rgba(255, 255, 255, 0.12);
-            --accent-primary: #38bdf8;
-            --accent-secondary: #f43f5e;
-            --term-prompt: #22c55e;
+        /* Tema Liquid Glass */
+        html.theme-liquid {
+            --bg-base: #0c1424;
+            --bg-surface: linear-gradient(135deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.05) 100%);
+            --bg-pill: rgba(255, 255, 255, 0.12);
             --text-main: #ffffff;
-            --text-muted: #71717a;
+            --accent: #7dd3fc;
+            --border-subtle: rgba(255, 255, 255, 0.28);
+            --bg-blur: 24px;
+            --card-glow: 0 10px 30px -8px rgba(0, 0, 0, 0.4), inset 0 1px 1px rgba(255, 255, 255, 0.38);
         }
 
-
-        /* Tema tambahan (gradien dibentuk dari warna aksen) */
-        [data-theme="synthwave"],[data-theme="tokyo"],[data-theme="gruvbox"],[data-theme="sakura"],[data-theme="aurora"] {
-            --bg-gradient: radial-gradient(circle at 15% 15%, color-mix(in srgb, var(--accent-primary) 18%, transparent) 0%, transparent 45%),
-                           radial-gradient(circle at 85% 80%, color-mix(in srgb, var(--accent-secondary) 18%, transparent) 0%, transparent 45%),
-                           linear-gradient(135deg, var(--bg-base) 0%, var(--bg-2) 100%);
-        }
-        [data-theme="synthwave"] { --bg-base:#120a24; --bg-2:#2a1048; --glass-bg:rgba(30,14,56,.68); --glass-border:rgba(255,46,151,.25); --accent-primary:#ff2e97; --accent-secondary:#22d3ee; --term-prompt:#22d3ee; --text-main:#fdf4ff; --text-muted:#a78bbf; }
-        [data-theme="tokyo"] { --bg-base:#16161e; --bg-2:#1f2335; --glass-bg:rgba(26,27,38,.7); --glass-border:rgba(122,162,247,.22); --accent-primary:#7aa2f7; --accent-secondary:#bb9af7; --term-prompt:#9ece6a; --text-main:#c0caf5; --text-muted:#7a85b0; }
-        [data-theme="gruvbox"] { --bg-base:#1d2021; --bg-2:#32302f; --glass-bg:rgba(40,40,40,.72); --glass-border:rgba(250,189,47,.2); --accent-primary:#fabd2f; --accent-secondary:#fe8019; --term-prompt:#b8bb26; --text-main:#ebdbb2; --text-muted:#a89984; }
-        [data-theme="sakura"] { --bg-base:#1a0f14; --bg-2:#2d1621; --glass-bg:rgba(45,22,33,.68); --glass-border:rgba(251,182,206,.22); --accent-primary:#fbb6ce; --accent-secondary:#f472b6; --term-prompt:#86efac; --text-main:#fff1f5; --text-muted:#b58a9a; }
-        [data-theme="aurora"] { --bg-base:#06141b; --bg-2:#0b2530; --glass-bg:rgba(8,30,38,.68); --glass-border:rgba(94,234,212,.22); --accent-primary:#5eead4; --accent-secondary:#a78bfa; --term-prompt:#5eead4; --text-main:#ecfeff; --text-muted:#7fa8b5; }
-
-        /* Efek latar: cahaya melayang, grid horizon, grain halus */
-        #fx-layer, #fx-grain { position: fixed; inset: 0; pointer-events: none; z-index: -1; overflow: hidden; }
-        #fx-layer::before {
-            content: ''; position: absolute; inset: -25%; will-change: transform;
-            background: radial-gradient(circle at 22% 28%, color-mix(in srgb, var(--accent-primary) 26%, transparent) 0, transparent 32%),
-                        radial-gradient(circle at 78% 62%, color-mix(in srgb, var(--accent-secondary) 24%, transparent) 0, transparent 34%);
-            animation: fx-drift 26s ease-in-out infinite alternate;
-        }
-        #fx-layer::after {
-            content: ''; position: absolute; left: -60%; right: -60%; bottom: -2%; height: 46%; opacity: .55;
-            background-image: linear-gradient(color-mix(in srgb, var(--accent-primary) 34%, transparent) 1px, transparent 1px),
-                              linear-gradient(90deg, color-mix(in srgb, var(--accent-primary) 34%, transparent) 1px, transparent 1px);
-            background-size: 44px 44px;
-            transform: perspective(360px) rotateX(64deg); transform-origin: 50% 100%;
-            -webkit-mask-image: linear-gradient(to top, #000 0%, transparent 85%); mask-image: linear-gradient(to top, #000 0%, transparent 85%);
-        }
-        #fx-grain {
-            opacity: .07; mix-blend-mode: overlay;
-            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-        }
-        @keyframes fx-drift { to { transform: translate3d(6%, -5%, 0) rotate(8deg) scale(1.08); } }
-        html[data-fx="calm"] #fx-layer::before { animation: none; }
-        html[data-fx="off"] #fx-layer, html[data-fx="off"] #fx-grain { display: none; }
-        html[data-wall="custom"] #fx-layer::after { display: none; }
-        @media (prefers-reduced-motion: reduce) { #fx-layer::before { animation: none; } }
-        #cat-chips { scrollbar-width: none; }
-        #cat-chips::-webkit-scrollbar { display: none; }
-
-        /* Reset & Base Mobile Optimizations */
-        * {
-            box-sizing: border-box;
-            -webkit-tap-highlight-color: transparent;
+        /* Tema Material You (Material Design 3 Dynamic Tonal) */
+        html.theme-material {
+            --bg-base: color-mix(in srgb, var(--accent) 9%, #111318);
+            --bg-surface: color-mix(in srgb, var(--accent) 16%, #1b1e26);
+            --bg-pill: color-mix(in srgb, var(--accent) 24%, #252934);
+            --text-main: color-mix(in srgb, var(--accent) 12%, #f1f3f9);
+            --border-subtle: color-mix(in srgb, var(--accent) 26%, transparent);
+            --bg-blur: 8px;
+            --card-glow: 0 4px 14px -2px rgba(0, 0, 0, 0.25);
         }
 
-        html, body {
-            margin: 0;
-            padding: 0;
-            min-height: 100dvh;
+        html.theme-material .hp-card {
+            border-radius: 22px;
+        }
+
+        html.theme-material .bm-icon-box {
+            border-radius: 9999px;
+            background: color-mix(in srgb, var(--accent) 22%, transparent);
+        }
+
+        body {
+            font-family: var(--font-main);
             background-color: var(--bg-base);
             color: var(--text-main);
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            overflow-x: hidden;
+            -webkit-tap-highlight-color: transparent;
+            transition: background-color 0.25s ease, color 0.25s ease;
         }
 
-        /* Lapisan Wallpaper & Overlay Dim/Blur */
-        #wallpaper-layer {
-            position: fixed;
-            inset: 0;
-            z-index: -2;
-            background: var(--bg-gradient);
-            background-size: cover;
-            background-position: center;
-            background-repeat: no-repeat;
-            transition: background 0.4s ease;
-        }
-
-        #wallpaper-overlay {
-            position: fixed;
-            inset: 0;
-            z-index: -1;
-            background: radial-gradient(ellipse at 50% 40%, transparent 45%, rgba(0,0,0,.5) 100%), rgba(0, 0, 0, var(--bg-dim));
+        .hp-card {
+            background: var(--bg-surface);
             backdrop-filter: blur(var(--bg-blur));
             -webkit-backdrop-filter: blur(var(--bg-blur));
-            transition: background-color 0.3s ease, backdrop-filter 0.3s ease;
+            border: 1px solid var(--border-subtle);
+            box-shadow: var(--card-glow);
+            transition: transform 0.15s ease, border-color 0.2s ease, box-shadow 0.2s ease;
         }
 
-        /* Glassmorphism Card Utility */
-        .glass-card {
-            background: var(--glass-bg);
-            border: 1px solid var(--glass-border);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
+        .hp-card-shadow {
+            box-shadow: var(--card-glow), 0 8px 24px -6px rgba(0, 0, 0, 0.35);
         }
 
-        .accent-text {
-            color: var(--accent-primary);
+        .hp-card-hairline {
+            border-width: 1px;
         }
 
-        .accent-border:focus-within {
-            border-color: var(--accent-primary);
-            box-shadow: 0 0 15px color-mix(in srgb, var(--accent-primary) 25%, transparent);
+        .hp-card:active {
+            transform: scale(0.97);
         }
 
-        /* Custom Scrollbar Halus untuk Terminal & Modal */
-        ::-webkit-scrollbar {
-            width: 4px;
-            height: 4px;
-        }
-        ::-webkit-scrollbar-track {
-            background: transparent;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: rgba(255, 255, 255, 0.18);
-            border-radius: 9999px;
+        .hp-card:hover {
+            transform: translateY(-2px);
+            border-color: color-mix(in srgb, var(--accent) 45%, var(--border-subtle));
         }
 
-        /* Input Range Slider Styling */
-        input[type="range"] {
-            accent-color: var(--accent-primary);
+        /* Animasi Intuitif Startpage */
+        @keyframes fadeSlideUp {
+            from {
+                opacity: 0;
+                transform: translateY(12px) scale(0.98);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
         }
 
-        /* Efek Animasi Tombol Jempol */
-        .tap-scale {
-            transition: transform 0.15s cubic-bezier(0.2, 0, 0, 1), background-color 0.2s ease;
+        .animate-enter {
+            animation: fadeSlideUp 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
         }
-        .tap-scale:active {
-            transform: scale(0.94);
+
+        .stagger-1 { animation-delay: 0.04s; }
+        .stagger-2 { animation-delay: 0.1s; }
+        .stagger-3 { animation-delay: 0.16s; }
+        .stagger-4 { animation-delay: 0.22s; }
+
+        .bm-icon-box {
+            width: var(--bm-logo-box);
+            height: var(--bm-logo-box);
+            transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
         }
+
+        .hp-card:hover .bm-icon-box {
+            transform: scale(1.08);
+        }
+
+        .bm-icon-img {
+            width: var(--bm-logo-img);
+            height: var(--bm-logo-img);
+        }
+
+        .bm-label-text {
+            font-size: var(--bm-font-size);
+        }
+
+        .hp-metric-box {
+            background: var(--bg-pill);
+            border: 1px solid var(--border-subtle);
+        }
+
+        .accent-text { color: var(--accent); }
+        .accent-bg { background-color: var(--accent); }
+
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
     </style>
-<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:"Plus Jakarta Sans", system-ui, -apple-system, sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:"JetBrains Mono", ui-monospace, SFMono-Regular, monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.pointer-events-none{pointer-events:none}.fixed{position:fixed}.relative{position:relative}.inset-0{inset:0px}.bottom-5{bottom:1.25rem}.left-1\/2{left:50%}.z-50{z-index:50}.mx-auto{margin-left:auto;margin-right:auto}.mb-1{margin-bottom:0.25rem}.ml-1\.5{margin-left:0.375rem}.mt-1{margin-top:0.25rem}.block{display:block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.h-2{height:0.5rem}.h-4{height:1rem}.h-5{height:1.25rem}.h-10{height:2.5rem}.h-3\.5{height:0.875rem}.max-h-\[92dvh\]{max-height:92dvh}.max-h-\[85dvh\]{max-height:85dvh}.max-h-\[88dvh\]{max-height:88dvh}.min-h-\[100dvh\]{min-height:100dvh}.w-2{width:0.5rem}.w-4{width:1rem}.w-5{width:1.25rem}.w-full{width:100%}.w-10{width:2.5rem}.w-6{width:1.5rem}.max-w-\[80\%\]{max-width:80%}.max-w-md{max-width:28rem}.max-w-sm{max-width:24rem}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.-translate-x-1\/2{--tw-translate-x:-50%;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.translate-y-3{--tw-translate-y:0.75rem;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@keyframes pulse{50%{opacity:.5}}.animate-pulse{animation:pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite}.cursor-pointer{cursor:pointer}.select-none{-webkit-user-select:none;user-select:none}.grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.grid-cols-4{grid-template-columns:repeat(4, minmax(0, 1fr))}.flex-col{flex-direction:column}.items-end{align-items:flex-end}.items-center{align-items:center}.items-baseline{align-items:baseline}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:0.25rem}.gap-1\.5{gap:0.375rem}.gap-2{gap:0.5rem}.gap-2\.5{gap:0.625rem}.gap-3{gap:0.75rem}.gap-4{gap:1rem}.space-y-3 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.75rem * var(--tw-space-y-reverse))}.space-y-4 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem * var(--tw-space-y-reverse))}.space-y-2 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.5rem * var(--tw-space-y-reverse))}.space-y-2\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.625rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.625rem * var(--tw-space-y-reverse))}.space-y-6 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.5rem * var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.overflow-y-auto{overflow-y:auto}.truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rounded-2xl{border-radius:1rem}.rounded-3xl{border-radius:1.5rem}.rounded-full{border-radius:9999px}.rounded-xl{border-radius:0.75rem}.rounded{border-radius:0.25rem}.rounded-t-3xl{border-top-left-radius:1.5rem;border-top-right-radius:1.5rem}.border{border-width:1px}.border-b{border-bottom-width:1px}.border-t{border-top-width:1px}.border-dashed{border-style:dashed}.border-cyan-400\/40{border-color:rgb(34 211 238 / 0.4)}.border-transparent{border-color:transparent}.border-white\/15{border-color:rgb(255 255 255 / 0.15)}.border-rose-500\/40{border-color:rgb(244 63 94 / 0.4)}.border-white\/10{border-color:rgb(255 255 255 / 0.1)}.border-white\/20{border-color:rgb(255 255 255 / 0.2)}.bg-black\/40{background-color:rgb(0 0 0 / 0.4)}.bg-black\/75{background-color:rgb(0 0 0 / 0.75)}.bg-transparent{background-color:transparent}.bg-white\/10{background-color:rgb(255 255 255 / 0.1)}.bg-black\/80{background-color:rgb(0 0 0 / 0.8)}.bg-rose-500\/20{background-color:rgb(244 63 94 / 0.2)}.bg-white\/5{background-color:rgb(255 255 255 / 0.05)}.bg-clip-text{-webkit-background-clip:text;background-clip:text}.p-1\.5{padding:0.375rem}.p-2\.5{padding:0.625rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-2{padding:0.5rem}.px-1{padding-left:0.25rem;padding-right:0.25rem}.px-2{padding-left:0.5rem;padding-right:0.5rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-3\.5{padding-left:0.875rem;padding-right:0.875rem}.px-4{padding-left:1rem;padding-right:1rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.py-4{padding-top:1rem;padding-bottom:1rem}.pb-0\.5{padding-bottom:0.125rem}.pb-8{padding-bottom:2rem}.pl-2\.5{padding-left:0.625rem}.pr-1{padding-right:0.25rem}.pt-5{padding-top:1.25rem}.pt-1{padding-top:0.25rem}.pt-2{padding-top:0.5rem}.text-left{text-align:left}.text-center{text-align:center}.font-mono{font-family:"JetBrains Mono", ui-monospace, SFMono-Regular, monospace}.text-5xl{font-size:3rem;line-height:1}.text-\[11px\]{font-size:11px}.text-base{font-size:1rem;line-height:1.5rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:0.75rem;line-height:1rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.font-bold{font-weight:700}.font-medium{font-weight:500}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.tracking-tight{letter-spacing:-0.025em}.tracking-wide{letter-spacing:0.025em}.tracking-wider{letter-spacing:0.05em}.text-slate-200{--tw-text-opacity:1;color:rgb(226 232 240 / var(--tw-text-opacity, 1))}.text-slate-300{--tw-text-opacity:1;color:rgb(203 213 225 / var(--tw-text-opacity, 1))}.text-slate-400{--tw-text-opacity:1;color:rgb(148 163 184 / var(--tw-text-opacity, 1))}.text-slate-950{--tw-text-opacity:1;color:rgb(2 6 23 / var(--tw-text-opacity, 1))}.text-transparent{color:transparent}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.text-rose-300{--tw-text-opacity:1;color:rgb(253 164 175 / var(--tw-text-opacity, 1))}.text-rose-400{--tw-text-opacity:1;color:rgb(251 113 133 / var(--tw-text-opacity, 1))}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.accent-cyan-400{accent-color:#22d3ee}.opacity-0{opacity:0}.shadow-xl{--tw-shadow:0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 20px 25px -5px var(--tw-shadow-color), 0 8px 10px -6px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-inner{--tw-shadow:inset 0 2px 4px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:inset 0 2px 4px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.outline-none{outline:2px solid transparent;outline-offset:2px}.backdrop-blur-sm{--tw-backdrop-blur:blur(4px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.backdrop-blur-md{--tw-backdrop-blur:blur(12px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.duration-300{transition-duration:300ms}.selection\:bg-cyan-500\/30 *::selection{background-color:rgb(6 182 212 / 0.3)}.selection\:text-cyan-200 *::selection{--tw-text-opacity:1;color:rgb(165 243 252 / var(--tw-text-opacity, 1))}.selection\:bg-cyan-500\/30::selection{background-color:rgb(6 182 212 / 0.3)}.selection\:text-cyan-200::selection{--tw-text-opacity:1;color:rgb(165 243 252 / var(--tw-text-opacity, 1))}.file\:mr-3::file-selector-button{margin-right:0.75rem}.file\:rounded-xl::file-selector-button{border-radius:0.75rem}.file\:border-0::file-selector-button{border-width:0px}.file\:bg-cyan-500\/20::file-selector-button{background-color:rgb(6 182 212 / 0.2)}.file\:px-3::file-selector-button{padding-left:0.75rem;padding-right:0.75rem}.file\:py-2::file-selector-button{padding-top:0.5rem;padding-bottom:0.5rem}.file\:text-xs::file-selector-button{font-size:0.75rem;line-height:1rem}.file\:font-semibold::file-selector-button{font-weight:600}.file\:text-cyan-300::file-selector-button{--tw-text-opacity:1;color:rgb(103 232 249 / var(--tw-text-opacity, 1))}.placeholder\:text-slate-400\/70::placeholder{color:rgb(148 163 184 / 0.7)}.hover\:border-cyan-400\/60:hover{border-color:rgb(34 211 238 / 0.6)}.hover\:border-white\/25:hover{border-color:rgb(255 255 255 / 0.25)}.hover\:bg-white\/15:hover{background-color:rgb(255 255 255 / 0.15)}.hover\:text-white:hover{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.hover\:underline:hover{-webkit-text-decoration-line:underline;text-decoration-line:underline}.focus\:border-cyan-400:focus{--tw-border-opacity:1;border-color:rgb(34 211 238 / var(--tw-border-opacity, 1))}@media (min-width: 640px){.sm\:items-center{align-items:center}.sm\:rounded-3xl{border-radius:1.5rem}.sm\:border{border-width:1px}.sm\:text-2xl{font-size:1.5rem;line-height:2rem}.sm\:text-6xl{font-size:3.75rem;line-height:1}.sm\:text-base{font-size:1rem;line-height:1.5rem}.sm\:text-sm{font-size:0.875rem;line-height:1.25rem}}</style></head>
-<body class="antialiased selection:bg-cyan-500/30 selection:text-cyan-200">
+</head>
+<body class="min-h-screen flex flex-col pb-12 relative overflow-x-hidden">
 
-    <!-- Lapisan Wallpaper Dinamis -->
-    <div id="wallpaper-layer" style="background-image: radial-gradient(at 20% 10%, rgba(15, 118, 110, 0.6), transparent 55%), radial-gradient(at 80% 25%, rgba(109, 40, 217, 0.6), transparent 55%), linear-gradient(rgb(4, 17, 29), rgb(10, 26, 47));"></div>
-    <div id="wallpaper-overlay"></div>
-    <div id="fx-layer"></div>
-    <div id="fx-grain"></div>
+    <!-- Background Wallpaper & Ambient Glow -->
+    <div id="wallpaper-bg" class="fixed inset-0 bg-cover bg-center -z-20 transition-all duration-500"></div>
+    <div id="ambient-glow-1" class="fixed inset-0 -z-10 pointer-events-none opacity-85" style="background: radial-gradient(circle at 50% -10%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 60%);"></div>
+    <div id="liquid-orbs" class="hidden fixed inset-0 -z-10 pointer-events-none overflow-hidden">
+        <div class="absolute -top-20 -left-16 w-72 h-72 rounded-full bg-sky-400/25 blur-3xl"></div>
+        <div class="absolute top-1/3 -right-20 w-80 h-80 rounded-full bg-indigo-500/25 blur-3xl"></div>
+        <div class="absolute bottom-10 left-1/4 w-64 h-64 rounded-full bg-teal-400/20 blur-3xl"></div>
+    </div>
 
-    <!-- Container Utama Mobile-First (Maksimal lebar nyaman di HP & Tablet) -->
-    <main class="w-full max-w-md mx-auto min-h-[100dvh] px-4 pt-5 pb-8 flex flex-col justify-between gap-4">
+    <!-- Toast Container -->
+    <div id="toast-box" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 flex flex-col gap-2 pointer-events-none w-[90%] max-w-sm"></div>
 
-        <!-- BAGIAN ATAS: Header, Sapaan, Jam & Search -->
-        <div class="flex flex-col gap-4">
-            
-            <!-- Top Bar: Prompt Sapaan & Tombol Pengaturan -->
-            <header class="flex items-center justify-between">
-                <button id="edit-greeting-btn" title="Ketuk untuk ubah sapaan" class="flex items-center gap-2 px-3 py-1.5 rounded-full glass-card tap-scale text-left max-w-[80%]">
-                    <span class="w-2 h-2 rounded-full animate-pulse" style="background-color: var(--term-prompt);"></span>
-                    <span id="greeting-display" class="font-mono text-xs sm:text-sm font-semibold truncate" style="color: var(--text-main);">Halo, Rahmat Fauzi</span>
-                </button>
-
-                <button id="open-settings-btn" aria-label="Pengaturan" class="p-2.5 rounded-full glass-card tap-scale text-slate-200 hover:text-white">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path>
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
-                    </svg>
-                </button>
-            </header>
-
-            <!-- Jam Digital & Tanggal Indonesia -->
-            <section class="text-center py-2 select-none">
-                <div class="inline-flex items-baseline justify-center font-mono font-bold tracking-tight">
-                    <span id="clock-hm" class="text-5xl sm:text-6xl bg-clip-text text-transparent" style="background-image: linear-gradient(to right, var(--text-main), var(--accent-primary));">05:25</span>
-                    <span id="clock-sec" class="text-xl sm:text-2xl ml-1.5 font-semibold accent-text">:56</span>
+    <!-- ===================================================================== -->
+    <!-- 1. TOP HEADER & WEATHER WIDGET                                        -->
+    <!-- ===================================================================== -->
+    <header class="w-full max-w-2xl mx-auto px-3.5 pt-3.5 pb-2 space-y-2.5 z-20">
+        
+        <!-- Top Row: Brand Greeting + Live Clock + Theme/Settings Quick Actions -->
+        <div class="flex items-center justify-between gap-2 animate-enter">
+            <div class="flex items-center gap-2.5 min-w-0">
+                <div id="header-logo" class="w-9 h-9 rounded-xl accent-bg/15 border border-white/15 flex items-center justify-center shrink-0">
+                    <i data-lucide="layout-dashboard" class="w-4 h-4 accent-text"></i>
                 </div>
-                <p id="date-display" class="text-xs sm:text-sm mt-1 font-medium tracking-wide" style="color: var(--text-muted);">Jumat, 4 Desember 2026</p>
-            </section>
-
-            <!-- Multi-Engine Floating Search Bar -->
-            <section class="flex flex-col gap-2">
-                <form id="search-form" class="glass-card accent-border rounded-2xl p-1.5 flex items-center gap-2 transition-all">
-                    <!-- Indikator Engine Aktif -->
-                    <div id="active-engine-badge" class="pl-2.5 pr-1 py-1.5 flex items-center gap-1.5 text-xs font-mono font-bold accent-text select-none">
-                        <span id="engine-icon">🐙</span>
-                    </div>
-                    
-                    <input type="text" id="search-input" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Cari di GitHub atau ketik !gh, !yt, !g..." class="w-full bg-transparent text-sm sm:text-base outline-none placeholder:text-slate-400/70" style="color: var(--text-main); font-size: 16px;">
-
-                    <button type="button" id="clear-search-btn" class="hidden p-1.5 text-slate-400 hover:text-white">
-                        ✕
-                    </button>
-
-                    <button type="submit" aria-label="Cari" class="p-2.5 rounded-xl font-semibold text-slate-950 tap-scale shrink-0" style="background-color: var(--accent-primary);">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
-                        </svg>
-                    </button>
-                </form>
-
-                <!-- Pill Pilihan Search Engine Cepat -->
-                <div id="engine-pills" class="flex items-center justify-between gap-1 overflow-x-auto pb-0.5 no-scrollbar">
-                    <button type="button" data-engine="brave" class="engine-pill flex-1 py-1.5 px-2 rounded-xl text-[11px] font-mono font-semibold glass-card tap-scale text-center border border-transparent" style="border-color: transparent; color: var(--text-main);">
-                        🦁 Brave
-                    </button>
-                    <button type="button" data-engine="google" class="engine-pill flex-1 py-1.5 px-2 rounded-xl text-[11px] font-mono font-semibold glass-card tap-scale text-center border border-transparent" style="border-color: transparent; color: var(--text-main);">
-                        🔍 Google
-                    </button>
-                    <button type="button" data-engine="github" class="engine-pill flex-1 py-1.5 px-2 rounded-xl text-[11px] font-mono font-semibold glass-card tap-scale text-center border border-transparent" style="border-color: var(--accent-primary); color: var(--accent-primary);">
-                        🐙 GitHub
-                    </button>
-                    <button type="button" data-engine="youtube" class="engine-pill flex-1 py-1.5 px-2 rounded-xl text-[11px] font-mono font-semibold glass-card tap-scale text-center border border-transparent" style="border-color: transparent; color: var(--text-main);">
-                        ▶️ YT
-                    </button>
-                    <button type="button" data-engine="ddg" class="engine-pill flex-1 py-1.5 px-2 rounded-xl text-[11px] font-mono font-semibold glass-card tap-scale text-center border border-transparent" style="border-color: transparent; color: var(--text-main);">
-                        🦆 DDG
-                    </button>
-                </div>
-            </section>
-
-        </div>
-
-        <!-- BAGIAN BAWAH: Quick Links / Speed Dial Grid -->
-        <section class="flex flex-col gap-2.5">
-            <div class="flex items-center justify-between px-1">
-                <h2 class="text-xs font-mono uppercase tracking-wider font-semibold" style="color: var(--text-muted);">
-                    Speed Dial
-                </h2>
-                <div class="flex items-center gap-3">
-                    <button type="button" id="manage-cats-btn" class="text-xs font-mono accent-text hover:underline tap-scale">Kategori</button>
-                    <button type="button" id="toggle-edit-links" class="text-xs font-mono accent-text hover:underline tap-scale">Edit Grid</button>
+                <div class="truncate">
+                    <h1 id="dashboard-title" class="text-sm sm:text-base font-bold tracking-tight truncate">My Homepage</h1>
+                    <p id="live-date-text" class="text-[11px] opacity-65 truncate">Memuat tanggal...</p>
                 </div>
             </div>
 
-            <div id="cat-chips" class="flex items-center gap-2 overflow-x-auto pb-0.5"><button type="button" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold glass-card tap-scale border" style="border-color: var(--accent-primary); color: var(--accent-primary);">Semua</button><button type="button" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold glass-card tap-scale border" style="border-color: transparent; color: var(--text-main);">Umum</button><button type="button" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold glass-card tap-scale border" style="border-color: transparent; color: var(--text-main);">Dev</button><button type="button" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold glass-card tap-scale border" style="border-color: transparent; color: var(--text-main);">Media</button><button type="button" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold glass-card tap-scale border" style="border-color: transparent; color: var(--text-main);">AI</button><button type="button" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold glass-card tap-scale border" style="border-color: transparent; color: var(--text-main);">Tools</button></div>
+            <div class="flex items-center gap-1.5 shrink-0">
+                <!-- Live Digital Time Pill -->
+                <div class="hp-card px-2.5 py-1.5 rounded-xl font-mono text-xs font-semibold tracking-tight flex items-center gap-1.5">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                    <span id="live-time-text">00:00</span>
+                </div>
 
-            <!-- Grid 4 Kolom Pas Jempol -->
-            <div id="quick-links-grid" class="flex flex-col gap-4"><div class="flex flex-col gap-2"><h3 class="px-1 text-[11px] font-semibold" style="color: var(--text-muted);">Umum</h3><div class="grid grid-cols-4 gap-2.5"><a href="https://mail.proton.me" class="glass-card rounded-2xl p-2.5 flex flex-col items-center justify-center gap-1.5 tap-scale relative border border-white/10 hover:border-white/25"><div class="w-10 h-10 rounded-xl bg-white/5 flex items-center justify-center text-xl shadow-inner overflow-hidden">🛡️</div><span class="text-[11px] font-medium text-center truncate w-full" style="color: var(--text-main);">Proton</span></a></div></div><div class="flex flex-col gap-2"><h3 class="px-1 text-[11px] font-semibold" style="color: var(--text-muted);">Dev</h3><div class="grid grid-cols-4 gap-2.5"><a href="https://github.com" class="glass-card rounded-2xl p-2.5 flex flex-col items-center justify-center gap-1.5 tap-scale relative border border-white/10 hover:border-white/25"><div class="w-10 h-10 rounded-xl bg-white/5 flex items-center justify-center text-xl shadow-inner overflow-hidden">🐙</div><span class="text-[11px] font-medium text-center truncate w-full" style="color: var(--text-main);">GitHub</span></a><a href="https://wiki.termux.com" class="glass-card rounded-2xl p-2.5 flex flex-col items-center justify-center gap-1.5 tap-scale relative border border-white/10 hover:border-white/25"><div class="w-10 h-10 rounded-xl bg-white/5 flex items-center justify-center text-xl shadow-inner overflow-hidden">📟</div><span class="text-[11px] font-medium text-center truncate w-full" style="color: var(--text-main);">Termux Wiki</span></a></div></div><div class="flex flex-col gap-2"><h3 class="px-1 text-[11px] font-semibold" style="color: var(--text-muted);">Media</h3><div class="grid grid-cols-4 gap-2.5"><a href="https://m.youtube.com" class="glass-card rounded-2xl p-2.5 flex flex-col items-center justify-center gap-1.5 tap-scale relative border border-white/10 hover:border-white/25"><div class="w-10 h-10 rounded-xl bg-white/5 flex items-center justify-center text-xl shadow-inner overflow-hidden">▶️</div><span class="text-[11px] font-medium text-center truncate w-full" style="color: var(--text-main);">YouTube</span></a><a href="https://web.stremio.com" class="glass-card rounded-2xl p-2.5 flex flex-col items-center justify-center gap-1.5 tap-scale relative border border-white/10 hover:border-white/25"><div class="w-10 h-10 rounded-xl bg-white/5 flex items-center justify-center text-xl shadow-inner overflow-hidden">🎬</div><span class="text-[11px] font-medium text-center truncate w-full" style="color: var(--text-main);">Stremio</span></a></div></div><div class="flex flex-col gap-2"><h3 class="px-1 text-[11px] font-semibold" style="color: var(--text-muted);">AI</h3><div class="grid grid-cols-4 gap-2.5"><a href="https://chatgpt.com" class="glass-card rounded-2xl p-2.5 flex flex-col items-center justify-center gap-1.5 tap-scale relative border border-white/10 hover:border-white/25"><div class="w-10 h-10 rounded-xl bg-white/5 flex items-center justify-center text-xl shadow-inner overflow-hidden">🤖</div><span class="text-[11px] font-medium text-center truncate w-full" style="color: var(--text-main);">ChatGPT</span></a><a href="https://gemini.google.com" class="glass-card rounded-2xl p-2.5 flex flex-col items-center justify-center gap-1.5 tap-scale relative border border-white/10 hover:border-white/25"><div class="w-10 h-10 rounded-xl bg-white/5 flex items-center justify-center text-xl shadow-inner overflow-hidden">✨</div><span class="text-[11px] font-medium text-center truncate w-full" style="color: var(--text-main);">Gemini</span></a></div></div><div class="flex flex-col gap-2"><h3 class="px-1 text-[11px] font-semibold" style="color: var(--text-muted);">Tools</h3><div class="grid grid-cols-4 gap-2.5"><a href="https://fast.com" class="glass-card rounded-2xl p-2.5 flex flex-col items-center justify-center gap-1.5 tap-scale relative border border-white/10 hover:border-white/25"><div class="w-10 h-10 rounded-xl bg-white/5 flex items-center justify-center text-xl shadow-inner overflow-hidden">⚡</div><span class="text-[11px] font-medium text-center truncate w-full" style="color: var(--text-main);">Speedtest</span></a></div></div><div class="grid grid-cols-4 gap-2.5"><button type="button" class="glass-card rounded-2xl p-2.5 flex flex-col items-center justify-center gap-1.5 tap-scale border border-dashed border-white/20 hover:border-cyan-400/60"><div class="w-10 h-10 rounded-xl bg-white/5 flex items-center justify-center text-xl accent-text font-bold">+</div><span class="text-[11px] font-mono text-slate-400">Tambah</span></button></div></div>
+                <!-- Light/Dark Toggle -->
+                <button onclick="toggleColorMode()" class="hp-card p-2 rounded-xl cursor-pointer" title="Ubah Mode Gelap/Terang">
+                    <i id="theme-mode-icon" data-lucide="sun" class="w-4 h-4 accent-text"></i>
+                </button>
+
+                <!-- Settings Drawer Button -->
+                <button onclick="openSettingsDrawer()" class="hp-card p-2 rounded-xl cursor-pointer" title="Pengaturan Tampilan">
+                    <i data-lucide="sliders-horizontal" class="w-4 h-4"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Weather Info Bar (Compact Single Card) -->
+        <div class="hp-card hp-card-shadow rounded-xl px-3.5 py-2.5 flex items-center justify-between animate-enter stagger-1">
+            <div class="flex items-center gap-2.5">
+                <i data-lucide="cloud-sun" class="w-5 h-5 text-amber-400 shrink-0"></i>
+                <div>
+                    <span id="weather-city" class="text-xs font-bold uppercase tracking-wider block">Jakarta</span>
+                    <span id="weather-desc" class="text-[11px] opacity-70">Cerah Berawan</span>
+                </div>
+            </div>
+            <div id="weather-temp" class="text-lg font-bold font-mono">29°C</div>
+        </div>
+
+        <!-- Integrated Search Bar with Engine Logo Selector -->
+        <form onsubmit="handleSearchBar(event)" class="hp-card rounded-xl p-1.5 flex items-center gap-2 relative animate-enter stagger-2">
+            <div class="relative">
+                <button type="button" onclick="toggleEngineMenu()" id="search-engine-btn" class="flex items-center gap-1.5 pl-2 pr-1.5 py-1.5 rounded-lg hover:bg-white/10 transition-colors cursor-pointer" title="Ganti Mesin Pencari">
+                    <span id="current-engine-logo" class="w-5 h-5 flex items-center justify-center shrink-0"></span>
+                    <i data-lucide="chevron-down" class="w-3.5 h-3.5 opacity-65"></i>
+                </button>
+
+                <!-- Search Engine Logo Dropdown -->
+                <div id="engine-dropdown" class="hidden absolute left-0 top-11 w-44 bg-[#111827] border border-white/15 rounded-xl p-1.5 shadow-2xl z-40 space-y-1">
+                    <button type="button" onclick="selectSearchEngine('ddg')" class="w-full flex items-center gap-2.5 px-2.5 py-2 rounded-lg hover:bg-white/10 text-xs text-white text-left cursor-pointer">
+                        <span class="w-4 h-4 flex items-center justify-center shrink-0" id="opt-logo-ddg"></span>
+                        <span>DuckDuckGo</span>
+                    </button>
+                    <button type="button" onclick="selectSearchEngine('google')" class="w-full flex items-center gap-2.5 px-2.5 py-2 rounded-lg hover:bg-white/10 text-xs text-white text-left cursor-pointer">
+                        <span class="w-4 h-4 flex items-center justify-center shrink-0" id="opt-logo-google"></span>
+                        <span>Google</span>
+                    </button>
+                    <button type="button" onclick="selectSearchEngine('brave')" class="w-full flex items-center gap-2.5 px-2.5 py-2 rounded-lg hover:bg-white/10 text-xs text-white text-left cursor-pointer">
+                        <span class="w-4 h-4 flex items-center justify-center shrink-0" id="opt-logo-brave"></span>
+                        <span>Brave Search</span>
+                    </button>
+                    <button type="button" onclick="selectSearchEngine('perplexity')" class="w-full flex items-center gap-2.5 px-2.5 py-2 rounded-lg hover:bg-white/10 text-xs text-white text-left cursor-pointer">
+                        <span class="w-4 h-4 flex items-center justify-center shrink-0" id="opt-logo-perplexity"></span>
+                        <span>Perplexity AI</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="h-4 w-[1px] bg-white/10"></div>
+            <input 
+                type="text" 
+                id="main-search-input" 
+                oninput="filterDashboardItems(this.value)"
+                placeholder="Filter bookmark atau cari di web..." 
+                class="flex-1 bg-transparent text-xs sm:text-sm outline-none py-1 placeholder:opacity-50"
+            >
+            <button type="submit" class="accent-bg text-slate-950 p-2 rounded-lg font-semibold cursor-pointer shrink-0 active:scale-95 transition-transform">
+                <i data-lucide="search" class="w-3.5 h-3.5"></i>
+            </button>
+        </form>
+
+    </header>
+
+    <!-- ===================================================================== -->
+    <!-- 2. MAIN CONTENT: BOOKMARKS (CATEGORIZED & HIDEABLE) & RSS FEED        -->
+    <!-- ===================================================================== -->
+    <main class="flex-1 w-full max-w-2xl mx-auto px-3.5 space-y-5 z-10">
+
+        <!-- BOOKMARKS SECTION WITH CATEGORIES & HIDE/SHOW TOGGLE -->
+        <section id="bookmarks-section" class="space-y-2.5 animate-enter stagger-3">
+            <div class="flex items-center justify-between px-0.5">
+                <div class="flex items-center gap-2">
+                    <h2 class="text-xs font-bold uppercase tracking-wider opacity-75 flex items-center gap-1.5">
+                        <i data-lucide="bookmark" class="w-3.5 h-3.5 accent-text"></i>
+                        Bookmarks
+                    </h2>
+                    <span id="bm-count-badge" class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-white/10 opacity-70">8</span>
+                </div>
+
+                <div class="flex items-center gap-2.5">
+                    <button onclick="toggleBookmarksVisibility()" id="btn-toggle-bm" class="text-[11px] opacity-75 hover:opacity-100 flex items-center gap-1 cursor-pointer" title="Sembunyikan / Tampilkan Bookmark">
+                        <i id="icon-toggle-bm" data-lucide="eye-off" class="w-3.5 h-3.5"></i>
+                        <span id="label-toggle-bm">Sembunyikan</span>
+                    </button>
+                    <button onclick="openAddItemModal('bookmark')" class="text-[11px] font-semibold accent-text flex items-center gap-1 cursor-pointer">
+                        <i data-lucide="plus" class="w-3.5 h-3.5"></i> Tambah
+                    </button>
+                </div>
+            </div>
+
+            <div id="bookmarks-collapsible-body" class="space-y-2.5 transition-all duration-300">
+                <!-- Bookmark Category Filter Pills -->
+                <div id="bookmark-category-tabs" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+                    <!-- Rendered dynamically -->
+                </div>
+
+                <div id="bookmarks-grid" class="grid grid-cols-4 sm:grid-cols-6 gap-2.5">
+                    <!-- Rendered dynamically -->
+                </div>
+            </div>
+        </section>
+
+        <!-- RSS FEED READER SECTION -->
+        <section id="rss-section" class="space-y-2.5 animate-enter stagger-4">
+            <div class="flex items-center justify-between px-0.5">
+                <div class="flex items-center gap-2 min-w-0">
+                    <h2 class="text-xs font-bold uppercase tracking-wider opacity-75 flex items-center gap-1.5 shrink-0">
+                        <i data-lucide="rss" class="w-3.5 h-3.5 accent-text"></i>
+                        RSS Feed
+                    </h2>
+                    <span id="rss-source-badge" class="text-[10px] px-2 py-0.5 rounded-full bg-white/10 truncate opacity-80">Hacker News</span>
+                </div>
+                <button onclick="fetchRssFeed()" class="text-[11px] opacity-70 hover:opacity-100 flex items-center gap-1 cursor-pointer shrink-0" title="Segarkan RSS">
+                    <i data-lucide="refresh-cw" class="w-3 h-3"></i> Segarkan
+                </button>
+            </div>
+
+            <div id="rss-feed-list" class="space-y-2">
+                <!-- Rendered dynamically -->
+            </div>
         </section>
 
     </main>
 
-    <!-- TOAST NOTIFICATION (Pengganti alert) -->
-    <div id="toast-box" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-full glass-card border border-cyan-400/40 text-xs font-mono text-white shadow-xl transition-all duration-300 opacity-0 translate-y-3 pointer-events-none">Background diperbarui</div>
-
-    <!-- MODAL TAMBAH / EDIT BOOKMARK -->
-    <div id="shortcut-modal" class="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm hidden items-center justify-center p-4">
-        <div class="glass-card w-full max-w-sm max-h-[92dvh] overflow-y-auto rounded-3xl p-5 border border-white/15 space-y-4">
-            <div class="flex items-center justify-between">
-                <h3 id="shortcut-modal-title" class="font-bold text-base">Tambah Bookmark</h3>
-                <button type="button" id="close-shortcut-modal" class="p-1.5 rounded-full bg-white/10 text-slate-300">✕</button>
+    <!-- ===================================================================== -->
+    <!-- 3. ADD BOOKMARK MODAL                                                 -->
+    <!-- ===================================================================== -->
+    <div id="item-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-[#111827] text-slate-100 border border-white/15 rounded-2xl w-full max-w-md p-5 shadow-2xl max-h-[90vh] overflow-y-auto animate-enter">
+            <div class="flex items-center justify-between mb-4">
+                <h3 id="item-modal-title" class="font-bold text-base">Tambah Bookmark</h3>
+                <button onclick="closeItemModal()" class="text-slate-400 hover:text-white cursor-pointer">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
             </div>
-            <form id="shortcut-form" class="space-y-3">
-                <input type="hidden" id="shortcut-index" value="-1">
-                <div><label class="block text-xs text-slate-300 mb-1">Nama</label><input type="text" id="shortcut-name" required="" placeholder="Misal: GitHub" class="w-full px-3.5 py-2.5 rounded-xl bg-black/40 border border-white/15 text-sm outline-none focus:border-cyan-400" style="font-size:16px;"></div>
-                <div><label class="block text-xs text-slate-300 mb-1">URL Website</label><input type="text" id="shortcut-url" required="" placeholder="https://github.com" class="w-full px-3.5 py-2.5 rounded-xl bg-black/40 border border-white/15 text-sm outline-none focus:border-cyan-400" style="font-size:16px;"></div>
-                <div><label class="block text-xs text-slate-300 mb-1">Kategori</label><select id="shortcut-cat" class="w-full px-3.5 py-2.5 rounded-xl bg-black/40 border border-white/15 text-sm outline-none focus:border-cyan-400" style="font-size:16px;color-scheme:dark;"></select></div>
+
+            <input type="hidden" id="modal-item-type" value="bookmark">
+            <input type="hidden" id="modal-edit-id" value="">
+
+            <div class="space-y-3 text-xs">
                 <div>
-                    <label class="block text-xs text-slate-300 mb-1">Logo</label>
-                    <select id="shortcut-logo-type" class="w-full px-3.5 py-2.5 rounded-xl bg-black/40 border border-white/15 text-sm outline-none focus:border-cyan-400" style="font-size:16px;color-scheme:dark;">
-                        <option value="emoji">Emoji atau huruf</option>
-                        <option value="favicon">Favicon situs (otomatis)</option>
-                        <option value="url">URL gambar</option>
-                        <option value="file">Unggah dari galeri</option>
-                    </select>
+                    <label class="block text-slate-300 mb-1">Nama Situs / Aplikasi</label>
+                    <input type="text" id="field-name" placeholder="Contoh: Gmail / Notion / YouTube" class="w-full bg-black/30 border border-white/15 rounded-xl px-3 py-2.5 text-white outline-none">
                 </div>
-                <div id="logo-emoji-wrap"><input type="text" id="shortcut-icon" maxlength="4" placeholder="🐙" class="w-full px-3.5 py-2.5 rounded-xl bg-black/40 border border-white/15 text-sm outline-none focus:border-cyan-400" style="font-size:16px;"></div>
-                <div id="logo-url-wrap" class="hidden"><input type="url" id="shortcut-logo-url" placeholder="https://.../logo.png" class="w-full px-3.5 py-2.5 rounded-xl bg-black/40 border border-white/15 text-sm outline-none focus:border-cyan-400" style="font-size:16px;"></div>
-                <div id="logo-file-wrap" class="hidden"><input type="file" id="shortcut-logo-file" accept="image/*" class="w-full text-xs text-slate-300 file:mr-3 file:py-2 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-cyan-500/20 file:text-cyan-300"></div>
-                <div class="flex items-center gap-3"><div id="logo-preview"></div><span class="text-[11px] text-slate-400">Pratinjau logo</span></div>
-                <div class="flex items-center gap-2 pt-1">
-                    <button type="button" id="delete-shortcut-btn" class="hidden flex-1 py-2.5 rounded-xl bg-rose-500/20 border border-rose-500/40 text-rose-300 text-xs font-semibold tap-scale">Hapus</button>
-                    <button type="submit" class="flex-1 py-2.5 rounded-xl font-semibold text-slate-950 text-xs tap-scale" style="background-color: var(--accent-primary);">Simpan</button>
+                <div>
+                    <label class="block text-slate-300 mb-1">URL Tujuan (href)</label>
+                    <input type="url" id="field-href" placeholder="https://mail.google.com" class="w-full bg-black/30 border border-white/15 rounded-xl px-3 py-2.5 text-white outline-none">
                 </div>
-            </form>
-        </div>
-    </div>
 
-    <!-- MODAL KATEGORI -->
-    <div id="cat-modal" class="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm hidden items-center justify-center p-4">
-        <div class="glass-card w-full max-w-sm max-h-[85dvh] rounded-3xl p-5 border border-white/15 flex flex-col gap-3">
-            <div class="flex items-center justify-between">
-                <h3 class="font-bold text-base">Kategori Bookmark</h3>
-                <button type="button" id="close-cat-modal" class="p-1.5 rounded-full bg-white/10 text-slate-300">✕</button>
+                <!-- Bookmark Category Field -->
+                <div id="bookmark-only-fields" class="space-y-3">
+                    <div>
+                        <label class="block text-slate-300 mb-1">Kategori Bookmark</label>
+                        <input type="text" id="field-bm-category" list="bm-cat-suggestions" placeholder="Contoh: Kerja, AI & Tools, Sosial & Media" class="w-full bg-black/30 border border-white/15 rounded-xl px-3 py-2.5 text-white outline-none">
+                        <datalist id="bm-cat-suggestions">
+                            <option value="Umum">
+                            <option value="Kerja">
+                            <option value="AI & Tools">
+                            <option value="Sosial & Media">
+                        </datalist>
+                    </div>
+
+                    <div>
+                        <label class="block text-slate-300 mb-1">Custom Ikon (Emoji atau URL Gambar — Opsional)</label>
+                        <div class="flex gap-1.5 mb-2">
+                            <input type="text" id="field-bm-icon" placeholder="Kosongkan untuk favicon otomatis, atau isi 🚀 / https://..." class="flex-1 bg-black/30 border border-white/15 rounded-xl px-3 py-2 text-white outline-none">
+                        </div>
+                        <div class="flex items-center gap-1.5 flex-wrap">
+                            <span class="text-[10px] text-slate-400 mr-1">Ikon Cepat:</span>
+                            <button type="button" onclick="pickQuickIcon('')" class="px-2 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-[10px] cursor-pointer">Auto</button>
+                            <button type="button" onclick="pickQuickIcon('🚀')" class="px-2 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-xs cursor-pointer">🚀</button>
+                            <button type="button" onclick="pickQuickIcon('💼')" class="px-2 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-xs cursor-pointer">💼</button>
+                            <button type="button" onclick="pickQuickIcon('🤖')" class="px-2 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-xs cursor-pointer">🤖</button>
+                            <button type="button" onclick="pickQuickIcon('🎬')" class="px-2 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-xs cursor-pointer">🎬</button>
+                            <button type="button" onclick="pickQuickIcon('🎵')" class="px-2 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-xs cursor-pointer">🎵</button>
+                            <button type="button" onclick="pickQuickIcon('📚')" class="px-2 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-xs cursor-pointer">📚</button>
+                            <button type="button" onclick="pickQuickIcon('⚡')" class="px-2 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-xs cursor-pointer">⚡</button>
+                        </div>
+                    </div>
+                </div>
             </div>
-            <div id="cat-list" class="space-y-2 overflow-y-auto"></div>
-            <form id="cat-form" class="flex gap-2">
-                <input type="text" id="cat-new" required="" maxlength="20" placeholder="Nama kategori baru" class="w-full px-3.5 py-2.5 rounded-xl bg-black/40 border border-white/15 text-sm outline-none focus:border-cyan-400" style="font-size:16px;">
-                <button type="submit" class="px-4 rounded-xl font-semibold text-slate-950 text-xs tap-scale shrink-0" style="background-color: var(--accent-primary);">Tambah</button>
-            </form>
+
+            <div class="flex justify-end gap-2 mt-5">
+                <button onclick="closeItemModal()" class="px-3.5 py-2 rounded-xl text-xs text-slate-400 hover:bg-white/10 cursor-pointer">Batal</button>
+                <button onclick="saveModalItem()" class="px-4 py-2 rounded-xl accent-bg text-slate-950 font-bold text-xs cursor-pointer">Simpan</button>
+            </div>
         </div>
     </div>
 
-    <!-- DRAWER / MODAL PENGATURAN LENGKAP -->
-    <div id="settings-modal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-md items-end sm:items-center justify-center flex">
-        <div class="glass-card w-full max-w-md max-h-[88dvh] rounded-t-3xl sm:rounded-3xl border-t sm:border border-white/15 flex flex-col overflow-hidden">
+    <!-- ===================================================================== -->
+    <!-- 4. SETTINGS DRAWER (TEMA, UKURAN LOGO, FONT, LAYOUT & RSS)            -->
+    <!-- ===================================================================== -->
+    <div id="settings-backdrop" onclick="closeSettingsDrawer()" class="hidden fixed inset-0 bg-black/65 backdrop-blur-xs z-40"></div>
+    <aside id="settings-drawer" class="fixed bottom-0 left-0 right-0 max-h-[85vh] bg-[#111827] text-slate-100 border-t border-white/15 rounded-t-3xl z-50 transform translate-y-full transition-transform duration-300 flex flex-col max-w-2xl mx-auto shadow-2xl">
+        
+        <!-- Drawer Header -->
+        <div class="px-5 pt-3.5 pb-3 border-b border-white/10 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+                <i data-lucide="settings-2" class="w-4 h-4 accent-text"></i>
+                <h2 class="font-bold text-sm">Kustomisasi Tampilan, Logo & RSS</h2>
+            </div>
+            <button onclick="closeSettingsDrawer()" class="p-1.5 rounded-lg bg-white/10 text-slate-300 cursor-pointer">
+                <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+        </div>
+
+        <!-- Tabs: Tema & Layout vs RSS Custom -->
+        <div class="grid grid-cols-2 border-b border-white/10 text-xs font-semibold">
+            <button onclick="switchSettingsTab('visual')" id="stab-visual" class="py-2.5 border-b-2 border-sky-400 text-white cursor-pointer">Tema, Logo & Font</button>
+            <button onclick="switchSettingsTab('rss')" id="stab-rss" class="py-2.5 border-b-2 border-transparent text-slate-400 cursor-pointer">RSS Custom & Export</button>
+        </div>
+
+        <!-- Drawer Body -->
+        <div class="p-4 overflow-y-auto space-y-4 text-xs">
             
-            <!-- Header Modal Pengaturan -->
-            <div class="px-5 py-4 border-b border-white/10 flex items-center justify-between shrink-0">
-                <div class="flex items-center gap-2">
-                    <span class="text-lg">⚙️</span>
-                    <h3 class="font-bold text-base">Kustomisasi Startpage</h3>
-                </div>
-                <button type="button" id="close-settings-btn" class="p-2 rounded-full bg-white/10 text-slate-200 tap-scale">✕</button>
-            </div>
-
-            <!-- Isi Pengaturan (Scrollable) -->
-            <div class="p-5 overflow-y-auto space-y-6 text-sm">
-
-                <!-- 1. Tema Warna -->
-                <div class="space-y-2.5">
-                    <label class="block text-xs font-mono uppercase tracking-wider text-slate-400">1. Tema Warna</label>
-                    <div id="theme-grid" class="grid grid-cols-2 gap-2"><button type="button" data-theme-choice="cyber" class="theme-btn p-2.5 rounded-xl bg-black/40 border border-white/10 text-left flex items-center gap-2 tap-scale" style="border-color: rgba(255, 255, 255, 0.1);"><span class="w-6 h-3.5 rounded-full shrink-0" style="background:linear-gradient(90deg,#00f0ff,#a855f7)"></span><span class="text-xs font-semibold truncate">Cyber Dark</span></button><button type="button" data-theme-choice="dracula" class="theme-btn p-2.5 rounded-xl bg-black/40 border border-white/10 text-left flex items-center gap-2 tap-scale" style="border-color: rgba(255, 255, 255, 0.1);"><span class="w-6 h-3.5 rounded-full shrink-0" style="background:linear-gradient(90deg,#ff79c6,#bd93f9)"></span><span class="text-xs font-semibold truncate">Dracula</span></button><button type="button" data-theme-choice="matrix" class="theme-btn p-2.5 rounded-xl bg-black/40 border border-white/10 text-left flex items-center gap-2 tap-scale" style="border-color: rgba(255, 255, 255, 0.1);"><span class="w-6 h-3.5 rounded-full shrink-0" style="background:linear-gradient(90deg,#00ff41,#008f11)"></span><span class="text-xs font-semibold truncate">Matrix Green</span></button><button type="button" data-theme-choice="nord" class="theme-btn p-2.5 rounded-xl bg-black/40 border border-white/10 text-left flex items-center gap-2 tap-scale" style="border-color: rgba(255, 255, 255, 0.1);"><span class="w-6 h-3.5 rounded-full shrink-0" style="background:linear-gradient(90deg,#88c0d0,#81a1c1)"></span><span class="text-xs font-semibold truncate">Nord Blue</span></button><button type="button" data-theme-choice="amoled" class="theme-btn p-2.5 rounded-xl bg-black/40 border border-white/10 text-left flex items-center gap-2 tap-scale" style="border-color: rgba(255, 255, 255, 0.1);"><span class="w-6 h-3.5 rounded-full shrink-0" style="background:linear-gradient(90deg,#38bdf8,#f43f5e)"></span><span class="text-xs font-semibold truncate">AMOLED Black</span></button><button type="button" data-theme-choice="synthwave" class="theme-btn p-2.5 rounded-xl bg-black/40 border border-white/10 text-left flex items-center gap-2 tap-scale" style="border-color: rgba(255, 255, 255, 0.1);"><span class="w-6 h-3.5 rounded-full shrink-0" style="background:linear-gradient(90deg,#ff2e97,#22d3ee)"></span><span class="text-xs font-semibold truncate">Synthwave</span></button><button type="button" data-theme-choice="tokyo" class="theme-btn p-2.5 rounded-xl bg-black/40 border border-white/10 text-left flex items-center gap-2 tap-scale" style="border-color: rgba(255, 255, 255, 0.1);"><span class="w-6 h-3.5 rounded-full shrink-0" style="background:linear-gradient(90deg,#7aa2f7,#bb9af7)"></span><span class="text-xs font-semibold truncate">Tokyo Night</span></button><button type="button" data-theme-choice="gruvbox" class="theme-btn p-2.5 rounded-xl bg-black/40 border border-white/10 text-left flex items-center gap-2 tap-scale" style="border-color: var(--accent-primary);"><span class="w-6 h-3.5 rounded-full shrink-0" style="background:linear-gradient(90deg,#fabd2f,#fe8019)"></span><span class="text-xs font-semibold truncate">Gruvbox</span></button><button type="button" data-theme-choice="sakura" class="theme-btn p-2.5 rounded-xl bg-black/40 border border-white/10 text-left flex items-center gap-2 tap-scale" style="border-color: rgba(255, 255, 255, 0.1);"><span class="w-6 h-3.5 rounded-full shrink-0" style="background:linear-gradient(90deg,#fbb6ce,#f472b6)"></span><span class="text-xs font-semibold truncate">Sakura Noir</span></button><button type="button" data-theme-choice="aurora" class="theme-btn p-2.5 rounded-xl bg-black/40 border border-white/10 text-left flex items-center gap-2 tap-scale" style="border-color: rgba(255, 255, 255, 0.1);"><span class="w-6 h-3.5 rounded-full shrink-0" style="background:linear-gradient(90deg,#5eead4,#a78bfa)"></span><span class="text-xs font-semibold truncate">Aurora</span></button></div>
-                </div>
-
-                <!-- 2. Personalisasi Sapaan & Terminal -->
-                <div class="space-y-3">
-                    <label class="block text-xs font-mono uppercase tracking-wider text-slate-400">2. Identitas &amp; Tampilan</label>
-                    
-                    <div>
-                        <label class="block text-xs text-slate-300 mb-1">Teks Sapaan Header</label>
-                        <input type="text" id="setting-greeting" class="w-full px-3.5 py-2 rounded-xl bg-black/40 border border-white/15 text-sm outline-none" style="font-size: 16px;">
-                    </div>
-
-                    <div class="flex items-center justify-between pt-1">
-                        <span class="text-xs text-slate-200">Tampilkan Detik pada Jam</span>
-                        <input type="checkbox" id="setting-show-seconds" class="w-5 h-5 rounded accent-cyan-400">
-                    </div>
-                </div>
-
-                <!-- 3. Background & Wallpaper -->
-                <div class="space-y-3">
-                    <label class="block text-xs font-mono uppercase tracking-wider text-slate-400">3. Background &amp; Wallpaper</label>
-                    
-                    <div id="bg-preset-grid" class="grid grid-cols-3 gap-2"><button type="button" data-bg-preset="default" class="bg-preset-btn py-2 px-2 rounded-xl border border-white/15 text-[11px] font-semibold tap-scale" style="background: rgba(0, 0, 0, 0.4); text-shadow: rgb(0, 0, 0) 0px 1px 3px; border-color: rgba(255, 255, 255, 0.15);">Tema Default</button><button type="button" data-bg-preset="cyber-city" class="bg-preset-btn py-2 px-2 rounded-xl border border-white/15 text-[11px] font-semibold tap-scale" style="background: radial-gradient(circle at 20% 20%, rgb(49, 16, 66) 0%, rgb(11, 19, 43) 50%, rgb(4, 47, 46) 100%); text-shadow: rgb(0, 0, 0) 0px 1px 3px; border-color: rgba(255, 255, 255, 0.15);">Neon Dusk</button><button type="button" data-bg-preset="sunset-grid" class="bg-preset-btn py-2 px-2 rounded-xl border border-white/15 text-[11px] font-semibold tap-scale" style="background: linear-gradient(135deg, rgb(42, 8, 69) 0%, rgb(100, 65, 165) 45%, rgb(255, 94, 98) 100%); text-shadow: rgb(0, 0, 0) 0px 1px 3px; border-color: rgba(255, 255, 255, 0.15);">Sunset</button><button type="button" data-bg-preset="aurora" class="bg-preset-btn py-2 px-2 rounded-xl border border-white/15 text-[11px] font-semibold tap-scale" style="background: radial-gradient(at 20% 10%, rgba(15, 118, 110, 0.6), transparent 55%), radial-gradient(at 80% 25%, rgba(109, 40, 217, 0.6), transparent 55%), linear-gradient(rgb(4, 17, 29), rgb(10, 26, 47)); text-shadow: rgb(0, 0, 0) 0px 1px 3px; border-color: var(--accent-primary);">Aurora</button><button type="button" data-bg-preset="ember" class="bg-preset-btn py-2 px-2 rounded-xl border border-white/15 text-[11px] font-semibold tap-scale" style="background: radial-gradient(circle at 70% 18%, rgba(154, 52, 18, 0.6), transparent 50%), linear-gradient(160deg, rgb(28, 10, 5), rgb(43, 13, 13) 60%, rgb(18, 8, 7)); text-shadow: rgb(0, 0, 0) 0px 1px 3px; border-color: rgba(255, 255, 255, 0.15);">Ember</button><button type="button" data-bg-preset="abyss" class="bg-preset-btn py-2 px-2 rounded-xl border border-white/15 text-[11px] font-semibold tap-scale" style="background: radial-gradient(circle at 50% 120%, rgba(30, 58, 138, 0.8), transparent 60%), linear-gradient(rgb(2, 4, 10), rgb(5, 11, 26)); text-shadow: rgb(0, 0, 0) 0px 1px 3px; border-color: rgba(255, 255, 255, 0.15);">Abyss</button></div>
-
-                    <!-- Upload Galeri HP -->
-                    <div>
-                        <label class="block text-xs text-slate-300 mb-1">Upload Wallpaper dari Galeri HP</label>
-                        <input type="file" id="setting-bg-file" accept="image/*" class="w-full text-xs text-slate-300 file:mr-3 file:py-2 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-cyan-500/20 file:text-cyan-300">
-                    </div>
-
-                    <!-- Input URL Gambar -->
-                    <div>
-                        <label class="block text-xs text-slate-300 mb-1">Atau Tempel URL Gambar</label>
-                        <div class="flex gap-2">
-                            <input type="url" id="setting-bg-url" placeholder="https://..." class="w-full px-3 py-2 rounded-xl bg-black/40 border border-white/15 text-xs outline-none" style="font-size: 16px;">
-                            <button type="button" id="apply-bg-url-btn" class="px-3 py-2 rounded-xl bg-white/10 text-xs font-semibold tap-scale shrink-0">Pasang</button>
-                        </div>
-                    </div>
-
-                    <div>
-                        <label class="block text-xs text-slate-300 mb-1">Efek Latar (cahaya, grid, grain)</label>
-                        <div class="grid grid-cols-3 gap-2">
-                            <button type="button" data-fx="full" class="fx-btn py-2 rounded-xl bg-black/40 border border-white/15 text-[11px] font-semibold tap-scale" style="border-color: var(--accent-primary);">Penuh</button>
-                            <button type="button" data-fx="calm" class="fx-btn py-2 rounded-xl bg-black/40 border border-white/15 text-[11px] font-semibold tap-scale" style="border-color: rgba(255, 255, 255, 0.15);">Tenang</button>
-                            <button type="button" data-fx="off" class="fx-btn py-2 rounded-xl bg-black/40 border border-white/15 text-[11px] font-semibold tap-scale" style="border-color: rgba(255, 255, 255, 0.15);">Mati</button>
-                        </div>
-                    </div>
-
-                    <!-- Slider Blur & Dim -->
-                    <div class="space-y-2 pt-1">
-                        <div>
-                            <div class="flex justify-between text-xs text-slate-300 mb-1">
-                                <span>Efek Blur Kaca</span>
-                                <span id="blur-val-label" class="font-mono">14px</span>
-                            </div>
-                            <input type="range" id="setting-bg-blur" min="0" max="30" value="14" class="w-full">
-                        </div>
-                        <div>
-                            <div class="flex justify-between text-xs text-slate-300 mb-1">
-                                <span>Kegelapan Overlay (Dim)</span>
-                                <span id="dim-val-label" class="font-mono">45%</span>
-                            </div>
-                            <input type="range" id="setting-bg-dim" min="0" max="90" value="45" class="w-full">
-                        </div>
-                    </div>
-                </div>
-
-                <!-- 4. Export, Backup & Restore -->
-                <div class="space-y-2.5 pt-2 border-t border-white/10">
-                    <label class="block text-xs font-mono uppercase tracking-wider text-slate-400">4. Backup &amp; Offline Deployment</label>
-                    
-                    <button type="button" id="download-html-btn" class="w-full py-3 rounded-xl font-bold text-xs text-slate-950 flex items-center justify-center gap-2 tap-scale shadow-lg" style="background-color: var(--accent-primary);">
-                        <span>⬇️ Download File index.html (Siap Offline / GitHub Pages)</span>
-                    </button>
-
+            <!-- TAB 1: TEMA, LOGO SIZE, LAYOUT UI & FONT -->
+            <div id="spanel-visual" class="space-y-4">
+                
+                <!-- Visual Theme Style (Standard, Material You, Cyberpunk, Liquid Glass) -->
+                <div>
+                    <label class="block text-slate-400 uppercase font-semibold tracking-wider text-[10px] mb-2">Gaya Tema Utama</label>
                     <div class="grid grid-cols-2 gap-2">
-                        <button type="button" id="export-json-btn" class="py-2.5 px-3 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-mono font-semibold tap-scale">
-                            📤 Export JSON
+                        <button onclick="setVisualThemeStyle('standard')" id="vstyle-standard" class="p-2.5 rounded-xl border border-white/15 bg-white/5 text-left cursor-pointer">
+                            <div class="font-bold text-white">Standard</div>
+                            <div class="text-[10px] text-slate-400">Clean & Modern</div>
                         </button>
-                        <label class="py-2.5 px-3 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-mono font-semibold text-center cursor-pointer tap-scale">
-                            📥 Import JSON
-                            <input type="file" id="import-json-input" accept=".json" class="hidden">
-                        </label>
+                        <button onclick="setVisualThemeStyle('material')" id="vstyle-material" class="p-2.5 rounded-xl border border-emerald-300/40 bg-[#1c231f] text-left cursor-pointer">
+                            <div class="font-bold text-emerald-300">Material You</div>
+                            <div class="text-[10px] text-emerald-200/70">Dynamic Tonal M3</div>
+                        </button>
+                        <button onclick="setVisualThemeStyle('cyberpunk')" id="vstyle-cyberpunk" class="p-2.5 rounded-xl border border-pink-500/40 bg-[#120c24] text-left cursor-pointer">
+                            <div class="font-bold text-[#00f5d4]">Cyberpunk</div>
+                            <div class="text-[10px] text-pink-400">Neon Glow</div>
+                        </button>
+                        <button onclick="setVisualThemeStyle('liquid')" id="vstyle-liquid" class="p-2.5 rounded-xl border border-sky-300/40 bg-gradient-to-br from-white/20 to-white/5 text-left cursor-pointer">
+                            <div class="font-bold text-sky-200">Liquid Glass</div>
+                            <div class="text-[10px] text-slate-300">Kaca Transparan</div>
+                        </button>
                     </div>
+                </div>
 
-                    <button type="button" id="reset-all-btn" class="w-full py-2 text-xs font-mono text-rose-400 hover:underline pt-2">
-                        Reset Pengaturan ke Default
+                <!-- Ukuran Logo Bookmark -->
+                <div>
+                    <label class="block text-slate-400 uppercase font-semibold tracking-wider text-[10px] mb-2">Ukuran Logo Bookmark</label>
+                    <div class="grid grid-cols-4 gap-2">
+                        <button onclick="setLogoSize('sm')" id="logosize-sm" class="p-2 rounded-xl border border-white/15 bg-white/5 text-center font-semibold cursor-pointer">Kecil</button>
+                        <button onclick="setLogoSize('md')" id="logosize-md" class="p-2 rounded-xl border border-white/15 bg-white/5 text-center font-semibold cursor-pointer">Sedang</button>
+                        <button onclick="setLogoSize('lg')" id="logosize-lg" class="p-2 rounded-xl border border-white/15 bg-white/5 text-center font-semibold cursor-pointer">Besar</button>
+                        <button onclick="setLogoSize('xl')" id="logosize-xl" class="p-2 rounded-xl border border-white/15 bg-white/5 text-center font-semibold cursor-pointer">XL</button>
+                    </div>
+                </div>
+
+                <!-- Jenis Layout Kolom Bookmark -->
+                <div>
+                    <label class="block text-slate-400 uppercase font-semibold tracking-wider text-[10px] mb-2">Layout Kolom Bookmark</label>
+                    <div class="grid grid-cols-3 gap-2">
+                        <button onclick="setUiLayout('grid')" id="layout-grid" class="p-2 rounded-xl border border-white/15 bg-white/5 text-center font-semibold cursor-pointer">
+                            Grid (4 Kolom)
+                        </button>
+                        <button onclick="setUiLayout('compact')" id="layout-compact" class="p-2 rounded-xl border border-white/15 bg-white/5 text-center font-semibold cursor-pointer">
+                            Padat (5 Kolom)
+                        </button>
+                        <button onclick="setUiLayout('list')" id="layout-list" class="p-2 rounded-xl border border-white/15 bg-white/5 text-center font-semibold cursor-pointer">
+                            List (2 Kolom)
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Pengaturan Font & Ukuran Teks -->
+                <div class="grid grid-cols-2 gap-2.5">
+                    <div>
+                        <label class="block text-slate-400 uppercase font-semibold tracking-wider text-[10px] mb-1.5">Jenis Huruf (Font)</label>
+                        <select id="cfg-font" onchange="updateSettingField('fontFamily', this.value)" class="w-full bg-black/30 border border-white/15 rounded-xl px-3 py-2 text-white outline-none">
+                            <option value="'Inter', sans-serif">Inter (Modern)</option>
+                            <option value="'Space Grotesk', sans-serif">Space Grotesk</option>
+                            <option value="'Plus Jakarta Sans', sans-serif">Plus Jakarta Sans</option>
+                            <option value="'JetBrains Mono', monospace">JetBrains Mono</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-slate-400 uppercase font-semibold tracking-wider text-[10px] mb-1.5">Ukuran Teks Label</label>
+                        <select id="cfg-font-size" onchange="updateSettingField('fontSize', this.value)" class="w-full bg-black/30 border border-white/15 rounded-xl px-3 py-2 text-white outline-none">
+                            <option value="11px">Kecil (11px)</option>
+                            <option value="12px">Normal (12px)</option>
+                            <option value="13px">Sedang (13px)</option>
+                            <option value="14px">Besar (14px)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Color Accent Palette -->
+                <div>
+                    <label class="block text-slate-400 uppercase font-semibold tracking-wider text-[10px] mb-2">Warna Aksen</label>
+                    <div class="grid grid-cols-6 gap-2" id="palette-swatches">
+                        <!-- Rendered via JS -->
+                    </div>
+                </div>
+
+                <!-- Title & Weather City -->
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-slate-300 mb-1">Judul Dashboard</label>
+                        <input type="text" id="cfg-title" oninput="updateSettingField('title', this.value)" class="w-full bg-black/30 border border-white/15 rounded-xl px-3 py-2 text-white outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-slate-300 mb-1">Kota Cuaca</label>
+                        <input type="text" id="cfg-city" oninput="updateSettingField('city', this.value)" class="w-full bg-black/30 border border-white/15 rounded-xl px-3 py-2 text-white outline-none">
+                    </div>
+                </div>
+
+                <!-- Style Toggles -->
+                <div class="grid grid-cols-2 gap-2.5">
+                    <label class="flex items-center justify-between bg-white/5 p-2.5 rounded-xl cursor-pointer">
+                        <span>Sembunyikan Bookmark</span>
+                        <input type="checkbox" id="cfg-hide-bm" onchange="updateSettingField('hideBookmarks', this.checked)" class="accent-sky-400">
+                    </label>
+                    <label class="flex items-center justify-between bg-white/5 p-2.5 rounded-xl cursor-pointer">
+                        <span>Bookmark Icons-Only</span>
+                        <input type="checkbox" id="cfg-icons-only" onchange="updateSettingField('iconsOnly', this.checked)" class="accent-sky-400">
+                    </label>
+                </div>
+
+                <!-- Background Wallpaper URL -->
+                <div>
+                    <label class="block text-slate-300 mb-1">Background Wallpaper URL</label>
+                    <div class="flex gap-2">
+                        <input type="url" id="cfg-wallpaper" placeholder="https://images.unsplash.com/..." class="flex-1 bg-black/30 border border-white/15 rounded-xl px-3 py-2 text-white outline-none">
+                        <button onclick="applyWallpaperSetting()" class="px-3 py-2 rounded-xl bg-white/10 font-semibold cursor-pointer">Pasang</button>
+                    </div>
+                </div>
+
+                <div class="pt-2 flex justify-between items-center border-t border-white/10">
+                    <button onclick="resetDemoData()" class="text-rose-400 hover:underline cursor-pointer">Reset Default</button>
+                    <label class="flex items-center gap-2 cursor-pointer text-slate-300">
+                        <input type="checkbox" id="cfg-hairline" onchange="updateSettingField('hairline', this.checked)" class="accent-sky-400">
+                        <span>Border Tipis (Hairline)</span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- TAB 2: RSS CUSTOM & EXPORT HTML -->
+            <div id="spanel-rss" class="hidden space-y-4">
+                <div class="space-y-3">
+                    <label class="block text-slate-400 uppercase font-semibold tracking-wider text-[10px]">Konfigurasi RSS Feed Custom</label>
+                    <div>
+                        <label class="block text-slate-300 mb-1">Preset Sumber RSS</label>
+                        <select id="cfg-rss-preset" onchange="applyRssPreset(this.value)" class="w-full bg-black/30 border border-white/15 rounded-xl px-3 py-2 text-white outline-none">
+                            <option value="https://hnrss.org/frontpage">Hacker News (Tech)</option>
+                            <option value="https://www.theverge.com/rss/index.xml">The Verge</option>
+                            <option value="https://techcrunch.com/feed/">TechCrunch</option>
+                            <option value="https://www.antaranews.com/rss/tekno.xml">Antara Tekno (Indonesia)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-slate-300 mb-1">URL Feed RSS Custom</label>
+                        <input type="url" id="cfg-rss-url" placeholder="https://..." class="w-full bg-black/30 border border-white/15 rounded-xl px-3 py-2 font-mono text-white outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-slate-300 mb-1">Nama Label RSS</label>
+                        <input type="text" id="cfg-rss-label" placeholder="Berita Pilihan" class="w-full bg-black/30 border border-white/15 rounded-xl px-3 py-2 text-white outline-none">
+                    </div>
+                    <button onclick="saveCustomRss()" class="w-full py-2.5 rounded-xl accent-bg text-slate-950 font-bold cursor-pointer">
+                        Simpan & Muat Feed RSS
                     </button>
                 </div>
 
+                <div class="pt-3 border-t border-white/10">
+                    <button onclick="exportMobileHtml()" class="w-full py-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-white font-semibold cursor-pointer flex items-center justify-center gap-2">
+                        <i data-lucide="download" class="w-4 h-4 accent-text"></i>
+                        <span>Unduh Homepage HTML Mandiri</span>
+                    </button>
+                </div>
             </div>
-        </div>
-    </div>
 
-    <!-- SCRIPT UTAMA APLIKASI -->
+        </div>
+    </aside>
+
     <script>
-        /**
-         * Konfigurasi Default Aplikasi
-         */
+        lucide.createIcons();
+
+        // ==========================================
+        // 1. SEARCH ENGINES WITH SVG LOGOS & DEFAULT STATE
+        // ==========================================
+        const SEARCH_ENGINES = {
+            ddg: {
+                name: 'DuckDuckGo',
+                url: 'https://duckduckgo.com/?q=',
+                svg: `<svg viewBox="0 0 24 24" class="w-4 h-4"><circle cx="12" cy="12" r="11" fill="#DE5833"/><path d="M12.5 5.5c-2.2 0-3.8 1.5-3.8 3.6 0 1.4.7 2.4 1.6 3.1-.8.7-1.4 1.8-1.4 3.2 0 1.8 1.3 3.1 3.4 3.1 2.2 0 3.7-1.3 3.7-3.2 0-1.3-.6-2.3-1.4-3 .8-.7 1.4-1.7 1.4-3.1 0-2.1-1.5-3.7-3.5-3.7z" fill="#FFF"/><circle cx="11.2" cy="8.8" r="0.8" fill="#1E293B"/><path d="M13 10.2c1.2 0 2.5.3 2.5.9s-1.3.9-2.5.9-1.8-.4-1.8-.9.6-.9 1.8-.9z" fill="#FACC15"/></svg>`
+            },
+            google: {
+                name: 'Google',
+                url: 'https://www.google.com/search?q=',
+                svg: `<svg viewBox="0 0 24 24" class="w-4 h-4"><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5c-.3 1.5-1.1 2.8-2.4 3.6v3h3.9c2.3-2.1 3.5-5.2 3.5-8.8z"/><path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-2.9l-3.9-3c-1.1.7-2.5 1.2-4.1 1.2-3.2 0-5.9-2.1-6.8-5H1.2v3.1C3.2 21.3 7.3 24 12 24z"/><path fill="#FBBC05" d="M5.2 14.3c-.2-.7-.4-1.5-.4-2.3s.2-1.6.4-2.3V6.6H1.2C.4 8.2 0 10.1 0 12s.4 3.8 1.2 5.4l4-3.1z"/><path fill="#EA4335" d="M12 4.8c1.8 0 3.3.6 4.6 1.8l3.4-3.4C18 1.2 15.2 0 12 0 7.3 0 3.2 2.7 1.2 6.6l4 3.1c.9-2.9 3.6-4.9 6.8-4.9z"/></svg>`
+            },
+            brave: {
+                name: 'Brave Search',
+                url: 'https://search.brave.com/search?q=',
+                svg: `<svg viewBox="0 0 24 24" class="w-4 h-4"><path fill="#FB542B" d="M12 2L4 5.5v6.2c0 5.1 3.4 9.7 8 10.8 4.6-1.1 8-5.7 8-10.8V5.5L12 2z"/><path fill="#FFF" d="M12 6.5l3.5 2.5-1.2 4.5L12 16l-2.3-2.5L8.5 9 12 6.5z"/></svg>`
+            },
+            perplexity: {
+                name: 'Perplexity AI',
+                url: 'https://www.perplexity.ai/search?q=',
+                svg: `<svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="#22D3EE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M4.93 4.93l14.14 14.14M2 12h20M4.93 19.07L19.07 4.93"/></svg>`
+            }
+        };
+
+        const LOGO_SIZE_MAP = {
+            sm: { box: '36px', img: '20px' },
+            md: { box: '44px', img: '26px' },
+            lg: { box: '52px', img: '30px' },
+            xl: { box: '60px', img: '36px' }
+        };
+
+        const COLOR_PALETTES = [
+            { name: 'Sky', hex: '#38bdf8' },
+            { name: 'Cyber', hex: '#00f5d4' },
+            { name: 'Neon Pink', hex: '#f72585' },
+            { name: 'Emerald', hex: '#34d399' },
+            { name: 'Amber', hex: '#fbbf24' },
+            { name: 'Violet', hex: '#a78bfa' }
+        ];
+
         const DEFAULT_STATE = {
-            theme: 'cyber',
-            greeting: 'Halo, Rahmat Fauzi',
-            showSeconds: true,
-            bgFx: 'full',
-            activeCat: 'all',
-            categories: [
-                { id: 'umum', name: 'Umum' }, { id: 'dev', name: 'Dev' }, { id: 'media', name: 'Media' },
-                { id: 'ai', name: 'AI' }, { id: 'tools', name: 'Tools' }
-            ],
-            searchEngine: 'brave',
-            bgType: 'preset', // 'preset' | 'custom'
-            bgPreset: 'default',
-            bgCustomData: '',
-            bgBlur: 14,
-            bgDim: 45,
-            shortcuts: [
-                { name: 'GitHub', url: 'https://github.com', icon: '🐙', cat: 'dev' },
-                { name: 'YouTube', url: 'https://m.youtube.com', icon: '▶️', cat: 'media' },
-                { name: 'Stremio', url: 'https://web.stremio.com', icon: '🎬', cat: 'media' },
-                { name: 'ChatGPT', url: 'https://chatgpt.com', icon: '🤖', cat: 'ai' },
-                { name: 'Gemini', url: 'https://gemini.google.com', icon: '✨', cat: 'ai' },
-                { name: 'Proton', url: 'https://mail.proton.me', icon: '🛡️', cat: 'umum' },
-                { name: 'Speedtest', url: 'https://fast.com', icon: '⚡', cat: 'tools' },
-                { name: 'Termux Wiki', url: 'https://wiki.termux.com', icon: '📟', cat: 'dev' }
+            title: 'My Homepage',
+            city: 'Jakarta',
+            darkMode: true,
+            themeStyle: 'standard', // 'standard' | 'cyberpunk' | 'liquid'
+            uiLayout: 'grid',       // 'grid' | 'compact' | 'list'
+            logoSize: 'lg',         // 'sm' | 'md' | 'lg' | 'xl'
+            fontSize: '12px',
+            fontFamily: "'Inter', sans-serif",
+            accent: '#38bdf8',
+            hairline: false,
+            iconsOnly: false,
+            hideBookmarks: false,
+            wallpaper: '',
+            searchEngine: 'ddg',
+            activeBookmarkCategory: 'Semua',
+            rss: {
+                url: 'https://hnrss.org/frontpage',
+                label: 'Hacker News (Tech)'
+            },
+            bookmarks: [
+                { id: 'bm-1', name: 'GitHub', href: 'https://github.com', category: 'Kerja' },
+                { id: 'bm-2', name: 'ChatGPT', href: 'https://chatgpt.com', category: 'AI & Tools' },
+                { id: 'bm-3', name: 'Gemini', href: 'https://gemini.google.com', category: 'AI & Tools' },
+                { id: 'bm-4', name: 'YouTube', href: 'https://youtube.com', category: 'Sosial & Media' },
+                { id: 'bm-5', name: 'Gmail', href: 'https://mail.google.com', category: 'Kerja' },
+                { id: 'bm-6', name: 'Reddit', href: 'https://reddit.com', category: 'Sosial & Media' },
+                { id: 'bm-7', name: 'Cloudflare', href: 'https://dash.cloudflare.com', category: 'Kerja' },
+                { id: 'bm-8', name: 'Perplexity', href: 'https://perplexity.ai', category: 'AI & Tools' }
             ]
         };
 
-        const SEARCH_ENGINES = {
-            brave: { name: 'Brave', icon: '🦁', url: 'https://search.brave.com/search?q=' },
-            google: { name: 'Google', icon: '🔍', url: 'https://www.google.com/search?q=' },
-            github: { name: 'GitHub', icon: '🐙', url: 'https://github.com/search?q=' },
-            youtube: { name: 'YouTube', icon: '▶️', url: 'https://m.youtube.com/results?search_query=' },
-            ddg: { name: 'DuckDuckGo', icon: '🦆', url: 'https://duckduckgo.com/?q=' }
-        };
+        let state = JSON.parse(localStorage.getItem('gethomepage_mobile_v3')) || JSON.parse(JSON.stringify(DEFAULT_STATE));
+        let searchFilterQuery = '';
 
-        const BG_PRESETS = {
-            'default': '',
-            'cyber-city': 'radial-gradient(circle at 20% 20%, #311042 0%, #0b132b 50%, #042f2e 100%)',
-            'sunset-grid': 'linear-gradient(135deg, #2a0845 0%, #6441A5 45%, #ff5e62 100%)',
-            'aurora': 'radial-gradient(ellipse at 20% 10%, #0f766e99, transparent 55%), radial-gradient(ellipse at 80% 25%, #6d28d999, transparent 55%), linear-gradient(180deg, #04111d, #0a1a2f)',
-            'ember': 'radial-gradient(circle at 70% 18%, #9a341299, transparent 50%), linear-gradient(160deg, #1c0a05, #2b0d0d 60%, #120807)',
-            'abyss': 'radial-gradient(circle at 50% 120%, #1e3a8acc, transparent 60%), linear-gradient(180deg, #02040a, #050b1a)'
-        };
-        const BG_NAMES = { 'default': 'Tema Default', 'cyber-city': 'Neon Dusk', 'sunset-grid': 'Sunset', 'aurora': 'Aurora', 'ember': 'Ember', 'abyss': 'Abyss' };
-        const THEMES = [['cyber','Cyber Dark','#00f0ff','#a855f7'],['dracula','Dracula','#ff79c6','#bd93f9'],['matrix','Matrix Green','#00ff41','#008f11'],['nord','Nord Blue','#88c0d0','#81a1c1'],['amoled','AMOLED Black','#38bdf8','#f43f5e'],['synthwave','Synthwave','#ff2e97','#22d3ee'],['tokyo','Tokyo Night','#7aa2f7','#bb9af7'],['gruvbox','Gruvbox','#fabd2f','#fe8019'],['sakura','Sakura Noir','#fbb6ce','#f472b6'],['aurora','Aurora','#5eead4','#a78bfa']];
-        const INPUT_CLS = 'w-full px-3.5 py-2.5 rounded-xl bg-black/40 border border-white/15 text-sm outline-none focus:border-cyan-400';
-
-        const STORAGE_KEY = 'brave_cyber_startpage_v1';
-        let appState = loadState();
-        let isEditGridMode = false;
-        let pendingFileLogo = '';
-
-        /**
-         * Memuat & Menyimpan State ke localStorage dengan Penanganan Error
-         */
-        function loadState() {
-            try {
-                const raw = localStorage.getItem(STORAGE_KEY);
-                if (!raw) return structuredClone(DEFAULT_STATE);
-                return normalizeState({ ...structuredClone(DEFAULT_STATE), ...JSON.parse(raw) });
-            } catch (err) {
-                console.error('Gagal memuat state:', err);
-                return structuredClone(DEFAULT_STATE);
-            }
+        function saveConfig() {
+            localStorage.setItem('gethomepage_mobile_v3', JSON.stringify(state));
         }
 
-        function saveState() {
-            try {
-                localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
-            } catch (err) {
-                showToast('⚠️ Penyimpanan penuh (gambar wallpaper terlalu besar).');
-            }
-        }
-
-        /**
-         * Menampilkan Toast Notifikasi Singkat
-         */
-        let toastTimer;
-        function showToast(msg) {
-            const toast = document.getElementById('toast-box');
-            toast.textContent = msg;
-            toast.classList.remove('opacity-0', 'translate-y-3', 'pointer-events-none');
-            clearTimeout(toastTimer);
-            toastTimer = setTimeout(() => {
-                toast.classList.add('opacity-0', 'translate-y-3', 'pointer-events-none');
-            }, 2600);
-        }
-
-        /**
-         * 1. JAM DIGITAL & TANGGAL BAHASA INDONESIA
-         */
-        function updateClock() {
-            const now = new Date();
-            const hours = String(now.getHours()).padStart(2, '0');
-            const minutes = String(now.getMinutes()).padStart(2, '0');
-            const seconds = String(now.getSeconds()).padStart(2, '0');
-
-            document.getElementById('clock-hm').textContent = `${hours}:${minutes}`;
-            const secEl = document.getElementById('clock-sec');
-            if (appState.showSeconds) {
-                secEl.textContent = `:${seconds}`;
-                secEl.classList.remove('hidden');
-            } else {
-                secEl.classList.add('hidden');
-            }
-
-            const options = { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' };
-            document.getElementById('date-display').textContent = now.toLocaleDateString('id-ID', options);
-        }
-
-        /**
-         * 2. MULTI-ENGINE SEARCH BAR & BANG SHORTCUTS
-         */
-        function setActiveSearchEngine(engineKey) {
-            if (!SEARCH_ENGINES[engineKey]) return;
-            appState.searchEngine = engineKey;
-            saveState();
-
-            const engine = SEARCH_ENGINES[engineKey];
-            document.getElementById('engine-icon').textContent = engine.icon;
-            document.getElementById('search-input').placeholder = `Cari di ${engine.name} atau ketik !gh, !yt, !g...`;
-
-            document.querySelectorAll('.engine-pill').forEach(btn => {
-                if (btn.dataset.engine === engineKey) {
-                    btn.style.borderColor = 'var(--accent-primary)';
-                    btn.style.color = 'var(--accent-primary)';
-                } else {
-                    btn.style.borderColor = 'transparent';
-                    btn.style.color = 'var(--text-main)';
-                }
+        // ==========================================
+        // 2. SEARCH ENGINE LOGO SWITCHER
+        // ==========================================
+        function renderSearchEngineLogos() {
+            const engKey = state.searchEngine && SEARCH_ENGINES[state.searchEngine] ? state.searchEngine : 'ddg';
+            document.getElementById('current-engine-logo').innerHTML = SEARCH_ENGINES[engKey].svg;
+            Object.keys(SEARCH_ENGINES).forEach(k => {
+                const el = document.getElementById(`opt-logo-${k}`);
+                if (el) el.innerHTML = SEARCH_ENGINES[k].svg;
             });
         }
 
-        function executeSearch(rawQuery) {
-            const query = rawQuery.trim();
-            if (!query) return;
+        function toggleEngineMenu() {
+            document.getElementById('engine-dropdown').classList.toggle('hidden');
+        }
 
-            // Cek jika input adalah URL langsung
-            if (/^(https?:\/\/)?([a-zA-Z0-9-]+\.)+[a-zA-Z]{2,}(\/.*)?$/.test(query) && !query.includes(' ')) {
-                const targetUrl = query.startsWith('http') ? query : `https://${query}`;
-                window.location.href = targetUrl;
+        function selectSearchEngine(key) {
+            state.searchEngine = key;
+            saveConfig();
+            renderSearchEngineLogos();
+            document.getElementById('engine-dropdown').classList.add('hidden');
+            showToast(`Mesin pencari: ${SEARCH_ENGINES[key].name}`);
+        }
+
+        document.addEventListener('click', (e) => {
+            const btn = document.getElementById('search-engine-btn');
+            const menu = document.getElementById('engine-dropdown');
+            if (btn && menu && !btn.contains(e.target) && !menu.contains(e.target)) {
+                menu.classList.add('hidden');
+            }
+        });
+
+        // ==========================================
+        // 3. CLOCK & WEATHER WIDGET
+        // ==========================================
+        function updateDateTime() {
+            const now = new Date();
+            document.getElementById('live-time-text').textContent = now.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
+            document.getElementById('live-date-text').textContent = now.toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'short', year: 'numeric' });
+        }
+        setInterval(updateDateTime, 1000);
+        updateDateTime();
+
+        async function loadOpenMeteoWeather() {
+            document.getElementById('weather-city').textContent = state.city || 'Cuaca';
+            try {
+                const res = await fetch('https://api.open-meteo.com/v1/forecast?latitude=-6.2088&longitude=106.8456&current_weather=true');
+                const data = await res.json();
+                if (data && data.current_weather) {
+                    const temp = Math.round(data.current_weather.temperature);
+                    const code = data.current_weather.weathercode;
+                    document.getElementById('weather-temp').textContent = `${temp}°C`;
+                    document.getElementById('weather-desc').textContent = code <= 3 ? 'Cerah Berawan' : (code >= 51 ? 'Hujan Ringan' : 'Berawan');
+                }
+            } catch {
+                document.getElementById('weather-temp').textContent = '29°C';
+            }
+        }
+
+        // ==========================================
+        // 4. VISUAL THEME, LOGO SIZE, LAYOUT UI & FONT ENGINE
+        // ==========================================
+        function applyVisualTheme() {
+            const root = document.documentElement;
+            root.classList.remove('dark', 'light-theme', 'theme-cyberpunk', 'theme-liquid', 'theme-material');
+
+            if (state.themeStyle === 'cyberpunk') {
+                root.classList.add('dark', 'theme-cyberpunk');
+            } else if (state.themeStyle === 'liquid') {
+                root.classList.add('dark', 'theme-liquid');
+            } else if (state.themeStyle === 'material') {
+                root.classList.add('dark', 'theme-material');
+            } else if (state.darkMode) {
+                root.classList.add('dark');
+            } else {
+                root.classList.add('light-theme');
+            }
+
+            root.style.setProperty('--accent', state.accent);
+            root.style.setProperty('--font-main', state.fontFamily || "'Inter', sans-serif");
+            root.style.setProperty('--bm-font-size', state.fontSize || '12px');
+
+            const lSize = LOGO_SIZE_MAP[state.logoSize || 'lg'] || LOGO_SIZE_MAP.lg;
+            root.style.setProperty('--bm-logo-box', lSize.box);
+            root.style.setProperty('--bm-logo-img', lSize.img);
+
+            // Liquid glass floating orbs
+            document.getElementById('liquid-orbs').classList.toggle('hidden', state.themeStyle !== 'liquid');
+
+            // Mode icon
+            document.getElementById('theme-mode-icon').setAttribute('data-lucide', state.darkMode ? 'sun' : 'moon');
+
+            // Wallpaper
+            const wp = document.getElementById('wallpaper-bg');
+            if (state.wallpaper) {
+                wp.style.backgroundImage = `url('${state.wallpaper}')`;
+                wp.style.opacity = '0.35';
+            } else {
+                wp.style.backgroundImage = 'none';
+            }
+
+            document.getElementById('dashboard-title').textContent = state.title;
+
+            // Sync settings inputs
+            document.getElementById('cfg-title').value = state.title;
+            document.getElementById('cfg-city').value = state.city;
+            document.getElementById('cfg-font').value = state.fontFamily || "'Inter', sans-serif";
+            document.getElementById('cfg-font-size').value = state.fontSize || '12px';
+            document.getElementById('cfg-hairline').checked = state.hairline;
+            document.getElementById('cfg-icons-only').checked = state.iconsOnly;
+            document.getElementById('cfg-hide-bm').checked = !!state.hideBookmarks;
+            document.getElementById('cfg-wallpaper').value = state.wallpaper || '';
+            document.getElementById('cfg-rss-url').value = state.rss?.url || '';
+            document.getElementById('cfg-rss-label').value = state.rss?.label || '';
+
+            // Highlight active buttons
+            ['standard', 'material', 'cyberpunk', 'liquid'].forEach(st => {
+                const btn = document.getElementById(`vstyle-${st}`);
+                if (btn) {
+                    btn.classList.toggle('ring-2', state.themeStyle === st);
+                    btn.classList.toggle('ring-sky-400', state.themeStyle === st);
+                }
+            });
+            ['sm', 'md', 'lg', 'xl'].forEach(sz => {
+                const btn = document.getElementById(`logosize-${sz}`);
+                if (btn) {
+                    btn.classList.toggle('ring-2', (state.logoSize || 'lg') === sz);
+                    btn.classList.toggle('ring-sky-400', (state.logoSize || 'lg') === sz);
+                }
+            });
+            ['grid', 'compact', 'list'].forEach(ly => {
+                const btn = document.getElementById(`layout-${ly}`);
+                if (btn) {
+                    btn.classList.toggle('ring-2', state.uiLayout === ly);
+                    btn.classList.toggle('ring-sky-400', state.uiLayout === ly);
+                }
+            });
+
+            renderSearchEngineLogos();
+            renderPaletteSwatches();
+            lucide.createIcons();
+        }
+
+        function setLogoSize(size) {
+            state.logoSize = size;
+            saveConfig();
+            applyVisualTheme();
+            showToast(`Ukuran logo diubah ke ${size.toUpperCase()}`);
+        }
+
+        function setVisualThemeStyle(style) {
+            state.themeStyle = style;
+            if (style === 'cyberpunk') state.accent = '#00f5d4';
+            if (style === 'liquid') state.accent = '#7dd3fc';
+            if (style === 'material') state.accent = '#a8dab5';
+            saveConfig();
+            applyVisualTheme();
+            renderDashboard();
+            showToast(`Tema ${style === 'material' ? 'MATERIAL YOU' : style.toUpperCase()} diaktifkan!`);
+        }
+
+        function setUiLayout(layout) {
+            state.uiLayout = layout;
+            saveConfig();
+            applyVisualTheme();
+            renderDashboard();
+            showToast(`Layout diubah ke ${layout.toUpperCase()}`);
+        }
+
+        function renderPaletteSwatches() {
+            const container = document.getElementById('palette-swatches');
+            container.innerHTML = COLOR_PALETTES.map(p => {
+                const active = state.accent.toLowerCase() === p.hex.toLowerCase();
+                return `
+                    <button onclick="selectAccentColor('${p.hex}')" class="p-2 rounded-xl border ${active ? 'border-white scale-105' : 'border-white/10'} bg-white/5 flex flex-col items-center gap-1 cursor-pointer">
+                        <span class="w-5 h-5 rounded-full" style="background:${p.hex}"></span>
+                        <span class="text-[10px] truncate w-full text-center">${p.name}</span>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        // ==========================================
+        // 5. RENDER CATEGORIZED BOOKMARKS (WITH HIDE/SHOW & FILTER)
+        // ==========================================
+        function toggleBookmarksVisibility() {
+            state.hideBookmarks = !state.hideBookmarks;
+            saveConfig();
+            applyVisualTheme();
+            renderDashboard();
+        }
+
+        function renderDashboard() {
+            const cardBorderStyle = state.hairline ? 'hp-card-hairline' : 'hp-card-shadow';
+            const q = searchFilterQuery.toLowerCase();
+
+            // Update Hide/Show Bookmark UI State
+            const bodyEl = document.getElementById('bookmarks-collapsible-body');
+            const iconToggle = document.getElementById('icon-toggle-bm');
+            const labelToggle = document.getElementById('label-toggle-bm');
+            const countBadge = document.getElementById('bm-count-badge');
+
+            countBadge.textContent = state.bookmarks.length;
+
+            if (state.hideBookmarks) {
+                bodyEl.classList.add('hidden');
+                iconToggle.setAttribute('data-lucide', 'eye');
+                labelToggle.textContent = 'Tampilkan';
+                lucide.createIcons();
+                return;
+            } else {
+                bodyEl.classList.remove('hidden');
+                iconToggle.setAttribute('data-lucide', 'eye-off');
+                labelToggle.textContent = 'Sembunyikan';
+            }
+
+            // Render Categorized Bookmarks
+            const bmCategories = ['Semua', ...new Set(state.bookmarks.map(b => b.category || 'Umum'))];
+            if (!bmCategories.includes(state.activeBookmarkCategory)) {
+                state.activeBookmarkCategory = 'Semua';
+            }
+
+            document.getElementById('bookmark-category-tabs').innerHTML = bmCategories.map(cat => {
+                const active = cat === state.activeBookmarkCategory;
+                const cls = active ? 'accent-bg text-slate-950 font-bold shadow-sm' : 'hp-card opacity-75 hover:opacity-100';
+                return `<button onclick="setBookmarkCategory('${cat}')" class="px-2.5 py-1 rounded-lg text-[11px] whitespace-nowrap transition-all cursor-pointer ${cls}">${cat}</button>`;
+            }).join('');
+
+            const filteredBm = state.bookmarks.filter(b => {
+                const matchCat = state.activeBookmarkCategory === 'Semua' || (b.category || 'Umum') === state.activeBookmarkCategory;
+                const matchQ = !q || b.name.toLowerCase().includes(q) || (b.category && b.category.toLowerCase().includes(q));
+                return matchCat && matchQ;
+            });
+
+            const bmGrid = document.getElementById('bookmarks-grid');
+            if (state.uiLayout === 'list') {
+                bmGrid.className = 'grid grid-cols-2 gap-2.5';
+            } else if (state.uiLayout === 'compact') {
+                bmGrid.className = 'grid grid-cols-5 sm:grid-cols-8 gap-2';
+            } else {
+                bmGrid.className = state.iconsOnly
+                    ? 'grid grid-cols-5 sm:grid-cols-8 gap-2'
+                    : 'grid grid-cols-4 sm:grid-cols-6 gap-2.5';
+            }
+
+            if (filteredBm.length === 0) {
+                bmGrid.innerHTML = `<div class="col-span-full hp-card rounded-xl p-4 text-center text-xs opacity-65">Tidak ada bookmark yang cocok.</div>`;
+            } else {
+                bmGrid.innerHTML = filteredBm.map(bm => {
+                    const domain = (() => { try { return new URL(bm.href).hostname; } catch { return ''; } })();
+                    const favUrl = domain ? `https://www.google.com/s2/favicons?domain=${domain}&sz=128` : '';
+                    const isList = state.uiLayout === 'list';
+
+                    let iconMarkup = '';
+                    if (bm.icon && /^https?:\/\//i.test(bm.icon)) {
+                        iconMarkup = `<img src="${bm.icon}" onerror="this.style.display='none'" class="bm-icon-img rounded-md object-contain">`;
+                    } else if (bm.icon) {
+                        iconMarkup = `<span style="font-size: var(--bm-logo-img); line-height: 1;">${bm.icon}</span>`;
+                    } else {
+                        iconMarkup = `<img src="${favUrl}" onerror="this.style.display='none'" class="bm-icon-img rounded-md object-contain">`;
+                    }
+
+                    if (isList) {
+                        return `
+                            <div class="hp-card ${cardBorderStyle} rounded-xl p-2.5 flex items-center justify-between gap-2 relative group">
+                                <a href="${bm.href}" target="_blank" rel="noopener" class="flex items-center gap-2.5 min-w-0 flex-1">
+                                    <div class="bm-icon-box rounded-xl bg-white/10 flex items-center justify-center shrink-0">
+                                        ${iconMarkup}
+                                    </div>
+                                    <div class="min-w-0">
+                                        <span class="bm-label-text font-semibold truncate block">${bm.name}</span>
+                                        <span class="text-[10px] opacity-55 truncate block">${bm.category || 'Umum'}</span>
+                                    </div>
+                                </a>
+                                <button onclick="deleteBookmark('${bm.id}')" class="opacity-0 group-hover:opacity-100 focus:opacity-100 w-5 h-5 rounded-full bg-rose-500 text-white flex items-center justify-center text-[10px] cursor-pointer shrink-0" title="Hapus">×</button>
+                            </div>
+                        `;
+                    }
+
+                    return `
+                        <div class="hp-card ${cardBorderStyle} rounded-xl p-2.5 flex flex-col items-center justify-center gap-1.5 text-center relative group">
+                            <a href="${bm.href}" target="_blank" rel="noopener" class="flex flex-col items-center gap-1.5 w-full">
+                                <div class="bm-icon-box rounded-xl bg-white/10 flex items-center justify-center">
+                                    ${iconMarkup}
+                                </div>
+                                ${state.iconsOnly ? '' : `<span class="bm-label-text font-medium truncate w-full">${bm.name}</span>`}
+                            </a>
+                            <button onclick="deleteBookmark('${bm.id}')" class="opacity-0 group-hover:opacity-100 focus:opacity-100 absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-rose-500 text-white flex items-center justify-center text-[10px] cursor-pointer" title="Hapus">
+                                ×
+                            </button>
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            lucide.createIcons();
+        }
+
+        function setBookmarkCategory(cat) {
+            state.activeBookmarkCategory = cat;
+            saveConfig();
+            renderDashboard();
+        }
+
+        function filterDashboardItems(val) {
+            searchFilterQuery = val.trim();
+            renderDashboard();
+        }
+
+        function handleSearchBar(e) {
+            e.preventDefault();
+            const q = document.getElementById('main-search-input').value.trim();
+            if (!q) return;
+            const engKey = state.searchEngine && SEARCH_ENGINES[state.searchEngine] ? state.searchEngine : 'ddg';
+            window.open(SEARCH_ENGINES[engKey].url + encodeURIComponent(q), '_blank');
+        }
+
+        // ==========================================
+        // 6. RSS FEED CUSTOM READER
+        // ==========================================
+        const FALLBACK_RSS = [
+            { title: 'Self-Hosted & Mobile Startpage Trends 2026', date: 'Hari ini', link: 'https://gethomepage.dev/', source: 'Homepage News' },
+            { title: 'Desain Antarmuka Liquid Glass & Cyberpunk pada Web Modern', date: '2 jam lalu', link: 'https://hnrss.org/frontpage', source: 'UI Digest' },
+            { title: 'Tips Mengatur Kategori Bookmark agar Akses Lebih Cepat', date: '5 jam lalu', link: 'https://github.com', source: 'Produktivitas' }
+        ];
+
+        async function fetchRssFeed() {
+            const listEl = document.getElementById('rss-feed-list');
+            const badgeEl = document.getElementById('rss-source-badge');
+            const rssUrl = state.rss?.url || 'https://hnrss.org/frontpage';
+            const rssLabel = state.rss?.label || 'RSS Feed';
+            badgeEl.textContent = rssLabel;
+
+            listEl.innerHTML = Array(3).fill(0).map(() => `
+                <div class="hp-card rounded-xl p-3 animate-pulse space-y-1.5">
+                    <div class="h-2.5 bg-white/10 rounded w-1/4"></div>
+                    <div class="h-3.5 bg-white/15 rounded w-5/6"></div>
+                </div>
+            `).join('');
+
+            try {
+                const res = await fetch(`https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(rssUrl)}`);
+                const data = await res.json();
+                if (data.status === 'ok' && Array.isArray(data.items) && data.items.length > 0) {
+                    renderRssItems(data.items.slice(0, 5).map(it => ({
+                        title: it.title,
+                        date: it.pubDate ? it.pubDate.split(' ')[0] : 'Terkini',
+                        link: it.link,
+                        source: data.feed?.title || rssLabel
+                    })));
+                } else {
+                    throw new Error('Empty feed');
+                }
+            } catch {
+                renderRssItems(FALLBACK_RSS);
+            }
+        }
+
+        function renderRssItems(items) {
+            const listEl = document.getElementById('rss-feed-list');
+            const cardBorderStyle = state.hairline ? 'hp-card-hairline' : 'hp-card-shadow';
+            listEl.innerHTML = items.map(item => `
+                <a href="${item.link}" target="_blank" rel="noopener" class="hp-card ${cardBorderStyle} rounded-xl p-3 flex items-center justify-between gap-3 group">
+                    <div class="min-w-0">
+                        <div class="flex items-center gap-2 text-[10px] opacity-65 mb-0.5">
+                            <span class="font-semibold accent-text truncate">${item.source}</span>
+                            <span>•</span>
+                            <span class="shrink-0">${item.date}</span>
+                        </div>
+                        <h3 class="text-xs font-semibold leading-snug line-clamp-2 group-hover:underline">${item.title}</h3>
+                    </div>
+                    <i data-lucide="external-link" class="w-3.5 h-3.5 opacity-40 group-hover:opacity-90 shrink-0"></i>
+                </a>
+            `).join('');
+            lucide.createIcons();
+        }
+
+        function applyRssPreset(url) {
+            const sel = document.getElementById('cfg-rss-preset');
+            const label = sel.options[sel.selectedIndex].text;
+            document.getElementById('cfg-rss-url').value = url;
+            document.getElementById('cfg-rss-label').value = label;
+        }
+
+        function saveCustomRss() {
+            const url = document.getElementById('cfg-rss-url').value.trim();
+            const label = document.getElementById('cfg-rss-label').value.trim() || 'RSS Custom';
+            if (!url) {
+                showToast('Masukkan URL RSS terlebih dahulu.');
                 return;
             }
+            state.rss = { url, label };
+            saveConfig();
+            fetchRssFeed();
+            showToast('RSS Feed Custom diperbarui!');
+        }
 
-            // Cek Bang Shortcuts (!gh, !yt, !g, !b, !ddg)
-            const bangMap = {
-                '!b': 'brave',
-                '!brave': 'brave',
-                '!g': 'google',
-                '!google': 'google',
-                '!gh': 'github',
-                '!github': 'github',
-                '!yt': 'youtube',
-                '!youtube': 'youtube',
-                '!ddg': 'ddg'
-            };
+        // ==========================================
+        // 7. ADD BOOKMARK MODAL
+        // ==========================================
+        function pickQuickIcon(val) {
+            document.getElementById('field-bm-icon').value = val;
+        }
 
-            const parts = query.split(' ');
-            const firstWord = parts[0].toLowerCase();
-            let selectedEngine = appState.searchEngine;
-            let cleanQuery = query;
+        function openAddItemModal() {
+            document.getElementById('item-modal-title').textContent = 'Tambah Bookmark';
+            document.getElementById('field-name').value = '';
+            document.getElementById('field-href').value = '';
+            document.getElementById('field-bm-category').value = state.activeBookmarkCategory !== 'Semua' ? state.activeBookmarkCategory : 'Umum';
+            document.getElementById('field-bm-icon').value = '';
+            document.getElementById('item-modal').classList.remove('hidden');
+        }
 
-            if (bangMap[firstWord]) {
-                selectedEngine = bangMap[firstWord];
-                cleanQuery = parts.slice(1).join(' ');
-                if (!cleanQuery) {
-                    setActiveSearchEngine(selectedEngine);
-                    document.getElementById('search-input').value = '';
-                    showToast(`Engine diganti ke ${SEARCH_ENGINES[selectedEngine].name}`);
-                    return;
-                }
+        function closeItemModal() {
+            document.getElementById('item-modal').classList.add('hidden');
+        }
+
+        function saveModalItem() {
+            const name = document.getElementById('field-name').value.trim();
+            let href = document.getElementById('field-href').value.trim();
+
+            if (!name || !href) {
+                showToast('Nama dan URL wajib diisi.');
+                return;
             }
+            if (!/^https?:\/\//i.test(href)) href = 'https://' + href;
 
-            const searchUrl = SEARCH_ENGINES[selectedEngine].url + encodeURIComponent(cleanQuery);
-            window.location.href = searchUrl;
+            const category = document.getElementById('field-bm-category').value.trim() || 'Umum';
+            const icon = document.getElementById('field-bm-icon').value.trim();
+            state.bookmarks.push({ id: 'bm-' + Date.now(), name, href, category, icon });
+
+            saveConfig();
+            renderDashboard();
+            closeItemModal();
+            showToast('Bookmark ditambahkan!');
         }
 
-        /**
-         * 4. BOOKMARK: KATEGORI, LOGO KUSTOM & SPEED DIAL
-         */
-        function normalizeState(st) {
-            if (!Array.isArray(st.categories) || !st.categories.length) st.categories = structuredClone(DEFAULT_STATE.categories);
-            const ids = st.categories.map(c => c.id);
-            st.shortcuts = (st.shortcuts || []).map(x => ({ logoType: 'emoji', logoData: '', ...x, cat: ids.includes(x.cat) ? x.cat : ids[0] }));
-            if (st.activeCat !== 'all' && !ids.includes(st.activeCat)) st.activeCat = 'all';
-            return st;
+        function deleteBookmark(id) {
+            state.bookmarks = state.bookmarks.filter(b => b.id !== id);
+            saveConfig();
+            renderDashboard();
+            showToast('Bookmark dihapus.');
         }
 
-        const toggleModal = (id, show) => {
-            const m = document.getElementById(id);
-            m.classList.toggle('hidden', !show);
-            m.classList.toggle('flex', show);
-        };
-
-        function makeLogo(item) {
-            const box = document.createElement('div');
-            box.className = 'w-10 h-10 rounded-xl bg-white/5 flex items-center justify-center text-xl shadow-inner overflow-hidden';
-            const fallback = () => { box.classList.remove('p-1.5'); box.textContent = item.icon || (item.name || '?').charAt(0).toUpperCase(); };
-            let src = '';
-            if (item.logoType === 'favicon') {
-                try { src = 'https://icons.duckduckgo.com/ip3/' + new URL(item.url).hostname + '.ico'; } catch {}
-            } else if ((item.logoType === 'url' || item.logoType === 'file') && /^(https?:|data:image\/)/i.test(item.logoData || '')) {
-                src = item.logoData;
-            }
-            if (!src) { fallback(); return box; }
-            box.classList.add('p-1.5');
-            const img = new Image();
-            img.alt = '';
-            img.className = 'w-full h-full object-contain';
-            img.referrerPolicy = 'no-referrer';
-            img.onerror = () => { img.remove(); fallback(); };
-            img.src = src;
-            box.appendChild(img);
-            return box;
+        // ==========================================
+        // 8. SETTINGS DRAWER & EXPORT HTML
+        // ==========================================
+        function openSettingsDrawer() {
+            document.getElementById('settings-backdrop').classList.remove('hidden');
+            document.getElementById('settings-drawer').classList.remove('translate-y-full');
         }
 
-        function makeTile(item, index) {
-            const card = document.createElement('a');
-            card.href = isEditGridMode ? '#' : item.url;
-            card.className = 'glass-card rounded-2xl p-2.5 flex flex-col items-center justify-center gap-1.5 tap-scale relative border border-white/10 hover:border-white/25';
-            if (isEditGridMode) {
-                card.classList.add('ring-1', 'ring-cyan-400/60');
-                card.onclick = (e) => { e.preventDefault(); openShortcutModal(index); };
-                const badge = document.createElement('span');
-                badge.className = 'absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-cyan-500 text-slate-950 text-[10px] font-bold flex items-center justify-center shadow';
-                badge.textContent = '✎';
-                card.appendChild(badge);
-            }
-            const label = document.createElement('span');
-            label.className = 'text-[11px] font-medium text-center truncate w-full';
-            label.style.color = 'var(--text-main)';
-            label.textContent = item.name;
-            card.append(makeLogo(item), label);
-            return card;
+        function closeSettingsDrawer() {
+            document.getElementById('settings-drawer').classList.add('translate-y-full');
+            document.getElementById('settings-backdrop').classList.add('hidden');
         }
 
-        function makeAddTile(catId) {
-            const b = document.createElement('button');
-            b.type = 'button';
-            b.className = 'glass-card rounded-2xl p-2.5 flex flex-col items-center justify-center gap-1.5 tap-scale border border-dashed border-white/20 hover:border-cyan-400/60';
-            b.onclick = () => openShortcutModal(-1, catId);
-            b.innerHTML = '<div class="w-10 h-10 rounded-xl bg-white/5 flex items-center justify-center text-xl accent-text font-bold">+</div><span class="text-[11px] font-mono text-slate-400">Tambah</span>';
-            return b;
+        function switchSettingsTab(tab) {
+            document.getElementById('spanel-visual').classList.toggle('hidden', tab !== 'visual');
+            document.getElementById('spanel-rss').classList.toggle('hidden', tab !== 'rss');
+            document.getElementById('stab-visual').className = tab === 'visual'
+                ? 'py-2.5 border-b-2 border-sky-400 text-white cursor-pointer'
+                : 'py-2.5 border-b-2 border-transparent text-slate-400 cursor-pointer';
+            document.getElementById('stab-rss').className = tab === 'rss'
+                ? 'py-2.5 border-b-2 border-sky-400 text-white cursor-pointer'
+                : 'py-2.5 border-b-2 border-transparent text-slate-400 cursor-pointer';
         }
 
-        function renderCatChips() {
-            const box = document.getElementById('cat-chips');
-            box.innerHTML = '';
-            [{ id: 'all', name: 'Semua' }, ...appState.categories].forEach(c => {
-                const on = appState.activeCat === c.id;
-                const b = document.createElement('button');
-                b.type = 'button';
-                b.textContent = c.name;
-                b.className = 'shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold glass-card tap-scale border';
-                b.style.borderColor = on ? 'var(--accent-primary)' : 'transparent';
-                b.style.color = on ? 'var(--accent-primary)' : 'var(--text-main)';
-                b.onclick = () => { appState.activeCat = c.id; saveState(); renderQuickLinks(); };
-                box.appendChild(b);
-            });
+        function toggleColorMode() {
+            state.darkMode = !state.darkMode;
+            state.themeStyle = 'standard';
+            saveConfig();
+            applyVisualTheme();
         }
 
-        function renderQuickLinks() {
-            renderCatChips();
-            const root = document.getElementById('quick-links-grid');
-            root.innerHTML = '';
-            const all = appState.activeCat === 'all';
-            const cats = all ? appState.categories : appState.categories.filter(c => c.id === appState.activeCat);
-            cats.forEach(cat => {
-                const items = appState.shortcuts.map((s, i) => [s, i]).filter(([s]) => s.cat === cat.id);
-                if (all && !items.length) return;
-                const sec = document.createElement('div');
-                sec.className = 'flex flex-col gap-2';
-                if (all) {
-                    const h = document.createElement('h3');
-                    h.className = 'px-1 text-[11px] font-semibold';
-                    h.style.color = 'var(--text-muted)';
-                    h.textContent = cat.name;
-                    sec.appendChild(h);
-                }
-                const grid = document.createElement('div');
-                grid.className = 'grid grid-cols-4 gap-2.5';
-                items.forEach(([s, i]) => grid.appendChild(makeTile(s, i)));
-                if (!all) grid.appendChild(makeAddTile(cat.id));
-                sec.appendChild(grid);
-                root.appendChild(sec);
-            });
-            if (all) {
-                const g = document.createElement('div');
-                g.className = 'grid grid-cols-4 gap-2.5';
-                g.appendChild(makeAddTile(appState.categories[0].id));
-                root.appendChild(g);
-            }
+        function selectAccentColor(hex) {
+            state.accent = hex;
+            saveConfig();
+            applyVisualTheme();
+            renderDashboard();
         }
 
-        function normalizeUrl(u) { return /^https?:\/\//i.test(u) ? u : 'https://' + u; }
-
-        function currentLogoDraft() {
-            const f = id => document.getElementById(id);
-            const t = f('shortcut-logo-type').value;
-            const u = f('shortcut-url').value.trim();
-            return {
-                name: f('shortcut-name').value.trim(), url: u ? normalizeUrl(u) : '',
-                icon: f('shortcut-icon').value.trim(), logoType: t,
-                logoData: t === 'url' ? f('shortcut-logo-url').value.trim() : t === 'file' ? pendingFileLogo : ''
-            };
+        function updateSettingField(key, val) {
+            state[key] = val;
+            saveConfig();
+            applyVisualTheme();
+            renderDashboard();
+            if (key === 'city') loadOpenMeteoWeather();
         }
 
-        function updateLogoPreview() {
-            const box = document.getElementById('logo-preview');
-            box.innerHTML = '';
-            box.appendChild(makeLogo(currentLogoDraft()));
+        function applyWallpaperSetting() {
+            state.wallpaper = document.getElementById('cfg-wallpaper').value.trim();
+            saveConfig();
+            applyVisualTheme();
+            showToast('Wallpaper diperbarui.');
         }
 
-        function updateLogoFields() {
-            const t = document.getElementById('shortcut-logo-type').value;
-            document.getElementById('logo-emoji-wrap').classList.toggle('hidden', t !== 'emoji');
-            document.getElementById('logo-url-wrap').classList.toggle('hidden', t !== 'url');
-            document.getElementById('logo-file-wrap').classList.toggle('hidden', t !== 'file');
-            updateLogoPreview();
+        function exportMobileHtml() {
+            const serialized = JSON.stringify(state);
+            let html = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+            html = html.replace(
+                "let state = JSON.parse(localStorage.getItem('gethomepage_mobile_v3')) || JSON.parse(JSON.stringify(DEFAULT_STATE));",
+                `let state = JSON.parse(localStorage.getItem('gethomepage_mobile_v3')) || ${serialized};`
+            );
+            const blob = new Blob([html], { type: 'text/html' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'homepage-mobile.html';
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast('File homepage-mobile.html diunduh!');
         }
 
-        function fileToLogo(file) {
-            return new Promise((resolve, reject) => {
-                const img = new Image();
-                const objUrl = URL.createObjectURL(file);
-                img.onload = () => {
-                    const w = img.naturalWidth || 96, h = img.naturalHeight || 96, side = Math.min(w, h);
-                    const c = document.createElement('canvas');
-                    c.width = c.height = 96;
-                    c.getContext('2d').drawImage(img, (w - side) / 2, (h - side) / 2, side, side, 0, 0, 96, 96);
-                    URL.revokeObjectURL(objUrl);
-                    resolve(c.toDataURL('image/webp', 0.9));
-                };
-                img.onerror = () => { URL.revokeObjectURL(objUrl); reject(); };
-                img.src = objUrl;
-            });
+        function resetDemoData() {
+            state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+            saveConfig();
+            applyVisualTheme();
+            renderDashboard();
+            fetchRssFeed();
+            showToast('Data dikembalikan ke bawaan.');
         }
 
-        function openShortcutModal(index, catId) {
-            const f = id => document.getElementById(id);
-            const item = index >= 0 ? appState.shortcuts[index]
-                : { name: '', url: '', icon: '🌐', logoType: 'emoji', logoData: '', cat: catId || appState.categories[0].id };
-            f('shortcut-index').value = index;
-            f('shortcut-modal-title').textContent = index >= 0 ? 'Edit Bookmark' : 'Tambah Bookmark';
-            f('shortcut-name').value = item.name;
-            f('shortcut-url').value = item.url;
-            f('shortcut-icon').value = item.icon;
-            f('shortcut-logo-type').value = item.logoType;
-            f('shortcut-logo-url').value = item.logoType === 'url' ? item.logoData : '';
-            f('shortcut-logo-file').value = '';
-            pendingFileLogo = item.logoType === 'file' ? item.logoData : '';
-            f('shortcut-cat').innerHTML = '';
-            appState.categories.forEach(c => f('shortcut-cat').add(new Option(c.name, c.id, false, c.id === item.cat)));
-            f('delete-shortcut-btn').classList.toggle('hidden', index < 0);
-            updateLogoFields();
-            toggleModal('shortcut-modal', true);
+        function showToast(msg) {
+            const box = document.getElementById('toast-box');
+            const el = document.createElement('div');
+            el.className = 'bg-[#111827] border border-white/15 text-white px-4 py-2.5 rounded-xl shadow-2xl text-xs font-medium text-center';
+            el.textContent = msg;
+            box.appendChild(el);
+            setTimeout(() => el.remove(), 2800);
         }
 
-        function renderCatList() {
-            const list = document.getElementById('cat-list');
-            list.innerHTML = '';
-            appState.categories.forEach(c => {
-                const row = document.createElement('div');
-                row.className = 'flex items-center gap-2';
-                const inp = document.createElement('input');
-                inp.value = c.name; inp.maxLength = 20; inp.className = INPUT_CLS; inp.style.fontSize = '16px';
-                inp.onchange = () => { c.name = inp.value.trim() || c.name; inp.value = c.name; saveState(); renderQuickLinks(); };
-                const del = document.createElement('button');
-                del.type = 'button'; del.textContent = '🗑'; del.title = 'Hapus kategori';
-                del.className = 'p-2 rounded-xl bg-rose-500/20 text-rose-300 tap-scale shrink-0';
-                del.onclick = () => deleteCategory(c.id);
-                row.append(inp, del);
-                list.appendChild(row);
-            });
-        }
-
-        function deleteCategory(id) {
-            if (appState.categories.length < 2) return showToast('Minimal harus ada satu kategori');
-            appState.categories = appState.categories.filter(c => c.id !== id);
-            appState.shortcuts.forEach(s => { if (s.cat === id) s.cat = appState.categories[0].id; });
-            if (appState.activeCat === id) appState.activeCat = 'all';
-            saveState(); renderQuickLinks(); renderCatList();
-            showToast('Kategori dihapus, bookmark dipindah ke ' + appState.categories[0].name);
-        }
-
-        /**
-         * 5. APPLY THEME, WALLPAPER & VISUAL SETTINGS
-         */
-        function applyTheme(themeName) {
-            appState.theme = themeName;
-            document.documentElement.setAttribute('data-theme', themeName);
-            document.querySelector('meta[name="theme-color"]').content = getComputedStyle(document.documentElement).getPropertyValue('--bg-base').trim() || '#090d16';
-            saveState();
-
-            document.querySelectorAll('.theme-btn').forEach(btn => {
-                if (btn.dataset.themeChoice === themeName) {
-                    btn.style.borderColor = 'var(--accent-primary)';
-                } else {
-                    btn.style.borderColor = 'rgba(255,255,255,0.1)';
-                }
-            });
-        }
-
-        function applyWallpaperAndOverlay() {
-            const layer = document.getElementById('wallpaper-layer');
-            if (appState.bgType === 'custom' && appState.bgCustomData) {
-                layer.style.backgroundImage = `url("${appState.bgCustomData}")`;
-            } else if (appState.bgType === 'preset' && appState.bgPreset !== 'default' && BG_PRESETS[appState.bgPreset]) {
-                layer.style.backgroundImage = BG_PRESETS[appState.bgPreset];
-            } else {
-                layer.style.backgroundImage = '';
-            }
-
-            document.documentElement.style.setProperty('--bg-blur', `${appState.bgBlur}px`);
-            document.documentElement.style.setProperty('--bg-dim', `${appState.bgDim / 100}`);
-
-            document.getElementById('blur-val-label').textContent = `${appState.bgBlur}px`;
-            document.getElementById('dim-val-label').textContent = `${appState.bgDim}%`;
-            document.documentElement.dataset.wall = (appState.bgType === 'custom' && appState.bgCustomData) ? 'custom' : 'preset';
-            document.querySelectorAll('.bg-preset-btn').forEach(b => {
-                const on = appState.bgType === 'preset' && b.dataset.bgPreset === appState.bgPreset;
-                b.style.borderColor = on ? 'var(--accent-primary)' : 'rgba(255,255,255,0.15)';
-            });
-        }
-
-        function applyFx() {
-            document.documentElement.dataset.fx = appState.bgFx;
-            document.querySelectorAll('.fx-btn').forEach(b => {
-                b.style.borderColor = b.dataset.fx === appState.bgFx ? 'var(--accent-primary)' : 'rgba(255,255,255,0.15)';
-            });
-        }
-
-        function renderThemeGrid() {
-            const grid = document.getElementById('theme-grid');
-            grid.innerHTML = '';
-            THEMES.forEach(([id, name, c1, c2]) => {
-                const b = document.createElement('button');
-                b.type = 'button';
-                b.dataset.themeChoice = id;
-                b.className = 'theme-btn p-2.5 rounded-xl bg-black/40 border border-white/10 text-left flex items-center gap-2 tap-scale';
-                b.innerHTML = `<span class="w-6 h-3.5 rounded-full shrink-0" style="background:linear-gradient(90deg,${c1},${c2})"></span><span class="text-xs font-semibold truncate">${name}</span>`;
-                grid.appendChild(b);
-            });
-        }
-
-        function renderBgGrid() {
-            const grid = document.getElementById('bg-preset-grid');
-            grid.innerHTML = '';
-            Object.keys(BG_NAMES).forEach(key => {
-                const b = document.createElement('button');
-                b.type = 'button';
-                b.dataset.bgPreset = key;
-                b.textContent = BG_NAMES[key];
-                b.className = 'bg-preset-btn py-2 px-2 rounded-xl border border-white/15 text-[11px] font-semibold tap-scale';
-                b.style.background = BG_PRESETS[key] || 'rgba(0,0,0,0.4)';
-                b.style.textShadow = '0 1px 3px #000';
-                grid.appendChild(b);
-            });
-        }
-
-        function syncUIWithState() {
-            applyTheme(appState.theme);
-            applyWallpaperAndOverlay();
-            applyFx();
-            setActiveSearchEngine(appState.searchEngine);
-            renderQuickLinks();
-            updateClock();
-            document.getElementById('greeting-display').textContent = appState.greeting;
-            document.getElementById('setting-greeting').value = appState.greeting;
-            document.getElementById('setting-show-seconds').checked = appState.showSeconds;
-            document.getElementById('setting-bg-blur').value = appState.bgBlur;
-            document.getElementById('setting-bg-dim').value = appState.bgDim;
-        }
-
-        /**
-         * 6. EVENT LISTENERS & INISIALISASI
-         */
-        document.addEventListener('DOMContentLoaded', () => {
-            renderThemeGrid();
-            renderBgGrid();
-            syncUIWithState();
-            setInterval(updateClock, 1000);
-
-            // Search Bar Submit & Clear
-            const searchInput = document.getElementById('search-input');
-            const clearSearchBtn = document.getElementById('clear-search-btn');
-
-            searchInput.addEventListener('input', () => {
-                clearSearchBtn.classList.toggle('hidden', searchInput.value.length === 0);
-            });
-
-            clearSearchBtn.addEventListener('click', () => {
-                searchInput.value = '';
-                clearSearchBtn.classList.add('hidden');
-                searchInput.focus();
-            });
-
-            document.getElementById('search-form').addEventListener('submit', (e) => {
-                e.preventDefault();
-                executeSearch(searchInput.value);
-            });
-
-            // Engine Pills Click
-            document.querySelectorAll('.engine-pill').forEach(pill => {
-                pill.addEventListener('click', () => {
-                    setActiveSearchEngine(pill.dataset.engine);
-                    searchInput.focus();
-                });
-            });
-
-            // Toggle Mode Edit Quick Links
-            const editGridBtn = document.getElementById('toggle-edit-links');
-            editGridBtn.addEventListener('click', () => {
-                isEditGridMode = !isEditGridMode;
-                editGridBtn.textContent = isEditGridMode ? 'Selesai' : 'Edit Grid';
-                renderQuickLinks();
-            });
-
-            // Bookmark Modal, Logo & Kategori
-            const $ = id => document.getElementById(id);
-            $('close-shortcut-modal').addEventListener('click', () => toggleModal('shortcut-modal', false));
-            ['shortcut-logo-type'].forEach(id => $(id).addEventListener('change', updateLogoFields));
-            ['shortcut-url', 'shortcut-icon', 'shortcut-logo-url'].forEach(id => $(id).addEventListener('input', updateLogoPreview));
-            $('shortcut-logo-file').addEventListener('change', async (e) => {
-                const file = e.target.files[0];
-                if (!file) return;
-                try { pendingFileLogo = await fileToLogo(file); updateLogoPreview(); }
-                catch { showToast('❌ Gambar tidak bisa dibaca'); }
-            });
-
-            $('shortcut-form').addEventListener('submit', (e) => {
-                e.preventDefault();
-                const idx = parseInt($('shortcut-index').value, 10);
-                const item = { ...currentLogoDraft(), cat: $('shortcut-cat').value };
-                if (!item.icon) item.icon = '🌐';
-                if ((item.logoType === 'url' || item.logoType === 'file') && !item.logoData) {
-                    return showToast('Isi URL gambar atau pilih file logo dulu');
-                }
-                if (idx >= 0) { appState.shortcuts[idx] = item; showToast('✔ Bookmark diperbarui'); }
-                else { appState.shortcuts.push(item); showToast('✔ Bookmark ditambahkan'); }
-                saveState();
-                renderQuickLinks();
-                toggleModal('shortcut-modal', false);
-            });
-
-            $('delete-shortcut-btn').addEventListener('click', () => {
-                const idx = parseInt($('shortcut-index').value, 10);
-                if (idx >= 0) {
-                    appState.shortcuts.splice(idx, 1);
-                    saveState(); renderQuickLinks();
-                    toggleModal('shortcut-modal', false);
-                    showToast('🗑️ Bookmark dihapus');
-                }
-            });
-
-            $('manage-cats-btn').addEventListener('click', () => { renderCatList(); toggleModal('cat-modal', true); });
-            $('close-cat-modal').addEventListener('click', () => toggleModal('cat-modal', false));
-            $('cat-form').addEventListener('submit', (e) => {
-                e.preventDefault();
-                const name = $('cat-new').value.trim();
-                if (!name) return;
-                appState.categories.push({ id: 'c' + Date.now().toString(36), name });
-                $('cat-new').value = '';
-                saveState(); renderCatList(); renderQuickLinks();
-            });
-
-            document.querySelectorAll('.fx-btn').forEach(b => b.addEventListener('click', () => {
-                appState.bgFx = b.dataset.fx;
-                saveState(); applyFx();
-            }));
-
-            // Settings Modal Open / Close
-            const settingsModal = document.getElementById('settings-modal');
-            const openSettings = () => {
-                settingsModal.classList.remove('hidden');
-                settingsModal.classList.add('flex');
-            };
-            const closeSettings = () => {
-                settingsModal.classList.add('hidden');
-                settingsModal.classList.remove('flex');
-            };
-
-            document.getElementById('open-settings-btn').addEventListener('click', openSettings);
-            document.getElementById('edit-greeting-btn').addEventListener('click', () => {
-                openSettings();
-                setTimeout(() => document.getElementById('setting-greeting').focus(), 100);
-            });
-            document.getElementById('close-settings-btn').addEventListener('click', closeSettings);
-
-            // Pilihan Tema di Settings
-            document.querySelectorAll('.theme-btn').forEach(btn => {
-                btn.addEventListener('click', () => {
-                    applyTheme(btn.dataset.themeChoice);
-                    showToast(`Tema: ${btn.dataset.themeChoice}`);
-                });
-            });
-
-            // Input Identitas & Tampilan di Settings
-            document.getElementById('setting-greeting').addEventListener('input', (e) => {
-                appState.greeting = e.target.value || 'Halo!';
-                document.getElementById('greeting-display').textContent = appState.greeting;
-                saveState();
-            });
-
-            document.getElementById('setting-show-seconds').addEventListener('change', (e) => {
-                appState.showSeconds = e.target.checked;
-                saveState();
-                updateClock();
-            });
-
-            // Background Presets, Upload File & URL
-            document.querySelectorAll('.bg-preset-btn').forEach(btn => {
-                btn.addEventListener('click', () => {
-                    appState.bgType = 'preset';
-                    appState.bgPreset = btn.dataset.bgPreset;
-                    saveState();
-                    applyWallpaperAndOverlay();
-                    showToast('Background diperbarui');
-                });
-            });
-
-            document.getElementById('setting-bg-file').addEventListener('change', (e) => {
-                const file = e.target.files[0];
-                if (!file) return;
-                const reader = new FileReader();
-                reader.onload = (ev) => {
-                    appState.bgType = 'custom';
-                    appState.bgCustomData = ev.target.result;
-                    saveState();
-                    applyWallpaperAndOverlay();
-                    showToast('✔ Wallpaper galeri dipasang');
-                };
-                reader.readAsDataURL(file);
-            });
-
-            document.getElementById('apply-bg-url-btn').addEventListener('click', () => {
-                const urlVal = document.getElementById('setting-bg-url').value.trim();
-                if (!urlVal) return;
-                appState.bgType = 'custom';
-                appState.bgCustomData = urlVal;
-                saveState();
-                applyWallpaperAndOverlay();
-                showToast('✔ Wallpaper URL dipasang');
-            });
-
-            // Sliders Blur & Dim
-            document.getElementById('setting-bg-blur').addEventListener('input', (e) => {
-                appState.bgBlur = parseInt(e.target.value, 10);
-                saveState();
-                applyWallpaperAndOverlay();
-            });
-
-            document.getElementById('setting-bg-dim').addEventListener('input', (e) => {
-                appState.bgDim = parseInt(e.target.value, 10);
-                saveState();
-                applyWallpaperAndOverlay();
-            });
-
-            // Download Single-File HTML (Siap Offline / GitHub Pages)
-            document.getElementById('download-html-btn').addEventListener('click', () => {
-                const fullHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
-                const blob = new Blob([fullHtml], { type: 'text/html;charset=utf-8' });
-                const url = URL.createObjectURL(blob);
-                const a = document.createElement('a');
-                a.href = url;
-                a.download = 'index.html';
-                a.click();
-                URL.revokeObjectURL(url);
-                showToast('⬇️ File index.html diunduh!');
-            });
-
-            // Export JSON Config
-            document.getElementById('export-json-btn').addEventListener('click', () => {
-                const blob = new Blob([JSON.stringify(appState, null, 2)], { type: 'application/json' });
-                const url = URL.createObjectURL(blob);
-                const a = document.createElement('a');
-                a.href = url;
-                a.download = 'brave-startpage-backup.json';
-                a.click();
-                URL.revokeObjectURL(url);
-                showToast('📤 Backup JSON diunduh');
-            });
-
-            // Import JSON Config
-            document.getElementById('import-json-input').addEventListener('change', (e) => {
-                const file = e.target.files[0];
-                if (!file) return;
-                const reader = new FileReader();
-                reader.onload = (ev) => {
-                    try {
-                        const imported = JSON.parse(ev.target.result);
-                        appState = normalizeState({ ...structuredClone(DEFAULT_STATE), ...imported });
-                        saveState();
-                        syncUIWithState();
-                        showToast('✔ Konfigurasi berhasil dipulihkan!');
-                    } catch {
-                        showToast('❌ File JSON tidak valid.');
-                    }
-                };
-                reader.readAsText(file);
-            });
-
-            // Reset ke Default
-            document.getElementById('reset-all-btn').addEventListener('click', () => {
-                localStorage.removeItem(STORAGE_KEY);
-                appState = structuredClone(DEFAULT_STATE);
-                saveState();
-                syncUIWithState();
-                showToast('🔄 Pengaturan direset ke default');
-            });
+        window.addEventListener('DOMContentLoaded', () => {
+            applyVisualTheme();
+            renderDashboard();
+            loadOpenMeteoWeather();
+            fetchRssFeed();
         });
     </script>
-
-</body></html>
+</body>
+</html>
+```
